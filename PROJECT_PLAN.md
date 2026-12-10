@@ -1,0 +1,66 @@
+# Kerama Deep Dive — Project Plan
+
+**Status:** Local prototype being redesigned from Gacha Word Quest into a student-friendly underwater vocabulary game. Krillion is a gameplay and visual reference; all game art, characters, wording, and interface implementation should be original.
+
+## Purpose
+
+Kerama Deep Dive is a vocabulary-recall game for Japanese elementary and middle-school English learners. Players read a category prompt, enter one English word, and continue exploring an underwater world. Uncommon but appropriate answers earn more points and move the dive farther down.
+
+## Classroom play
+
+- Each session draws seven different reviewed questions at random from the full pool. Teachers may choose exactly seven before starting.
+- Solo and Whole Class modes on one shared device.
+- Show the bilingual prompt for 1.2 seconds before the 30-second answer timer starts. Allow repeated attempts until timeout.
+- Prompts and accepted answers include Japanese support.
+- A recognized answer is checked against the teacher-reviewed word bank and aliases. Conservative typo matching is allowed only when there is one clear match.
+- Keep unrecognized submissions for teacher review at the end of the session.
+
+## Scoring and depth
+
+The existing five teacher-assigned tiers and point values remain:
+
+| Tier | Points |
+| --- | ---: |
+| Common | 200 |
+| Uncommon | 400 |
+| Rare | 800 |
+| Super Rare | 1,600 |
+| Legendary | 3,200 |
+
+Rarity is a classroom editorial judgment, not a claim about objective English word frequency. Each tier adds a fixed depth increment alongside its points: Common 50m, Uncommon 100m, Rare 200m, Super Rare 400m, and Legendary 800m. Seven Legendary answers reach 5,600m. Keep score visible and explain that depth is a game progression scale.
+
+## Visual and interaction direction
+
+- Use a bright ocean surface as the start screen, then layer progressively darker ocean zones during play.
+- Use a 16-bit-inspired palette with colorful coral and turquoise near the surface, then dark blue and violet at depth. Keep scenery sparse, with small swimming silhouettes, more rising bubbles, and eerie bioluminescent creatures deeper down. Keep the submarine friendly, the HUD compact, and the prompt bilingual. Place the timer, answer field, and Dive button at the bottom of the play area.
+- Keep the experience playful, calm, and readable for students. Preserve Japanese translations and friendly instructional feedback.
+- Each accepted answer should trigger a brief depth movement before its score and word are revealed. The depth and score should update clearly; avoid long waits between answers.
+- Honor reduced-motion preferences and keep sound optional.
+- Players can end a dive early from the gameplay HUD and review completed rounds. Results link back to Home and allow another dive.
+- Results show the final score, approximate dive depth, zone reached, per-question words and points, and teacher review notes.
+
+Krillion informs the broad idea of a timed rare-answer dive, a vertical ocean world that moves as the diver descends, depth and score in a fixed HUD, and rarity-based descent feedback. In the observed round flow, accepted words receive a rarity label and points, the depth increases according to that result, and the next prompt begins after the dive transition. Recreate those broad mechanics with original artwork, classroom language, and this project's reviewed answer banks. Do not reproduce Krillion's logo, exact UI art, mascot, text, or source code.
+
+- Preserve the aspect ratio of ocean artwork at every screen size. Use separate reef, kelp canyon, and trench paintings with a coordinated lighting progression. Join them through overlapping open-water margins, using a matching water palette behind the transition. Keep sunlight anchored to the moving surface. Coral, kelp, and rocks belong on the canyon walls. Keep the lower middle of each intermediate scene as open water, so shelves and rocks never suggest a seabed before the dive reaches the bottom.
+- Build the surface from an animated waterline, a separate rocking boat sprite, and underwater artwork without a painted horizon. Give every accepted answer a minimum visible camera move plus additional travel based on earned depth.
+- Fill the browser viewport with the ocean during active gameplay. Overlay the depth HUD, prompt, and answer bar on the scene.
+- During play, the ocean must visibly move as the player descends; do not use a stationary full-scene picture as the gameplay world. Move the layered water, scenery, light, particles, and wildlife upward at different rates, while keeping the HUD readable and the submarine in view.
+- Make each accepted answer's rarity visibly determine its score and depth increase. Keep the five teacher-reviewed tiers and seven-round class format. Use a 5,600m maximum original depth scale for the session and explain the current depth in metres.
+- Keep the submitted word beside the submarine in its tier color during a rarity-paced descent and count depth as the ocean moves over 2.5 to 3.8 seconds. Drive the numeric depth and scrolling ruler together, with metre labels every 100m and ticks every 25m. Reveal the bilingual result and metres gained over the ocean, then count the points into the score over 520 milliseconds, and play a distinct optional cue per tier. Give Common and Uncommon a small bubble pop, Rare a lanternfish, Super Rare a passing ray and a bubble ring, and Legendary a gulper eel with a stronger glow and a short pause before the fanfare and score. Let the teacher or player continue when ready.
+
+## Content and implementation
+
+- data/questions.json remains the source of truth for the question pool, translations, canonical words, aliases, and teacher-assigned rarity tiers.
+- index.html, styles.css, and game.js implement the game.
+- editor.html, editor.css, and editor.js remain the teacher word-list editor. Drafts are stored locally and can be exported as JSON.
+- The site remains a small static HTML/CSS/JavaScript project with no build step or external service requirement.
+- Use original pixel artwork for the scrolling terrain, fish, and submarine. Move the artwork, light, and bubbles on separate layers. The generated ocean image may remain on the title screen, but gameplay uses a moving ocean world rather than that still image. Keep the original supplied Gacha assets intact in public/assets/source/.
+- Preview on macOS with `python3 -m http.server 4173 --bind 127.0.0.1`; `npm start` also works when Node.js/npm are installed.
+
+## Priorities
+
+1. Make the gameplay ocean scroll and change light/colour with cumulative answer rarity; keep the player and HUD legible.
+2. Tune submarine movement, bubbles, fish drift, prompt reveal, and depth transitions in the running browser.
+3. Visually check desktop and narrow mobile layouts, including the answer panel, Japanese text, and results.
+4. Review the seven answer banks and tier assignments with the intended students.
+5. Keep original source art intact; do not publish or upload without a current explicit request.

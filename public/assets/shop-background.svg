@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 760" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <pattern id="cabinet" width="164" height="340" patternUnits="userSpaceOnUse">
+      <rect width="164" height="340" fill="#f5eedf"/>
+      <rect x="5" y="24" width="153" height="300" fill="#fffdf7" stroke="#d1c3ad" stroke-width="5"/>
+      <rect x="14" y="44" width="135" height="137" fill="#e4f2f7" stroke="#d1c3ad" stroke-width="4"/>
+      <path d="M14 153h135v7H14z" fill="#d6c8b3"/>
+      <g opacity=".9">
+        <path d="M30 145v-20h18v20m4 0v-35h17v35m5 0v-15h19v15m5 0v-27h16v27m5 0v-38h18v38" fill="#fffdf7" stroke="#b8cad0" stroke-width="3"/>
+        <path d="M30 125h18v7H30m23-20h17v7H53m21 18h19v7H74m21-27h16v7H95m21-23h18v7h-18" fill="#f29a9d"/>
+        <path d="M30 139h18v6H30m23-20h17v6H53m21-4h19v6H74m21-13h16v6H95m21-12h18v6h-18" fill="#92c7e8"/>
+        <path d="M53 105h17v7H53m42 22h16v7H95m21-37h18v7h-18" fill="#94d1b3"/>
+      </g>
+      <rect x="14" y="192" width="135" height="108" fill="#fffdf7" stroke="#d1c3ad" stroke-width="4"/>
+      <rect x="24" y="205" width="22" height="37" fill="#f5eedf" stroke="#cdbda5" stroke-width="3"/>
+      <rect x="57" y="207" width="79" height="24" fill="#fffdf7" stroke="#d1c3ad" stroke-width="4"/>
+      <rect x="57" y="242" width="45" height="45" fill="#d8cbb7"/>
+      <rect x="109" y="240" width="27" height="45" fill="#fffdf7" stroke="#d1c3ad" stroke-width="4"/>
+    </pattern>
+    <pattern id="floor" width="144" height="96" patternUnits="userSpaceOnUse">
+      <rect width="144" height="96" fill="#e5d8c2"/>
+      <path d="M0 2h144M0 94h144M2 0v96M142 0v96" fill="none" stroke="#cdbda5" stroke-width="4"/>
+    </pattern>
+    <pattern id="headers" width="656" height="30" patternUnits="userSpaceOnUse">
+      <path d="M0 4h136v25H0zM164 4h136v25H164zM328 4h136v25H328zM492 4h136v25H492z" fill="#f3a09f"/>
+      <path d="M164 4h136v25H164z" fill="#91c8eb"/>
+      <path d="M328 4h136v25H328z" fill="#f2da80"/>
+      <path d="M492 4h136v25H492z" fill="#97d5b8"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="760" fill="#f5eedf"/>
+  <rect width="1600" height="390" fill="url(#cabinet)"/>
+  <rect y="30" width="1600" height="28" fill="url(#headers)"/>
+  <rect y="390" width="1600" height="370" fill="url(#floor)"/>
+</svg>

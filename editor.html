@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f0de" />
+    <title>Teacher Word Lists · Kerama Deep Dive</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./editor.css" />
+    <script defer src="./editor.js"></script>
+  </head>
+  <body>
+    <div class="site-shell editor-shell">
+      <header class="topbar">
+        <a class="brand" href="./index.html"><span class="brand-mark">★</span><span>GACHA <b>WORD QUEST</b></span></a>
+        <div class="editor-header-right"><span class="edition-tag">TEACHER TOOL · 先生用</span><a class="editor-back" href="./index.html">← BACK TO GAME <span lang="ja">ゲームへ戻る</span></a></div>
+      </header>
+
+      <main class="editor-main">
+        <section class="editor-intro">
+          <p class="eyebrow"><span class="eyebrow-star">✦</span> TEACHER CONTENT WORKSHOP · 先生用コンテンツ編集</p>
+          <h1>WORD LIST <span>EDITOR</span></h1>
+          <p>Review the accepted words, Japanese translations, rarity, and alternate spellings for each question.</p>
+          <p class="editor-intro-ja" lang="ja">各おだいの英単語、日本語訳、レア度、別の言い方を編集できます。</p>
+        </section>
+
+        <section class="editor-toolbar" aria-label="Word list tools">
+          <label class="select-label" for="question-select">QUESTION <span lang="ja">おだい</span>
+            <select id="question-select"></select>
+          </label>
+          <label class="search-label" for="word-search">FIND A WORD <span lang="ja">ことばを検索</span>
+            <span class="search-box"><span aria-hidden="true">⌕</span><input id="word-search" type="search" placeholder="Search English, Japanese, or aliases" /></span>
+          </label>
+          <div class="word-count" id="word-count">0 WORDS</div>
+        </section>
+
+        <section class="prompt-editor" aria-label="Question wording">
+          <div class="prompt-editor-title"><span>QUESTION WORDING</span><span lang="ja">もんだいの文</span></div>
+          <label>English prompt<input id="prompt-en" type="text" /></label>
+          <label>Japanese support<input id="prompt-ja" type="text" lang="ja" /></label>
+          <label>Category label<input id="category-label" type="text" /></label>
+        </section>
+
+        <section class="answer-editor-panel">
+          <div class="answer-editor-heading">
+            <div><h2>ACCEPTED ANSWERS</h2><p>Sorted from Common to Legendary, then alphabetically. Separate aliases with semicolons.</p></div>
+            <button class="add-answer-button" id="add-answer" type="button"><span>＋</span> ADD WORD</button>
+          </div>
+          <div class="table-scroll">
+            <table class="answer-table">
+              <thead><tr><th scope="col">ENGLISH WORD</th><th scope="col">JAPANESE</th><th scope="col">RARITY / POINTS</th><th scope="col">ALIASES (OPTIONAL)</th><th scope="col"><span class="visually-hidden">Remove</span></th></tr></thead>
+              <tbody id="answer-rows"></tbody>
+            </table>
+          </div>
+          <div class="empty-search" id="empty-search" hidden>No matching words. Clear the search or add a new word.</div>
+        </section>
+
+        <div class="editor-save-row">
+          <div class="save-status" id="save-status" role="status" aria-live="polite"><span class="save-dot"></span><span>Loading word list…</span></div>
+          <div class="editor-actions">
+            <button class="subtle-action" id="reset-draft" type="button">RESET TO PUBLISHED LIST</button>
+            <button class="subtle-action" id="import-json" type="button">IMPORT JSON</button>
+            <input id="json-file" type="file" accept="application/json,.json" hidden />
+            <button class="export-action" id="export-json" type="button"><span>DOWNLOAD UPDATED JSON</span><span lang="ja">JSONを保存</span><span aria-hidden="true">↓</span></button>
+          </div>
+        </div>
+
+        <aside class="editor-note">
+          <span class="note-icon">✦</span>
+          <p><b>YOUR CHANGES ARE SAVED IN THIS BROWSER.</b> They update the game on this same device. To update the live GitHub site, download the JSON and upload it to replace <code>data/questions.json</code> in your repository.</p>
+        </aside>
+      </main>
+
+      <footer class="site-footer"><span>CONTENT QUALITY FIRST</span><span class="footer-star">✦</span><span lang="ja">ことばをていねいに見なおそう</span></footer>
+    </div>
+  </body>
+</html>

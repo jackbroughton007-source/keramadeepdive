@@ -1,0 +1,518 @@
+const RARITIES = [
+  { key: "common", label: "Common", points: 200, color: "#9fc1cc" },
+  { key: "uncommon", label: "Uncommon", points: 400, color: "#63d0cf" },
+  { key: "rare", label: "Rare", points: 800, color: "#95d969" },
+  { key: "superRare", label: "Super Rare", points: 1600, color: "#ffc364" },
+  { key: "legendary", label: "Legendary", points: 3200, color: "#ff8fba" }
+];
+const ZONES = [
+  { name: "SUNLIT REEF", threshold: 0, color: "#ffdc73" },
+  { name: "BLUE WATER", threshold: 300, color: "#63d0cf" },
+  { name: "TWILIGHT ZONE", threshold: 1200, color: "#95d969" },
+  { name: "MIDNIGHT ZONE", threshold: 2800, color: "#ffc364" },
+  { name: "DEEP TRENCH", threshold: 4600, color: "#ff8fba" }
+];
+const ROUND_SECONDS = 30;
+const PROMPT_READING_MS = 1200;
+const RULER_INTERVAL = 25;
+const RULER_PIXELS_PER_TICK = 28;
+const RULER_TICKS_EACH_SIDE = 25;
+const DEPTH_METERS_PER_POINT = 0.25;
+const MAX_DIVE_DEPTH = 5600;
+const DRAFT_KEY = "gacha-word-quest-data";
+
+const $ = (selector) => document.querySelector(selector);
+const homeScreen = $("#home-screen");
+const playScreen = $("#play-screen");
+const resultsScreen = $("#results-screen");
+const answerInput = $("#answer-input");
+const answerFeedback = $("#answer-feedback");
+const answerForm = $("#answer-form");
+const submitButton = answerForm.querySelector('button[type="submit"]');
+const rulerScale = $("#depth-ruler-scale");
+let rulerBase = null;
+const revealBackdrop = $("#reveal-backdrop");
+const revealCard = $("#reveal-card");
+
+let questionSet = [];
+let currentQuestions = [];
+let currentIndex = 0;
+let currentMode = "class";
+let score = 0;
+let secondsLeft = ROUND_SECONDS;
+let roundEndsAt = 0;
+let timerId = null;
+let readingTimer = null;
+let scoreFrame = 0;
+let records = [];
+let currentMisses = [];
+let soundEnabled = false;
+let audioContext = null;
+let questionsReadyPromise = null;
+let questionLoadError = "";
+
+function setScreen(screen) {
+  [homeScreen, playScreen, resultsScreen].forEach((item) => {
+    const active = item === screen;
+    item.hidden = !active;
+    item.classList.toggle("active", active);
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function tierFor(key) {
+  return RARITIES.find((tier) => tier.key === key) || RARITIES[0];
+}
+
+function depthForScore(value) {
+  return Math.round(Math.min(value * DEPTH_METERS_PER_POINT, MAX_DIVE_DEPTH) / 10) * 10;
+}
+
+function zoneForDepth(depth) {
+  return [...ZONES].reverse().find((zone) => depth >= zone.threshold) || ZONES[0];
+}
+
+function renderDepth(depth) {
+  $("#depth-value").textContent = depth.toLocaleString("en-US") + "m";
+  $("#depth-zone").textContent = depth === 0 ? "SURFACE" : zoneForDepth(depth).name;
+  const base = Math.floor(depth / RULER_INTERVAL) * RULER_INTERVAL;
+  if (base !== rulerBase) {
+    rulerBase = base;
+    const ticks = [];
+    for (let offset = -RULER_TICKS_EACH_SIDE; offset <= RULER_TICKS_EACH_SIDE; offset++) {
+      const metres = base + offset * RULER_INTERVAL;
+      if (metres < 0 || metres > MAX_DIVE_DEPTH) continue;
+      const major = metres % 100 === 0;
+      const label = major ? '<span>' + metres.toLocaleString("en-US") + 'm</span>' : '';
+      ticks.push('<div class="ruler-tick' + (major ? ' major' : '') + '" style="top:' +
+        offset * RULER_PIXELS_PER_TICK + 'px">' + label + '</div>');
+    }
+    rulerScale.innerHTML = ticks.join("");
+  }
+  const shift = (base - depth) / RULER_INTERVAL * RULER_PIXELS_PER_TICK;
+  rulerScale.style.transform = 'translateY(' + shift + 'px)';
+}
+
+function updateDepthDisplay({ counters = true } = {}) {
+  const depth = depthForScore(score);
+  if (counters) {
+    renderDepth(depth);
+    $("#score-total").textContent = score.toLocaleString("en-US");
+  }
+  const shade = Math.min(depth / MAX_DIVE_DEPTH * 0.48, 0.48);
+  $("#ocean-world").style.setProperty("--depth-shade", shade.toFixed(2));
+  // Keep the surface readable and make early, small dives visible.
+  const depthTravel = Math.log1p(depth / 460) / Math.log1p(MAX_DIVE_DEPTH / 460);
+  const successfulRounds = records.filter((record) => record?.answer).length;
+  const roundTravel = currentQuestions.length ? successfulRounds / currentQuestions.length : 0;
+  const travel = depthTravel * 0.73 + roundTravel * 0.27;
+  const world = $("#ocean-world");
+  world.style.setProperty("--surface-bubbles", String(Math.max(0, 1 - travel * 3)));
+  world.style.setProperty("--world-shift", -travel * (600 / 7) + "%");
+  world.style.setProperty("--far-shift", travel * 15 + "%");
+  world.style.setProperty("--mid-shift", travel * 12 + "vh");
+}
+
+function renderQuestion() {
+  const question = currentQuestions[currentIndex];
+  if (!question) return;
+  currentMisses = [];
+  updateDepthDisplay();
+  $("#prompt-kicker").textContent = "PROMPT " + (currentIndex + 1) + " OF " + currentQuestions.length;
+  $("#question-title").textContent = question.promptEn;
+  $("#question-ja").textContent = question.promptJa;
+  answerInput.value = "";
+  answerInput.disabled = true;
+  submitButton.disabled = true;
+  answerFeedback.textContent = "";
+  answerFeedback.className = "answer-feedback";
+  cancelAnimationFrame(scoreFrame);
+  playScreen.classList.remove("diving", "landed");
+  playScreen.style.removeProperty("--dive-duration");
+  $("#timer-box").classList.remove("warning", "urgent");
+  secondsLeft = ROUND_SECONDS;
+  updateTimerDisplay();
+  clearInterval(timerId);
+  clearTimeout(readingTimer);
+  $("#timer-unit").textContent = "READY";
+  readingTimer = window.setTimeout(() => {
+    $("#timer-unit").textContent = "SEC";
+    answerInput.disabled = false;
+    submitButton.disabled = false;
+    roundEndsAt = Date.now() + ROUND_SECONDS * 1000;
+    timerId = window.setInterval(tick, 100);
+    answerInput.focus({ preventScroll: true });
+  }, PROMPT_READING_MS);
+}
+
+function tick() {
+  secondsLeft = Math.max(0, (roundEndsAt - Date.now()) / 1000);
+  updateTimerDisplay();
+  if (secondsLeft <= 0) finishRound(null, "timeout");
+}
+
+function updateTimerDisplay() {
+  const shown = Math.ceil(secondsLeft);
+  $("#timer-value").textContent = String(shown);
+  const timerBox = $("#timer-box");
+  timerBox.classList.toggle("warning", shown <= 10 && shown > 5);
+  timerBox.classList.toggle("urgent", shown <= 5);
+}
+
+function normalize(value) {
+  return String(value || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[’'`]/g, "")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()
+    .replace(/\s+/g, " ");
+}
+
+function damerauLevenshtein(a, b) {
+  const rows = a.length + 1;
+  const cols = b.length + 1;
+  const matrix = Array.from({ length: rows }, () => Array(cols).fill(0));
+  for (let i = 0; i < rows; i += 1) matrix[i][0] = i;
+  for (let j = 0; j < cols; j += 1) matrix[0][j] = j;
+  for (let i = 1; i < rows; i += 1) {
+    for (let j = 1; j < cols; j += 1) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      matrix[i][j] = Math.min(matrix[i - 1][j] + 1, matrix[i][j - 1] + 1, matrix[i - 1][j - 1] + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+        matrix[i][j] = Math.min(matrix[i][j], matrix[i - 2][j - 2] + 1);
+      }
+    }
+  }
+  return matrix[a.length][b.length];
+}
+
+function acceptedForms(answer) {
+  return [answer.word].concat(answer.aliases || []).map(normalize).filter(Boolean);
+}
+
+function matchAnswer(input, question) {
+  const cleaned = normalize(input);
+  if (!cleaned || cleaned.length > 45) return null;
+  for (const answer of question.answers) {
+    if (acceptedForms(answer).includes(cleaned)) return answer;
+  }
+  const maxDistance = cleaned.length >= 9 ? 2 : cleaned.length >= 5 ? 1 : 0;
+  if (!maxDistance) return null;
+  let bestDistance = maxDistance + 1;
+  const bestAnswers = new Map();
+  for (const answer of question.answers) {
+    for (const form of acceptedForms(answer)) {
+      if (Math.abs(form.length - cleaned.length) > maxDistance) continue;
+      const distance = damerauLevenshtein(cleaned, form);
+      if (distance < bestDistance) {
+        bestDistance = distance;
+        bestAnswers.clear();
+        bestAnswers.set(normalize(answer.word), answer);
+      } else if (distance === bestDistance) {
+        bestAnswers.set(normalize(answer.word), answer);
+      }
+    }
+  }
+  return bestDistance <= maxDistance && bestAnswers.size === 1 ? [...bestAnswers.values()][0] : null;
+}
+
+function addMissedAnswer(raw) {
+  const cleaned = String(raw || "").trim();
+  if (!cleaned) return;
+  const exists = currentMisses.some((item) => normalize(item) === normalize(cleaned));
+  if (!exists && currentMisses.length < 12) currentMisses.push(cleaned);
+}
+
+function submitAnswer(event) {
+  event.preventDefault();
+  if (answerInput.disabled || secondsLeft <= 0) return;
+  const raw = answerInput.value.trim();
+  if (!raw) {
+    answerFeedback.innerHTML = 'Type a word first! <span lang="ja">英単語を入力してね。</span>';
+    answerFeedback.className = "answer-feedback feedback-error";
+    answerInput.focus();
+    return;
+  }
+  const answer = matchAnswer(raw, currentQuestions[currentIndex]);
+  if (!answer) {
+    addMissedAnswer(raw);
+    answerFeedback.innerHTML = 'We don’t know that word yet. Try another! <span lang="ja">まだリストにないみたい。別の単語を試そう！</span>';
+    answerFeedback.className = "answer-feedback feedback-error";
+    answerInput.select();
+    return;
+  }
+  answerInput.disabled = true;
+  finishRound(answer, "answered");
+}
+
+function finishRound(answer, status) {
+  if (records[currentIndex]) return;
+  clearInterval(timerId);
+  answerInput.disabled = true;
+  const tier = answer ? tierFor(answer.tier) : null;
+  const points = tier ? tier.points : 0;
+  score += points;
+  const depth = depthForScore(score);
+  const record = { question: currentQuestions[currentIndex], answer: answer || null, tier: tier ? tier.key : null, points, status, scoreAfter: score, depthAfter: depth, misses: currentMisses.slice() };
+  records[currentIndex] = record;
+  if (answer) animateDive(tier, record);
+  else {
+    playChime("pass");
+    showReveal(record);
+  }
+}
+
+const DIVE_TIMINGS = [2500, 2750, 3000, 3400, 3800];
+const TIER_ICONS = ["·", "◇", "✦", "✧", "✷"];
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+function countTo(duration, render, complete, delay = 0) {
+  if (!duration) {
+    render(1);
+    complete();
+    return;
+  }
+  const start = performance.now() + delay;
+  function frame(now) {
+    const t = Math.max(0, Math.min(1, (now - start) / duration));
+    render(t);
+    if (t < 1) scoreFrame = requestAnimationFrame(frame);
+    else complete();
+  }
+  scoreFrame = requestAnimationFrame(frame);
+}
+
+function animateDive(tier, record) {
+  const rank = RARITIES.indexOf(tier);
+  const duration = reducedMotion.matches ? 0 : DIVE_TIMINGS[rank];
+  const previousDepth = depthForScore(record.scoreAfter - record.points);
+  $("#sinking-word").textContent = record.answer.word;
+  playScreen.dataset.tier = tier.key;
+  playScreen.style.setProperty("--answer-accent", tier.color);
+  playScreen.style.setProperty("--dive-duration", duration + "ms");
+  playScreen.style.setProperty("--bubble-speed", (1.65 - rank * .25) + "s");
+  playScreen.classList.add("diving");
+  updateDepthDisplay({ counters: false });
+  playChime("bubble");
+
+  countTo(duration, (t) => {
+    const eased = t * t * (3 - 2 * t);
+    const depth = Math.round(previousDepth + (record.depthAfter - previousDepth) * eased);
+    renderDepth(depth);
+  }, () => {
+    showReveal(record);
+    playChime(tier.key);
+    const startScore = record.scoreAfter - record.points;
+    countTo(reducedMotion.matches ? 0 : 520, (t) => {
+      const gain = Math.round(record.points * t);
+      $("#score-total").textContent = (startScore + gain).toLocaleString("en-US");
+      $("#reveal-score-value").textContent = "+" + gain.toLocaleString("en-US");
+    }, () => {}, tier.key === "legendary" ? 450 : 260);
+  });
+}
+
+function showReveal(record) {
+  playScreen.classList.remove("diving");
+  playScreen.classList.add("landed");
+  const answer = record.answer;
+  const passed = !answer;
+  const tier = record.tier ? tierFor(record.tier) : null;
+  const color = tier ? tier.color : "#9fc1cc";
+  revealCard.style.setProperty("--tier-color", color);
+  revealCard.dataset.tier = tier?.key || "";
+  $("#reveal-icon").textContent = tier ? TIER_ICONS[RARITIES.indexOf(tier)] : "·";
+  revealCard.classList.toggle("pass-mode", passed);
+  $("#reveal-round").textContent = "PROMPT " + (currentIndex + 1) + (passed ? " · KEEP EXPLORING" : " · WORD FOUND!");
+  $("#reveal-rarity").textContent = passed ? (record.status === "timeout" ? "TIME TO SURFACE" : "DIVE PAUSED") : tier.label.toUpperCase() + " FIND";
+  $("#reveal-word-label").textContent = passed ? "ONE WORD YOU COULD TRY" : "YOU FOUND THE WORD";
+  const sample = passed ? record.question.answers.find((item) => item.tier === "common") || record.question.answers[0] : answer;
+  $("#reveal-title").textContent = sample ? sample.word : "Keep exploring!";
+  $("#reveal-translation").textContent = sample ? sample.ja : "";
+  const gainedMetres = depthForScore(record.points);
+  $("#reveal-score-value").textContent = "+0";
+  $("#reveal-depth-gain").textContent = "+" + gainedMetres + " m deeper";
+  $("#next-button-label").textContent = currentIndex === currentQuestions.length - 1 ? "SEE YOUR DIVE MAP" : "NEXT PROMPT";
+  renderMoreWords(record);
+  revealBackdrop.hidden = false;
+  $("#next-button").focus({ preventScroll: true });
+}
+
+function renderMoreWords(record) {
+  const panel = $("#more-words");
+  const list = $("#more-words-list");
+  const rarityOrder = RARITIES.map((tier) => tier.key).reverse();
+  const currentWord = record.answer ? normalize(record.answer.word) : "";
+  const alternatives = record.question.answers
+    .filter((answer) => normalize(answer.word) !== currentWord)
+    .sort((left, right) => rarityOrder.indexOf(left.tier) - rarityOrder.indexOf(right.tier))
+    .slice(0, 3);
+  list.innerHTML = alternatives.map((answer) => {
+    const tier = tierFor(answer.tier);
+    return '<div class="more-word-row" style="--tier-color:' + tier.color + '"><span class="more-word-tier">' + escapeHtml(tier.label) + '</span><span class="more-word-name">' + escapeHtml(answer.word) + '</span><span class="more-word-ja" lang="ja">' + escapeHtml(answer.ja || "") + '</span></div>';
+  }).join("");
+  panel.hidden = alternatives.length === 0;
+}
+
+function goNext() {
+  cancelAnimationFrame(scoreFrame);
+  revealBackdrop.hidden = true;
+  currentIndex += 1;
+  if (currentIndex >= currentQuestions.length) {
+    renderResults();
+    setScreen(resultsScreen);
+    return;
+  }
+  setScreen(playScreen);
+  renderQuestion();
+}
+
+function stopAfterReveal() {
+  cancelAnimationFrame(scoreFrame);
+  revealBackdrop.hidden = true;
+  clearInterval(timerId);
+  clearTimeout(readingTimer);
+  renderResults();
+  setScreen(resultsScreen);
+}
+
+function renderResults() {
+  const depth = depthForScore(score);
+  const zone = zoneForDepth(depth);
+  $("#final-score").textContent = score.toLocaleString("en-US");
+  $("#result-depth").textContent = depth.toLocaleString("en-US") + "m";
+  $("#result-zone").textContent = depth === 0 ? "SURFACE" : zone.name;
+  $("#results-mode").textContent = currentMode === "class" ? "CLASS DIVE · クラスでチャレンジ" : "SOLO DIVE · ひとりでチャレンジ";
+  $("#round-recap-list").innerHTML = records.filter(Boolean).map((record, index) => {
+    const tier = record.tier ? tierFor(record.tier) : null;
+    const wordText = record.answer ? record.answer.word : (record.status === "timeout" ? "Time's up" : "Passed");
+    const translation = record.answer ? '<small lang="ja">' + escapeHtml(record.answer.ja) + '</small>' : '<small lang="ja">パス</small>';
+    const tierName = tier ? tier.label : "SURFACE";
+    return '<div class="recap-row" style="--tier-color:' + (tier ? tier.color : "#9fc1cc") + '"><span class="recap-index">' + String(index + 1).padStart(2, "0") + '</span><span class="recap-word">' + escapeHtml(wordText) + translation + '</span><span class="recap-points">' + (record.points ? "+" + record.points : tierName) + '</span></div>';
+  }).join("");
+  $("#dive-map-content").innerHTML = ZONES.map((zoneItem, index) => {
+    const reached = depth >= zoneItem.threshold && (index === ZONES.length - 1 || depth < ZONES[index + 1].threshold);
+    return '<div class="map-zone' + (reached ? " active" : "") + '" style="--zone-color:' + zoneItem.color + '"><b>' + zoneItem.name + '</b><span>' + (depth >= zoneItem.threshold ? "EXPLORED" : "KEEP DIVING") + '</span></div>';
+  }).join("");
+  const allMisses = records.filter(Boolean).flatMap((record) => record.misses.map((word) => ({ category: record.question.category, word })));
+  const reviewNote = $("#review-note");
+  if (allMisses.length) {
+    reviewNote.hidden = false;
+    reviewNote.innerHTML = "<b>TEACHER REVIEW · CHECK THESE WORDS</b><ul>" + allMisses.map((item) => '<li>' + escapeHtml(item.word) + ' <span>(' + escapeHtml(item.category) + ')</span></li>').join("") + "</ul><span>Add valid missing examples to <code>data/questions.json</code> after checking them.</span>";
+  } else {
+    reviewNote.hidden = true;
+    reviewNote.innerHTML = "";
+  }
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+}
+
+async function startGame(mode) {
+  if (questionSet.length !== 7) {
+    showToast("Loading the word list… one moment!");
+    const loaded = questionsReadyPromise ? await questionsReadyPromise : false;
+    if (!loaded || questionSet.length !== 7) {
+      showToast(questionLoadError || "The word list could not be loaded. Please refresh the page.");
+      return;
+    }
+  }
+  currentMode = mode;
+  currentQuestions = questionSet.slice();
+  currentIndex = 0;
+  score = 0;
+  records = [];
+  currentMisses = [];
+  setScreen(playScreen);
+  renderQuestion();
+}
+
+function showToast(message) {
+  const toast = $("#toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  window.setTimeout(() => toast.classList.remove("show"), 2800);
+}
+
+function playChime(kind) {
+  if (!soundEnabled) return;
+  try {
+    audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)();
+    audioContext.resume().catch(() => {});
+    const cues = {
+      bubble: [[260, 0, .10, .035], [410, .06, .09, .022]],
+      common: [[523, 0, .16, .04]],
+      uncommon: [[523, 0, .16, .035], [698, .11, .20, .04]],
+      rare: [[523, 0, .26, .024], [659, .02, .30, .022], [784, .04, .34, .022]],
+      superRare: [[523, 0, .30, .024], [659, .07, .29, .024], [784, .14, .32, .024], [1047, .23, .37, .027]],
+      legendary: [[392, 0, .22, .026], [523, .10, .22, .028], [659, .20, .25, .029],
+        [784, .32, .40, .032], [1047, .32, .48, .025], [523, .32, .45, .022]],
+      pass: [[392, 0, .13, .025], [330, .10, .16, .022]]
+    };
+    (cues[kind] || cues.common).forEach(([frequency, offset, duration, volume]) => {
+      const start = audioContext.currentTime + offset;
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      oscillator.type = kind === "bubble" ? "sine" : "triangle";
+      oscillator.frequency.setValueAtTime(frequency, start);
+      if (kind === "bubble") oscillator.frequency.exponentialRampToValueAtTime(frequency * 1.4, start + duration);
+      gain.gain.setValueAtTime(.001, start);
+      gain.gain.exponentialRampToValueAtTime(volume, start + .018);
+      gain.gain.exponentialRampToValueAtTime(.001, start + duration);
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+      oscillator.start(start);
+      oscillator.stop(start + duration);
+    });
+  } catch (_) {
+    // Sound is optional; the game remains playable without it.
+  }
+}
+
+async function loadQuestions() {
+  try {
+    const response = await fetch("./data/questions.json", { cache: "no-store" });
+    if (!response.ok) throw new Error("Could not find data/questions.json. Upload that file with the website.");
+    const publishedQuestions = await response.json();
+    if (!Array.isArray(publishedQuestions)) throw new Error("data/questions.json must contain a list of questions.");
+    if (publishedQuestions.length !== 7) throw new Error("Found " + publishedQuestions.length + " questions. The game needs exactly 7 in data/questions.json.");
+    questionSet = publishedQuestions;
+    try {
+      const savedDraft = localStorage.getItem(DRAFT_KEY);
+      if (savedDraft) {
+        const parsedDraft = JSON.parse(savedDraft);
+        if (Array.isArray(parsedDraft) && parsedDraft.length === 7 && parsedDraft.every((question) => question && Array.isArray(question.answers))) questionSet = parsedDraft;
+      }
+    } catch (_) {
+      // Ignore unavailable or damaged local drafts and use the published question file.
+    }
+    return true;
+  } catch (error) {
+    console.error(error);
+    questionLoadError = error.message || "Could not load the question list.";
+    showToast(questionLoadError);
+    questionSet = [];
+    return false;
+  }
+}
+
+document.querySelectorAll("[data-mode]").forEach((button) => button.addEventListener("click", () => startGame(button.dataset.mode)));
+answerForm.addEventListener("submit", submitAnswer);
+$("#next-button").addEventListener("click", goNext);
+$("#stop-button").addEventListener("click", stopAfterReveal);
+$("#play-again").addEventListener("click", () => startGame(currentMode));
+function toggleSound(event) {
+  soundEnabled = !soundEnabled;
+  document.querySelectorAll("#sound-toggle, #game-sound-toggle").forEach((button) => {
+    button.setAttribute("aria-pressed", String(soundEnabled));
+    const label = button.querySelector(".sound-label");
+    if (label) label.textContent = soundEnabled ? "SOUND ON" : "SOUND OFF";
+  });
+  if (soundEnabled) playChime("common");
+}
+$("#sound-toggle").addEventListener("click", toggleSound);
+$("#game-sound-toggle").addEventListener("click", toggleSound);
+
+questionsReadyPromise = loadQuestions();

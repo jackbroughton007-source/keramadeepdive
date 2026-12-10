@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#8edbf1" />
+    <meta name="description" content="A friendly English vocabulary dive for Japanese classrooms." />
+    <title>Kerama Deep Dive · English Ocean Quest</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./dive.css" />
+    <script defer src="./game.js"></script>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="#home" aria-label="Kerama Deep Dive home">
+          <span class="brand-mark" aria-hidden="true"><i></i></span>
+          <span>KERAMA <b>DEEP DIVE</b></span>
+        </a>
+        <div class="topbar-right">
+          <span class="edition-tag">ENGLISH OCEAN QUEST · 英語のたび</span>
+          <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" title="Toggle sound effects">
+            <span aria-hidden="true">♫</span><span class="sound-label">SOUND OFF</span>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="screen home-screen active" id="home-screen" aria-labelledby="home-title">
+          <div class="home-copy">
+            <p class="eyebrow"><span aria-hidden="true">✦</span> THINK OF A WORD · EXPLORE THE SEA</p>
+            <h1 id="home-title">KERAMA<br /><span>DEEP DIVE</span></h1>
+            <p class="home-intro">Can you dive through the waters of Kerama? Name a word for each category. Rarer answers take you deeper!</p>
+            <p class="home-intro-ja" lang="ja">おだいに合う英単語を言おう。めずらしい答えほど、海の深くまで進めるよ！</p>
+            <div class="mode-title">CHOOSE YOUR DIVE <span lang="ja">あそびかた</span></div>
+            <div class="mode-buttons">
+              <button class="mode-card mode-solo" data-mode="solo" type="button">
+                <span class="mode-icon" aria-hidden="true">1P</span>
+                <span class="mode-name">SOLO DIVE</span>
+                <span class="mode-ja" lang="ja">ひとりでチャレンジ</span>
+                <span class="mode-arrow" aria-hidden="true">↓</span>
+              </button>
+              <button class="mode-card mode-class" data-mode="class" type="button">
+                <span class="mode-icon" aria-hidden="true">クラス</span>
+                <span class="mode-name">CLASS DIVE</span>
+                <span class="mode-ja" lang="ja">みんなでチャレンジ</span>
+                <span class="mode-arrow" aria-hidden="true">↓</span>
+              </button>
+            </div>
+            <div class="how-to"><span aria-hidden="true">◈</span><span><b>7 WORD CHALLENGES</b> <i>·</i> 30 SECONDS EACH <i>·</i> ONE WORD AT A TIME</span></div>
+            <a class="teacher-link" href="./editor.html"><span aria-hidden="true">✎</span> TEACHER WORD LIST EDITOR <span lang="ja">ことばリストを編集</span></a>
+          </div>
+
+          <div class="home-scene" aria-label="A bright pixel-art ocean ready to explore">
+            <div class="scene-title"><span>THE OCEAN IS FULL OF</span><b>BIG WORDS!</b></div>
+            <div class="sun-glow"></div>
+            <div class="pixel-cloud cloud-one"></div><div class="pixel-cloud cloud-two"></div>
+            <div class="surface-line"></div>
+            <div class="sunbeam beam-one"></div><div class="sunbeam beam-two"></div>
+            <div class="home-fish fish-one"><i></i></div><div class="home-fish fish-two"><i></i></div>
+            <div class="home-sub"><span class="sub-window"></span><span class="sub-periscope"></span><span class="sub-propeller"></span><span class="sub-bubble"></span></div>
+            <div class="home-reef reef-left"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="home-reef reef-right"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="scene-depth-label"><span>YOUR ADVENTURE</span><b>STARTS HERE</b><span class="down-arrow">▼</span></div>
+          </div>
+        </section>
+
+        <section class="screen play-screen" id="play-screen" aria-labelledby="question-title" hidden>
+          <div class="ocean-world" id="ocean-world" aria-hidden="true">
+            <div class="ocean-scroll" id="ocean-scroll">
+              <div class="ocean-panels">
+                <div class="ocean-panel ocean-panel-reef"></div>
+                <div class="ocean-panel ocean-panel-kelp"></div>
+                <div class="ocean-panel ocean-panel-trench"></div>
+              </div>
+              <img class="surface-boat" src="./public/assets/dive-boat.png" alt="" />
+              <div class="waterline"></div>
+              <div class="surface-school"><i></i><i></i><i></i><i></i></div>
+              <div class="light-ray ray-one"></div><div class="light-ray ray-two"></div>
+              <div class="distant-fish fish-a"></div><div class="distant-fish fish-b"></div><div class="distant-fish fish-c"></div>
+              <div class="distant-fish deep-creature fish-d"></div><div class="distant-fish deep-creature fish-e"></div><div class="distant-fish deep-creature fish-f"></div>
+              <div class="bubbles bubbles-one"><i></i><i></i><i></i><i></i></div><div class="bubbles bubbles-two"><i></i><i></i><i></i></div>
+              <div class="distant-fish ambient-fish ambient-fish-1"></div>
+              <div class="distant-fish ambient-fish ambient-fish-2"></div>
+              <div class="distant-fish ambient-fish ambient-fish-3"></div>
+              <div class="distant-fish ambient-fish ambient-fish-4"></div>
+              <div class="distant-fish ambient-fish ambient-fish-5"></div>
+              <div class="distant-fish ambient-fish ambient-fish-6"></div>
+              <div class="distant-fish ambient-fish ambient-fish-7"></div>
+              <div class="distant-fish ambient-fish ambient-fish-8"></div>
+              <div class="bubbles ocean-bubble-stream ocean-bubble-stream-1"><i></i><i></i><i></i></div>
+              <div class="bubbles ocean-bubble-stream ocean-bubble-stream-2"><i></i><i></i><i></i></div>
+              <div class="bubbles ocean-bubble-stream ocean-bubble-stream-3"><i></i><i></i><i></i></div>
+              <div class="bubbles ocean-bubble-stream ocean-bubble-stream-4"><i></i><i></i><i></i></div>
+              <div class="bubbles ocean-bubble-stream ocean-bubble-stream-5"><i></i><i></i><i></i></div>
+              <div class="distant-fish deep-creature deep-ray"></div>
+              <div class="distant-fish deep-creature deep-eel"></div>
+              <div class="pixel-grain"></div>
+            </div>
+            <div class="bubbles dive-bubbles"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="bubbles bubble-current current-left"><i></i><i></i><i></i></div>
+            <div class="bubbles bubble-current current-right"><i></i><i></i><i></i></div>
+            <div class="depth-ticks" aria-hidden="true">
+              <div class="depth-ruler-scale" id="depth-ruler-scale"></div>
+              <span class="depth-marker">YOU</span>
+            </div>
+            <div class="submarine" id="submarine"><img src="./public/assets/dive-sub.png" alt="" /></div>
+          </div>
+          <div class="dive-hud">
+            <div class="hud-stat depth-stat"><span class="hud-label">DEPTH</span><b id="depth-value">0m</b><span id="depth-zone" class="zone-name">SURFACE</span></div>
+            <div class="hud-stat score-stat"><span class="hud-label">SCORE</span><b id="score-total">0</b><span>POINTS</span></div>
+            <button class="game-sound" id="game-sound-toggle" type="button" aria-label="Toggle sound" aria-pressed="false">♫</button>
+          </div>
+
+          <div class="dive-content">
+            <article class="question-card">
+              <div class="question-card-top"><span class="round-kicker" id="prompt-kicker">PROMPT 1 OF 7</span></div>
+              <div class="prompt-block">
+                <h1 id="question-title">Name a fruit</h1>
+                <p class="prompt-ja" id="question-ja" lang="ja">果物を1つ言おう</p>
+              </div>
+            </article>
+
+            <form class="answer-form" id="answer-form" autocomplete="off">
+              <label class="visually-hidden" for="answer-input">Your English answer</label>
+              <div class="answer-field-wrap">
+                <div class="timer-box" id="timer-box" aria-live="off"><span class="timer-icon" aria-hidden="true">◷</span><b id="timer-value">30</b><span class="timer-unit" id="timer-unit">SEC</span></div>
+                <input id="answer-input" name="answer" type="text" maxlength="40" placeholder="Type one answer…" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="answer-feedback" />
+                <button class="submit-button" type="submit"><span>DIVE</span></button>
+              </div>
+              <p class="answer-feedback" id="answer-feedback" aria-live="polite"></p>
+            </form>
+
+          </div>
+          <p class="sinking-word" id="sinking-word"></p>
+          <div class="reveal-backdrop" id="reveal-backdrop" hidden>
+            <section class="reveal-card" id="reveal-card" role="region" aria-labelledby="reveal-title">
+              <div class="reveal-topline"><span id="reveal-round">PROMPT 1</span><span class="reveal-depth-label">DIVE UPDATE</span></div>
+              <span id="reveal-icon" class="reveal-icon" aria-hidden="true"></span>
+              <div class="reveal-rarity" id="reveal-rarity">COMMON FIND</div>
+              <div class="reveal-word-wrap"><p class="reveal-word-label" id="reveal-word-label">WORD FOUND!</p><h2 id="reveal-title">Apple</h2><p class="reveal-translation" id="reveal-translation" lang="ja">りんご</p></div>
+              <p class="reveal-depth-gain" id="reveal-depth-gain"></p>
+              <div class="reveal-score"><span aria-hidden="true">✦</span><b id="reveal-score-value">+0</b><span>POINTS</span></div>
+              <section class="more-words" id="more-words" aria-label="More words in this category" hidden><div class="more-words-heading">OTHER WORDS TO EXPLORE <span lang="ja">ほかのことば</span></div><div class="more-words-list" id="more-words-list"></div></section>
+              <div class="reveal-actions"><button class="stop-button" id="stop-button" type="button"><span>SURFACE</span><span lang="ja">おわる</span></button><button class="next-button" id="next-button" type="button"><span id="next-button-label">NEXT PROMPT</span><span lang="ja">つぎのおだい</span><span aria-hidden="true">↓</span></button></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="screen results-screen" id="results-screen" aria-labelledby="results-title" hidden>
+          <div class="results-ocean" aria-hidden="true"><div class="result-sunbeam"></div><div class="result-fish"></div><div class="result-reef"></div></div>
+          <div class="results-header">
+            <p class="eyebrow"><span aria-hidden="true">✦</span> DIVE COMPLETE · おつかれさま！</p>
+            <h1 id="results-title">LOOK HOW<br /><span>FAR YOU WENT!</span></h1>
+            <div class="result-depth-card"><span>DEEPEST POINT</span><b id="result-depth">0m</b><strong id="result-zone">SURFACE</strong><small><span id="final-score">0</span> POINTS</small></div>
+            <p class="results-mode" id="results-mode"></p>
+          </div>
+          <div class="results-board">
+            <section class="round-recap"><div class="results-section-title"><span>YOUR WORD JOURNEY</span><span lang="ja">ことばのたび</span></div><div class="round-recap-list" id="round-recap-list"></div></section>
+            <section class="depth-map"><div class="results-section-title"><span>DIVE MAP</span><span lang="ja">たんけんマップ</span></div><div class="dive-map-content" id="dive-map-content"></div></section>
+          </div>
+          <div class="review-note" id="review-note" hidden></div>
+          <button class="play-again-button" id="play-again" type="button"><span>DIVE AGAIN</span><span lang="ja">もう一度チャレンジ</span><span aria-hidden="true">↓</span></button>
+        </section>
+      </main>
+
+      <footer class="site-footer"><span>MADE FOR CURIOUS MINDS</span><span aria-hidden="true">✦</span><span lang="ja">英語のことばを見つけよう</span></footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

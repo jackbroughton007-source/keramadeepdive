@@ -697,30 +697,25 @@
   }
 }
 
-/* Cast each landing's accent into the water around the submarine. */
+/* A small pool of tier-colored light travels with the submarine. */
 #play-screen .submarine img { position: relative; }
 #play-screen .submarine::before {
   content: "";
-  inset: -55px -48px;
+  inset: -23px -26px;
   width: auto;
   height: auto;
   background: radial-gradient(ellipse,
     var(--answer-accent, transparent) 0%,
-    color-mix(in srgb, var(--answer-accent, transparent) 42%, transparent) 39%,
+    color-mix(in srgb, var(--answer-accent, transparent) 36%, transparent) 42%,
     transparent 72%);
   opacity: 0;
-  scale: .8;
   pointer-events: none;
-  transition: opacity .3s ease-out, scale .45s ease-out;
 }
-#play-screen.landed[data-tier="uncommon"] .submarine::before { opacity: .22; scale: .85; }
-#play-screen.landed[data-tier="rare"] .submarine::before { opacity: .47; scale: 1; }
-#play-screen.landed[data-tier="superRare"] .submarine::before { opacity: .65; scale: 1.16; }
-#play-screen.landed[data-tier="legendary"] .submarine::before {
-  opacity: .92;
-  scale: 1.34;
-  transition-delay: .24s;
-}
+#play-screen.diving .submarine::before { transition: opacity .24s ease-out; }
+#play-screen.diving[data-tier="uncommon"] .submarine::before { opacity: .12; }
+#play-screen.diving[data-tier="rare"] .submarine::before { opacity: .2; }
+#play-screen.diving[data-tier="superRare"] .submarine::before { opacity: .28; }
+#play-screen.diving[data-tier="legendary"] .submarine::before { opacity: .38; }
 @media (prefers-reduced-motion: reduce) {
   #play-screen .submarine::before { transition: none; }
 }

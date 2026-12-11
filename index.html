@@ -77,9 +77,12 @@
           <div class="ocean-world" id="ocean-world" aria-hidden="true">
             <div class="ocean-scroll" id="ocean-scroll">
               <div class="ocean-panels">
-                <div class="ocean-panel ocean-panel-reef"></div>
-                <div class="ocean-panel ocean-panel-kelp"></div>
-                <div class="ocean-panel ocean-panel-trench"></div>
+                <div class="ocean-panel ocean-panel-reef" style="--band-start: 0%"></div>
+                <div class="ocean-panel ocean-panel-reef ocean-panel-mirrored" style="--band-start: 31%"></div>
+                <div class="ocean-panel ocean-panel-kelp" style="--band-start: 62%"></div>
+                <div class="ocean-panel ocean-panel-kelp ocean-panel-mirrored" style="--band-start: 93%"></div>
+                <div class="ocean-panel ocean-panel-trench" style="--band-start: 126%"></div>
+                <div class="ocean-panel ocean-panel-trench ocean-panel-mirrored ocean-panel-last" style="--band-start: 164%"></div>
               </div>
               <img class="surface-boat" src="./public/assets/dive-boat.png" alt="" />
               <div class="waterline"></div>
@@ -124,12 +127,18 @@
             </div>
             <div class="submarine" id="submarine"><img src="./public/assets/dive-sub.png" alt="" /></div>
           </div>
+          <h2 class="surface-heading" id="surface-heading"><span class="surface-title-place">KERAMA</span><span class="surface-title-dive">DEEP DIVE</span></h2>
+          <div class="surface-controls" id="surface-controls" hidden>
+            <button class="next-button" id="begin-descent" type="button"><span>BEGIN DESCENT ↓</span><span lang="ja">海へもぐる</span></button>
+            <button class="stop-button" id="launch-home" type="button"><span>← HOME</span><span lang="ja">ホームへ</span></button>
+          </div>
+          <p id="cinematic-status" class="visually-hidden" role="status"></p>
           <div class="dive-hud">
             <div class="hud-stat depth-stat"><span class="hud-label">DEPTH</span><b id="depth-value">0m</b><span id="depth-zone" class="zone-name">SURFACE</span></div>
             <div class="hud-stat score-stat"><span class="hud-label">SCORE</span><b id="score-total">0</b><span>POINTS</span></div>
             <div class="dive-nav">
               <button class="game-sound" id="game-sound-toggle" type="button" aria-label="Toggle sound" aria-pressed="false">♫</button>
-              <button class="stop-button dive-end-button" id="end-dive" type="button"><span>END DIVE</span><span lang="ja">終了</span></button>
+              <button class="stop-button dive-end-button" id="end-dive" type="button"><span>SURFACE ↑</span><span lang="ja">終了</span></button>
             </div>
           </div>
 
@@ -165,7 +174,7 @@
               <div class="reveal-word-wrap"><h2 id="reveal-title">Apple</h2><p class="reveal-translation" id="reveal-translation" lang="ja">りんご</p></div>
               <p class="reveal-depth-gain" id="reveal-depth-gain"></p>
               <div class="reveal-score"><span aria-hidden="true">✦</span><b id="reveal-score-value">+0</b><span>POINTS</span></div>
-              <div class="reveal-actions"><button class="stop-button" id="stop-button" type="button"><span>END DIVE</span><span lang="ja">おわる</span></button><button class="next-button" id="next-button" type="button"><span id="next-button-label">NEXT PROMPT</span><span lang="ja">つぎのおだい</span><span aria-hidden="true">↓</span></button></div>
+              <div class="reveal-actions"><button class="stop-button" id="stop-button" type="button"><span>SURFACE ↑</span><span lang="ja">おわる</span></button><button class="next-button" id="next-button" type="button"><span id="next-button-label">NEXT PROMPT</span><span lang="ja">つぎのおだい</span><span aria-hidden="true">↓</span></button></div>
             </section>
           </div>
         </section>

@@ -24,42 +24,45 @@
 
 #play-screen .ocean-scroll {
   --surface: 2.6%;
-  height: 700%;
+  height: calc(100% * var(--ocean-screens, 14));
   background: linear-gradient(to bottom,
     #93d5e5 0%, #c9e9ea var(--surface), #328fa1 var(--surface),
     #238998 14%, #155669 27%, #162b49 46%, #111b38 62%,
     #080e23 80%, #030611 100%);
 }
 
-/* Distinct paintings overlap through open water, with the sky kept separate. */
+/* Keep the seven-screen artwork scale even when the camera route is longer. */
 #play-screen .ocean-panels {
   position: absolute;
-  inset: var(--surface) 0 0;
+  inset: var(--surface) 0 auto;
+  height: calc(700% / var(--ocean-screens) - var(--surface));
 }
 
 #play-screen .ocean-panel {
   position: absolute;
   inset-inline: 0;
+  top: var(--band-start);
   height: 38%;
   background: var(--zone-art) center / cover no-repeat;
   mask-image: linear-gradient(transparent, #000 17%, #000 77%, transparent);
 }
 
 #play-screen .ocean-panel-reef {
-  top: 0;
   --zone-art: url("./public/assets/dive-zone-reef.png");
 }
 
 #play-screen .ocean-panel-kelp {
-  top: 31%;
   --zone-art: url("./public/assets/dive-zone-kelp-walls.png");
   filter: brightness(.83);
 }
 
 #play-screen .ocean-panel-trench {
-  bottom: 0;
   --zone-art: url("./public/assets/dive-zone-trench.png");
   filter: brightness(.7);
+}
+
+#play-screen .ocean-panel-mirrored { transform: scaleX(-1); }
+#play-screen .ocean-panel-last {
   mask-image: linear-gradient(transparent, #000 19%);
 }
 
@@ -371,7 +374,15 @@
   transition-timing-function: cubic-bezier(.42, 0, .58, 1);
 }
 
-#play-screen.diving .submarine { animation-duration: var(--dive-duration); }
+#play-screen.diving .submarine {
+  animation: sub-descent var(--dive-duration) ease-in-out both;
+}
+
+@keyframes sub-descent {
+  0%, 100% { translate: -50% -50%; rotate: 0deg; }
+  36% { translate: -50% calc(-50% + var(--sub-dip)); rotate: var(--sub-pitch); }
+  72% { translate: -50% calc(-50% + var(--sub-dip) * .6); rotate: 0deg; }
+}
 #play-screen.diving .dive-bubbles i { animation-duration: var(--bubble-speed); }
 #play-screen.diving .dive-bubbles {
   scale: 1.2;
@@ -887,3 +898,107 @@
   48% { transform: translate(12px, -4px) rotate(1deg); }
   72%, 100% { transform: translate(43px, 1px) rotate(3deg); }
 }
+
+/* The launch travels through the surface before the scored dive begins. */
+#play-screen .ocean-world {
+  --surface-height: 18.2%;
+  background: #93d5e5;
+}
+#play-screen .ocean-scroll {
+  --surface: calc(var(--surface-height) / var(--ocean-screens));
+  transform: translate3d(0, calc(var(--launch-shift) / var(--ocean-screens) - var(--depth-metres, 0) * var(--pixels-per-metre, 0px)), 0);
+  transition: none;
+}
+#play-screen[data-phase="surface"] .ocean-scroll,
+#play-screen[data-phase="ascent"] .ocean-scroll {
+  transform: translate3d(0, calc(28% / var(--ocean-screens)), 0);
+}
+#play-screen[data-phase="surface"] .ocean-scroll,
+#play-screen[data-phase="surface"] .submarine { transition: none; }
+#play-screen[data-phase="launch"] .ocean-scroll { transition: transform 2s ease-in-out; }
+#play-screen[data-phase="launch"] .submarine { transition-duration: 2s; }
+#play-screen[data-phase="ascent"] .ocean-scroll { transition: transform 1.75s ease-in-out; }
+#play-screen[data-phase="ascent"] .submarine { transition-duration: 1.75s; }
+#play-screen:is([data-phase="surface"], [data-phase="ascent"]) .submarine {
+  top: calc(var(--surface-height) + 34%);
+  left: 52%;
+}
+#play-screen:is([data-phase="surface"], [data-phase="ascent"]) .ocean-world::after { opacity: 0; }
+#play-screen[data-phase] :is(.dive-content, .depth-ticks, .hud-stat, .dive-end-button) {
+  visibility: hidden;
+  pointer-events: none;
+}
+#play-screen[data-phase="ascent"] .dive-hud { visibility: hidden; }
+#play-screen[data-phase="launch"] .dive-bubbles {
+  scale: 1.65;
+}
+#play-screen[data-phase="launch"] .dive-bubbles i {
+  animation-duration: .82s;
+  animation-iteration-count: 2;
+}
+#play-screen .surface-controls {
+  position: absolute;
+  z-index: 6;
+  inset: 68% 0 auto;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+#play-screen .surface-controls button { min-height: 52px; padding: 9px 12px; }
+#play-screen #begin-descent span:first-child { font-size: 9px; }
+
+@media (max-width: 600px) {
+  #play-screen .ocean-world { --surface-height: 30.8%; }
+  #play-screen .surface-controls { top: 76%; }
+}
+
+/* Set the title inside the sky rather than in a separate panel. */
+#play-screen:is([data-phase="surface"], [data-phase="ascent"]) .ocean-world {
+  background: linear-gradient(#6abcca, #93d5e5 28%);
+}
+#play-screen .surface-heading {
+  display: none;
+  position: absolute;
+  z-index: 4;
+  top: clamp(24px, 7.5dvh, 76px);
+  inset-inline: 10px;
+  margin: 0;
+  color: #fff2cb;
+  font: min(10vw, 13dvh, 132px)/1 var(--pixel-font);
+  text-align: center;
+  pointer-events: none;
+}
+#play-screen[data-phase="surface"] .surface-heading {
+  display: grid;
+  justify-items: center;
+  gap: .12em;
+}
+#play-screen .surface-heading span {
+  display: block;
+  white-space: nowrap;
+}
+#play-screen .surface-title-place {
+  color: #173c56;
+  font-size: .68em;
+  letter-spacing: .085em;
+  text-shadow: 0 .055em #d3efea;
+}
+#play-screen .surface-title-dive {
+  letter-spacing: -.075em;
+  -webkit-text-stroke: .032em #163b53;
+  paint-order: stroke fill;
+  text-shadow: 0 .055em #2d6a74, 0 .09em #173c56, 0 .13em #0c3049;
+}
+
+@media (max-width: 600px) and (min-height: 550px) {
+  #play-screen .surface-heading { top: 13%; }
+}
+
+/* Camera, marks and milestones all use the same metre scale. */
+#play-screen .depth-ruler-scale {
+  transform: translateY(calc(var(--ruler-distance, 0) * var(--pixels-per-metre, 0px)));
+}
+#play-screen .zone-milestone {
+  transform: translateY(calc(var(--milestone-distance, 0) * var(--pixels-per-metre, 0px)));
+}
+#play-screen.diving .ocean-world::after { transition: none; }

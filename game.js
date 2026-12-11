@@ -15,8 +15,12 @@ const ZONES = [
 const ROUND_SECONDS = 30;
 const QUESTIONS_PER_DIVE = 7;
 const PROMPT_READING_MS = 1200;
+const LAUNCH_MS = 2000;
+const SURFACE_MS = 1750;
 const RULER_INTERVAL = 25;
-const RULER_PIXELS_PER_TICK = 28;
+const OCEAN_SCREEN_HEIGHTS = 14;
+const LAUNCH_TRAVEL = .36;
+const SCORED_TRAVEL = OCEAN_SCREEN_HEIGHTS - 1 - LAUNCH_TRAVEL;
 const RULER_TICKS_EACH_SIDE = 25;
 const DEPTH_METERS_PER_POINT = 0.25;
 const MAX_DIVE_DEPTH = 5600;
@@ -31,6 +35,16 @@ const answerFeedback = $("#answer-feedback");
 const answerForm = $("#answer-form");
 const submitButton = answerForm.querySelector('button[type="submit"]');
 const rulerScale = $("#depth-ruler-scale");
+const oceanWorld = $("#ocean-world");
+oceanWorld.style.setProperty("--ocean-screens", OCEAN_SCREEN_HEIGHTS);
+oceanWorld.style.setProperty("--launch-shift", -LAUNCH_TRAVEL * 100 + "%");
+
+new ResizeObserver(([entry]) => {
+  const height = entry.contentRect.height;
+  if (!height) return;
+  const pixelsPerMetre = height * SCORED_TRAVEL / MAX_DIVE_DEPTH;
+  oceanWorld.style.setProperty("--pixels-per-metre", pixelsPerMetre + "px");
+}).observe(oceanWorld);
 const milestoneLines = ZONES.slice(1).map((zone) => {
   const line = document.createElement("div");
   line.className = "zone-milestone";
@@ -54,6 +68,7 @@ let secondsLeft = ROUND_SECONDS;
 let roundEndsAt = 0;
 let timerId = null;
 let readingTimer = null;
+let cinematicTimer = null;
 let scoreFrame = 0;
 let records = [];
 let currentMisses = [];
@@ -85,15 +100,21 @@ function zoneForDepth(depth) {
 }
 
 function renderDepth(depth, highlightedMilestone) {
+  oceanWorld.style.setProperty("--depth-metres", depth);
+  const progress = depth / MAX_DIVE_DEPTH;
+  oceanWorld.style.setProperty("--depth-shade", String(progress * .48));
+  oceanWorld.style.setProperty("--surface-bubbles", String(Math.max(0, 1 - progress * 3)));
+  oceanWorld.style.setProperty("--far-shift", progress * 15 + "%");
+  oceanWorld.style.setProperty("--mid-shift", progress * 12 + "vh");
   for (const { zone, line } of milestoneLines) {
     const distance = zone.threshold - depth;
-    const position = distance / RULER_INTERVAL * RULER_PIXELS_PER_TICK;
+
     const visibility = Math.max(0, 1 - Math.abs(distance) / 175);
     const emphasis = zone === highlightedMilestone ? Math.max(0, 1 - Math.abs(distance) / 38) : 0;
-    line.style.transform = "translateY(" + position + "px)";
+    line.style.setProperty("--milestone-distance", distance);
     line.style.opacity = String(visibility * .46 + emphasis * .54);
   }
-  $("#depth-value").textContent = depth.toLocaleString("en-US") + "m";
+  $("#depth-value").textContent = Math.round(depth).toLocaleString("en-US") + "m";
   $("#depth-zone").textContent = depth === 0 ? "SURFACE" : zoneForDepth(depth).name;
   const base = Math.floor(depth / RULER_INTERVAL) * RULER_INTERVAL;
   if (base !== rulerBase) {
@@ -105,32 +126,16 @@ function renderDepth(depth, highlightedMilestone) {
       const major = metres % 100 === 0;
       const label = major ? '<span>' + metres.toLocaleString("en-US") + 'm</span>' : '';
       ticks.push('<div class="ruler-tick' + (major ? ' major' : '') + '" style="top:' +
-        offset * RULER_PIXELS_PER_TICK + 'px">' + label + '</div>');
+        'calc(' + offset * RULER_INTERVAL + ' * var(--pixels-per-metre))">' + label + '</div>');
     }
     rulerScale.innerHTML = ticks.join("");
   }
-  const shift = (base - depth) / RULER_INTERVAL * RULER_PIXELS_PER_TICK;
-  rulerScale.style.transform = 'translateY(' + shift + 'px)';
+  rulerScale.style.setProperty("--ruler-distance", base - depth);
 }
 
-function updateDepthDisplay({ counters = true } = {}) {
-  const depth = depthForScore(score);
-  if (counters) {
-    renderDepth(depth);
-    $("#score-total").textContent = score.toLocaleString("en-US");
-  }
-  const shade = Math.min(depth / MAX_DIVE_DEPTH * 0.48, 0.48);
-  $("#ocean-world").style.setProperty("--depth-shade", shade.toFixed(2));
-  // Keep the surface readable and make early, small dives visible.
-  const depthTravel = Math.log1p(depth / 460) / Math.log1p(MAX_DIVE_DEPTH / 460);
-  const successfulRounds = records.filter((record) => record?.answer).length;
-  const roundTravel = currentQuestions.length ? successfulRounds / currentQuestions.length : 0;
-  const travel = depthTravel * 0.73 + roundTravel * 0.27;
-  const world = $("#ocean-world");
-  world.style.setProperty("--surface-bubbles", String(Math.max(0, 1 - travel * 3)));
-  world.style.setProperty("--world-shift", -travel * (600 / 7) + "%");
-  world.style.setProperty("--far-shift", travel * 15 + "%");
-  world.style.setProperty("--mid-shift", travel * 12 + "vh");
+function updateDepthDisplay() {
+  renderDepth(depthForScore(score));
+  $("#score-total").textContent = score.toLocaleString("en-US");
 }
 
 function renderQuestion() {
@@ -292,7 +297,7 @@ function finishRound(answer, status) {
   }
 }
 
-const DIVE_TIMINGS = [2500, 2750, 3000, 3400, 3800];
+const DIVE_TIMINGS = [2200, 2500, 2850, 3200, 3700];
 const TIER_ICONS = ["·", "◇", "✦", "✧", "✷"];
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -324,15 +329,16 @@ function animateDive(tier, record) {
   playScreen.style.setProperty("--answer-accent", tier.color);
   playScreen.style.setProperty("--dive-duration", duration + "ms");
   playScreen.style.setProperty("--bubble-speed", (1.65 - rank * .25) + "s");
+  playScreen.style.setProperty("--sub-dip", [13, 20, 30, 46, 62][rank] + "px");
+  playScreen.style.setProperty("--sub-pitch", [3, 5, 7, 10, 13][rank] + "deg");
   playScreen.classList.add("diving");
-  updateDepthDisplay({ counters: false });
   playChime(duration ? "sink" : "bubble");
   const bubbleMoments = rank >= 3 ? [.25, .5, .75] : [.34, .69];
   let nextBubble = 0;
 
   countTo(duration, (t) => {
     const eased = t * t * (3 - 2 * t);
-    const depth = Math.round(previousDepth + (record.depthAfter - previousDepth) * eased);
+    const depth = previousDepth + (record.depthAfter - previousDepth) * eased;
     renderDepth(depth, deepestCrossed);
     if (t < .96 && t >= bubbleMoments[nextBubble]) {
       playChime("drift");
@@ -411,21 +417,52 @@ function goNext() {
   renderQuestion();
 }
 
+function beginDescent() {
+  if (playScreen.dataset.phase !== "surface") return;
+  $("#surface-controls").hidden = true;
+  playScreen.dataset.phase = "launch";
+  $("#cinematic-status").textContent = "Beginning descent · もぐります";
+  playChime("launch");
+  const finish = () => {
+    delete playScreen.dataset.phase;
+    playScreen.setAttribute("aria-labelledby", "question-title");
+    $("#cinematic-status").textContent = "";
+    renderQuestion();
+  };
+  if (reducedMotion.matches) finish();
+  else cinematicTimer = window.setTimeout(finish, LAUNCH_MS);
+}
+
 function endDive() {
+  if (playScreen.dataset.phase === "ascent") return;
   cancelAnimationFrame(scoreFrame);
-  revealBackdrop.hidden = true;
   clearInterval(timerId);
   clearTimeout(readingTimer);
+  clearTimeout(cinematicTimer);
+  revealBackdrop.hidden = true;
   answerInput.disabled = true;
   submitButton.disabled = true;
   playScreen.classList.remove("diving", "landed");
-  renderResults();
-  setScreen(resultsScreen);
-  $("#results-title").focus({ preventScroll: true });
+  playScreen.dataset.phase = "ascent";
+  $("#cinematic-status").textContent = "Returning to the surface · 海面へ戻ります";
+  playChime("surface");
+  const finish = () => {
+    renderResults();
+    setScreen(resultsScreen);
+    delete playScreen.dataset.phase;
+    $("#cinematic-status").textContent = "";
+    $("#results-title").focus({ preventScroll: true });
+  };
+  if (reducedMotion.matches) finish();
+  else cinematicTimer = window.setTimeout(finish, SURFACE_MS);
 }
 
 function goHome() {
+  clearTimeout(cinematicTimer);
   setScreen(homeScreen);
+  delete playScreen.dataset.phase;
+  $("#surface-controls").hidden = true;
+  $("#cinematic-status").textContent = "";
   $("#home-title").focus({ preventScroll: true });
 }
 
@@ -527,9 +564,19 @@ async function startGame(mode) {
   score = 0;
   records = [];
   currentMisses = [];
-  playChime("continue");
+  clearTimeout(cinematicTimer);
+  clearTimeout(readingTimer);
+  clearInterval(timerId);
+  cancelAnimationFrame(scoreFrame);
+  revealBackdrop.hidden = true;
+  playScreen.classList.remove("diving", "landed");
+  playScreen.style.removeProperty("--dive-duration");
+  playScreen.dataset.phase = "surface";
+  playScreen.setAttribute("aria-labelledby", "surface-heading");
+  updateDepthDisplay();
+  $("#surface-controls").hidden = false;
   setScreen(playScreen);
-  renderQuestion();
+  $("#begin-descent").focus({ preventScroll: true });
 }
 
 function showToast(message) {
@@ -553,6 +600,9 @@ function playChime(kind) {
       submit: [[540, 0, .09, .045, 300, "sine"]],
       retry: [[280, .08, .14, .035, 210, "sine"]],
       bubble: [[280, 0, .11, .04, 490, "sine"]],
+      launch: [[390, 0, .42, .045, 170], [150, .32, 1.25, .053, 54, "sine"],
+        [315, .52, .16, .034, 165, "sine"], [340, .79, .14, .027, 175, "sine"]],
+      surface: [[120, 0, .64, .041, 255, "sine"], [270, .62, .28, .038, 460], [520, 1.03, .26, .026, 670]],
       sink: [[190, .04, .47, .065, 72, "sine"], [395, .12, .23, .025, 167]],
       drift: [[270, 0, .13, .032, 435, "sine"], [440, .055, .09, .019, 590, "sine"]],
       continue: [[330, 0, .15, .043, 420, "sine"], [520, .09, .18, .045, 360]],
@@ -626,6 +676,8 @@ answerForm.addEventListener("submit", submitAnswer);
 $("#next-button").addEventListener("click", goNext);
 $("#stop-button").addEventListener("click", endDive);
 $("#end-dive").addEventListener("click", endDive);
+$("#begin-descent").addEventListener("click", beginDescent);
+$("#launch-home").addEventListener("click", goHome);
 $("#results-home").addEventListener("click", goHome);
 $("#game-home-link").addEventListener("click", (event) => {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;

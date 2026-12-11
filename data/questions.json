@@ -1654,6 +1654,1132 @@
         "word": "nautilus",
         "ja": "オウムガイ",
         "tier": "legendary"
+      },
+      {
+        "word": "porcupine",
+        "ja": "ヤマアラシ",
+        "tier": "rare",
+        "aliases": [
+          "porcupines"
+        ]
+      },
+      {
+        "word": "skunk",
+        "ja": "スカンク",
+        "tier": "uncommon",
+        "aliases": [
+          "skunks"
+        ]
+      },
+      {
+        "word": "beaver",
+        "ja": "ビーバー",
+        "tier": "uncommon",
+        "aliases": [
+          "beavers"
+        ]
+      },
+      {
+        "word": "buffalo",
+        "ja": "バッファロー",
+        "tier": "uncommon",
+        "aliases": [
+          "buffaloes",
+          "buffalos"
+        ]
+      },
+      {
+        "word": "water buffalo",
+        "ja": "水牛",
+        "tier": "uncommon",
+        "aliases": [
+          "water buffaloes",
+          "suigyu"
+        ]
+      },
+      {
+        "word": "bison",
+        "ja": "バイソン",
+        "tier": "rare",
+        "aliases": [
+          "American bison"
+        ]
+      },
+      {
+        "word": "ox",
+        "ja": "雄牛",
+        "tier": "uncommon",
+        "aliases": [
+          "oxen"
+        ]
+      },
+      {
+        "word": "bull",
+        "ja": "雄牛",
+        "tier": "uncommon",
+        "aliases": [
+          "bulls"
+        ]
+      },
+      {
+        "word": "alpaca",
+        "ja": "アルパカ",
+        "tier": "uncommon",
+        "aliases": [
+          "alpacas"
+        ]
+      },
+      {
+        "word": "llama",
+        "ja": "ラマ",
+        "tier": "rare",
+        "aliases": [
+          "llamas"
+        ]
+      },
+      {
+        "word": "mule",
+        "ja": "ラバ",
+        "tier": "rare",
+        "aliases": [
+          "mules"
+        ]
+      },
+      {
+        "word": "moose",
+        "ja": "ヘラジカ",
+        "tier": "rare"
+      },
+      {
+        "word": "reindeer",
+        "ja": "トナカイ",
+        "tier": "uncommon",
+        "aliases": [
+          "caribou"
+        ]
+      },
+      {
+        "word": "elk",
+        "ja": "アメリカアカシカ",
+        "tier": "rare"
+      },
+      {
+        "word": "gazelle",
+        "ja": "ガゼル",
+        "tier": "rare"
+      },
+      {
+        "word": "antelope",
+        "ja": "レイヨウ",
+        "tier": "rare"
+      },
+      {
+        "word": "hyena",
+        "ja": "ハイエナ",
+        "tier": "uncommon",
+        "aliases": [
+          "hyenas"
+        ]
+      },
+      {
+        "word": "coyote",
+        "ja": "コヨーテ",
+        "tier": "rare",
+        "aliases": [
+          "coyotes"
+        ]
+      },
+      {
+        "word": "jackal",
+        "ja": "ジャッカル",
+        "tier": "superRare"
+      },
+      {
+        "word": "lynx",
+        "ja": "オオヤマネコ",
+        "tier": "rare"
+      },
+      {
+        "word": "bobcat",
+        "ja": "ボブキャット",
+        "tier": "rare"
+      },
+      {
+        "word": "cougar",
+        "ja": "ピューマ",
+        "tier": "rare",
+        "aliases": [
+          "puma",
+          "mountain lion"
+        ]
+      },
+      {
+        "word": "jaguar",
+        "ja": "ジャガー",
+        "tier": "uncommon",
+        "aliases": [
+          "jaguars"
+        ]
+      },
+      {
+        "word": "panther",
+        "ja": "ヒョウの仲間",
+        "tier": "rare",
+        "aliases": [
+          "black panther"
+        ]
+      },
+      {
+        "word": "snow leopard",
+        "ja": "ユキヒョウ",
+        "tier": "superRare"
+      },
+      {
+        "word": "orangutan",
+        "ja": "オランウータン",
+        "tier": "uncommon",
+        "aliases": [
+          "orangutang",
+          "orang utan"
+        ]
+      },
+      {
+        "word": "baboon",
+        "ja": "ヒヒ",
+        "tier": "rare"
+      },
+      {
+        "word": "gibbon",
+        "ja": "テナガザル",
+        "tier": "superRare"
+      },
+      {
+        "word": "lemur",
+        "ja": "キツネザル",
+        "tier": "rare",
+        "aliases": [
+          "lemurs"
+        ]
+      },
+      {
+        "word": "slender loris",
+        "ja": "スレンダーロリス",
+        "tier": "legendary",
+        "aliases": [
+          "loris"
+        ]
+      },
+      {
+        "word": "macaque",
+        "ja": "マカク",
+        "tier": "superRare"
+      },
+      {
+        "word": "Japanese macaque",
+        "ja": "ニホンザル",
+        "tier": "rare",
+        "aliases": [
+          "Japanese monkey",
+          "snow monkey"
+        ]
+      },
+      {
+        "word": "marmoset",
+        "ja": "マーモセット",
+        "tier": "superRare"
+      },
+      {
+        "word": "squirrel monkey",
+        "ja": "リスザル",
+        "tier": "rare"
+      },
+      {
+        "word": "wombat",
+        "ja": "ウォンバット",
+        "tier": "rare"
+      },
+      {
+        "word": "wallaby",
+        "ja": "ワラビー",
+        "tier": "rare"
+      },
+      {
+        "word": "opossum",
+        "ja": "オポッサム",
+        "tier": "rare",
+        "aliases": [
+          "possum"
+        ]
+      },
+      {
+        "word": "Tasmanian devil",
+        "ja": "タスマニアデビル",
+        "tier": "superRare"
+      },
+      {
+        "word": "echidna",
+        "ja": "ハリモグラ",
+        "tier": "legendary",
+        "aliases": [
+          "spiny anteater"
+        ]
+      },
+      {
+        "word": "sugar glider",
+        "ja": "フクロモモンガ",
+        "tier": "rare"
+      },
+      {
+        "word": "flying squirrel",
+        "ja": "ムササビ・モモンガ",
+        "tier": "rare"
+      },
+      {
+        "word": "flying fox",
+        "ja": "オオコウモリ",
+        "tier": "rare",
+        "aliases": [
+          "fruit bat"
+        ]
+      },
+      {
+        "word": "flying fish",
+        "ja": "トビウオ",
+        "tier": "rare"
+      },
+      {
+        "word": "leech",
+        "ja": "ヒル",
+        "tier": "rare",
+        "aliases": [
+          "leeches"
+        ]
+      },
+      {
+        "word": "gerbil",
+        "ja": "スナネズミ",
+        "tier": "rare"
+      },
+      {
+        "word": "chinchilla",
+        "ja": "チンチラ",
+        "tier": "rare"
+      },
+      {
+        "word": "chipmunk",
+        "ja": "シマリス",
+        "tier": "rare"
+      },
+      {
+        "word": "prairie dog",
+        "ja": "プレーリードッグ",
+        "tier": "rare"
+      },
+      {
+        "word": "marmot",
+        "ja": "マーモット",
+        "tier": "superRare"
+      },
+      {
+        "word": "muskrat",
+        "ja": "マスクラット",
+        "tier": "superRare"
+      },
+      {
+        "word": "tapir",
+        "ja": "バク",
+        "tier": "rare",
+        "aliases": [
+          "tapirs"
+        ]
+      },
+      {
+        "word": "okapi",
+        "ja": "オカピ",
+        "tier": "superRare"
+      },
+      {
+        "word": "wildebeest",
+        "ja": "ヌー",
+        "tier": "superRare",
+        "aliases": [
+          "gnu"
+        ]
+      },
+      {
+        "word": "booby",
+        "ja": "カツオドリ",
+        "tier": "superRare"
+      },
+      {
+        "word": "falcon",
+        "ja": "ハヤブサ",
+        "tier": "rare"
+      },
+      {
+        "word": "hawk",
+        "ja": "タカ",
+        "tier": "uncommon"
+      },
+      {
+        "word": "kite",
+        "ja": "トビ",
+        "tier": "rare",
+        "aliases": [
+          "black kite"
+        ]
+      },
+      {
+        "word": "vulture",
+        "ja": "ハゲワシ",
+        "tier": "rare"
+      },
+      {
+        "word": "condor",
+        "ja": "コンドル",
+        "tier": "superRare"
+      },
+      {
+        "word": "raven",
+        "ja": "ワタリガラス",
+        "tier": "rare"
+      },
+      {
+        "word": "magpie",
+        "ja": "カササギ",
+        "tier": "rare"
+      },
+      {
+        "word": "canary",
+        "ja": "カナリア",
+        "tier": "uncommon"
+      },
+      {
+        "word": "parakeet",
+        "ja": "インコ",
+        "tier": "uncommon",
+        "aliases": [
+          "budgie",
+          "budgerigar"
+        ]
+      },
+      {
+        "word": "cockatiel",
+        "ja": "オカメインコ",
+        "tier": "rare"
+      },
+      {
+        "word": "cockatoo",
+        "ja": "オウム",
+        "tier": "rare"
+      },
+      {
+        "word": "macaw",
+        "ja": "コンゴウインコ",
+        "tier": "superRare"
+      },
+      {
+        "word": "toucan",
+        "ja": "オオハシ",
+        "tier": "rare"
+      },
+      {
+        "word": "hummingbird",
+        "ja": "ハチドリ",
+        "tier": "rare",
+        "aliases": [
+          "humming bird"
+        ]
+      },
+      {
+        "word": "kingfisher",
+        "ja": "カワセミ",
+        "tier": "rare"
+      },
+      {
+        "word": "swallow",
+        "ja": "ツバメ",
+        "tier": "uncommon",
+        "aliases": [
+          "swallows"
+        ]
+      },
+      {
+        "word": "seabird",
+        "ja": "海鳥",
+        "tier": "uncommon",
+        "aliases": [
+          "sea bird"
+        ]
+      },
+      {
+        "word": "albatross",
+        "ja": "アホウドリ",
+        "tier": "superRare"
+      },
+      {
+        "word": "puffin",
+        "ja": "ツノメドリ",
+        "tier": "rare"
+      },
+      {
+        "word": "cormorant",
+        "ja": "ウ",
+        "tier": "superRare"
+      },
+      {
+        "word": "heron",
+        "ja": "サギ",
+        "tier": "rare"
+      },
+      {
+        "word": "egret",
+        "ja": "シラサギ",
+        "tier": "rare"
+      },
+      {
+        "word": "crane",
+        "ja": "ツル",
+        "tier": "uncommon"
+      },
+      {
+        "word": "stork",
+        "ja": "コウノトリ",
+        "tier": "rare"
+      },
+      {
+        "word": "ibis",
+        "ja": "トキの仲間",
+        "tier": "superRare"
+      },
+      {
+        "word": "Japanese crested ibis",
+        "ja": "トキ",
+        "tier": "superRare",
+        "aliases": [
+          "crested ibis",
+          "toki"
+        ]
+      },
+      {
+        "word": "quail",
+        "ja": "ウズラ",
+        "tier": "rare"
+      },
+      {
+        "word": "pheasant",
+        "ja": "キジ",
+        "tier": "rare"
+      },
+      {
+        "word": "duckling",
+        "ja": "アヒルのひな",
+        "tier": "uncommon"
+      },
+      {
+        "word": "gosling",
+        "ja": "ガチョウのひな",
+        "tier": "rare"
+      },
+      {
+        "word": "Komodo dragon",
+        "ja": "コモドオオトカゲ",
+        "tier": "rare"
+      },
+      {
+        "word": "monitor lizard",
+        "ja": "オオトカゲ",
+        "tier": "rare"
+      },
+      {
+        "word": "iguana",
+        "ja": "イグアナ",
+        "tier": "uncommon"
+      },
+      {
+        "word": "skink",
+        "ja": "トカゲ科のトカゲ",
+        "tier": "superRare"
+      },
+      {
+        "word": "cobra",
+        "ja": "コブラ",
+        "tier": "uncommon"
+      },
+      {
+        "word": "python",
+        "ja": "ニシキヘビ",
+        "tier": "rare"
+      },
+      {
+        "word": "anaconda",
+        "ja": "アナコンダ",
+        "tier": "rare"
+      },
+      {
+        "word": "viper",
+        "ja": "クサリヘビ",
+        "tier": "rare"
+      },
+      {
+        "word": "rattlesnake",
+        "ja": "ガラガラヘビ",
+        "tier": "rare",
+        "aliases": [
+          "rattle snake"
+        ]
+      },
+      {
+        "word": "sea snake",
+        "ja": "ウミヘビ",
+        "tier": "uncommon"
+      },
+      {
+        "word": "green sea turtle",
+        "ja": "アオウミガメ",
+        "tier": "rare",
+        "aliases": [
+          "green turtle"
+        ]
+      },
+      {
+        "word": "hawksbill turtle",
+        "ja": "タイマイ",
+        "tier": "superRare",
+        "aliases": [
+          "hawksbill sea turtle"
+        ]
+      },
+      {
+        "word": "loggerhead turtle",
+        "ja": "アカウミガメ",
+        "tier": "superRare",
+        "aliases": [
+          "loggerhead sea turtle"
+        ]
+      },
+      {
+        "word": "leatherback turtle",
+        "ja": "オサガメ",
+        "tier": "legendary",
+        "aliases": [
+          "leatherback sea turtle"
+        ]
+      },
+      {
+        "word": "tree frog",
+        "ja": "アマガエル",
+        "tier": "uncommon"
+      },
+      {
+        "word": "bullfrog",
+        "ja": "ウシガエル",
+        "tier": "rare",
+        "aliases": [
+          "bull frog"
+        ]
+      },
+      {
+        "word": "firefly",
+        "ja": "ホタル",
+        "tier": "uncommon",
+        "aliases": [
+          "fire fly",
+          "lightning bug"
+        ]
+      },
+      {
+        "word": "silkworm",
+        "ja": "カイコ",
+        "tier": "rare",
+        "aliases": [
+          "silk worm"
+        ]
+      },
+      {
+        "word": "praying mantis",
+        "ja": "カマキリ",
+        "tier": "uncommon",
+        "aliases": [
+          "mantis"
+        ]
+      },
+      {
+        "word": "stick insect",
+        "ja": "ナナフシ",
+        "tier": "rare",
+        "aliases": [
+          "walking stick",
+          "stick bug"
+        ]
+      },
+      {
+        "word": "leaf insect",
+        "ja": "コノハムシ",
+        "tier": "superRare",
+        "aliases": [
+          "walking leaf"
+        ]
+      },
+      {
+        "word": "earwig",
+        "ja": "ハサミムシ",
+        "tier": "superRare"
+      },
+      {
+        "word": "flea",
+        "ja": "ノミ",
+        "tier": "rare",
+        "aliases": [
+          "fleas"
+        ]
+      },
+      {
+        "word": "tick",
+        "ja": "マダニ",
+        "tier": "rare",
+        "aliases": [
+          "ticks"
+        ]
+      },
+      {
+        "word": "scorpion",
+        "ja": "サソリ",
+        "tier": "uncommon",
+        "aliases": [
+          "scorpions"
+        ]
+      },
+      {
+        "word": "tarantula",
+        "ja": "タランチュラ",
+        "tier": "rare"
+      },
+      {
+        "word": "termite",
+        "ja": "シロアリ",
+        "tier": "rare",
+        "aliases": [
+          "termites"
+        ]
+      },
+      {
+        "word": "bumblebee",
+        "ja": "マルハナバチ",
+        "tier": "rare",
+        "aliases": [
+          "bumble bee"
+        ]
+      },
+      {
+        "word": "hornet",
+        "ja": "スズメバチ",
+        "tier": "rare"
+      },
+      {
+        "word": "lady beetle",
+        "ja": "てんとう虫",
+        "tier": "uncommon"
+      },
+      {
+        "word": "slug",
+        "ja": "ナメクジ",
+        "tier": "uncommon",
+        "aliases": [
+          "slugs"
+        ]
+      },
+      {
+        "word": "moon jellyfish",
+        "ja": "ミズクラゲ",
+        "tier": "rare",
+        "aliases": [
+          "moon jelly"
+        ]
+      },
+      {
+        "word": "box jellyfish",
+        "ja": "ハコクラゲ",
+        "tier": "superRare"
+      },
+      {
+        "word": "stonefish",
+        "ja": "オニダルマオコゼ",
+        "tier": "superRare"
+      },
+      {
+        "word": "anglerfish",
+        "ja": "チョウチンアンコウなど",
+        "tier": "rare",
+        "aliases": [
+          "angler fish"
+        ]
+      },
+      {
+        "word": "swordfish",
+        "ja": "メカジキ",
+        "tier": "rare",
+        "aliases": [
+          "sword fish"
+        ]
+      },
+      {
+        "word": "marlin",
+        "ja": "カジキ",
+        "tier": "rare"
+      },
+      {
+        "word": "sardine",
+        "ja": "イワシ",
+        "tier": "uncommon",
+        "aliases": [
+          "sardines"
+        ]
+      },
+      {
+        "word": "mackerel",
+        "ja": "サバ",
+        "tier": "uncommon"
+      },
+      {
+        "word": "anchovy",
+        "ja": "カタクチイワシ",
+        "tier": "rare",
+        "aliases": [
+          "anchovies"
+        ]
+      },
+      {
+        "word": "grouper",
+        "ja": "ハタ",
+        "tier": "rare"
+      },
+      {
+        "word": "parrotfish",
+        "ja": "ブダイ",
+        "tier": "rare",
+        "aliases": [
+          "parrot fish"
+        ]
+      },
+      {
+        "word": "butterflyfish",
+        "ja": "チョウチョウウオ",
+        "tier": "rare",
+        "aliases": [
+          "butterfly fish"
+        ]
+      },
+      {
+        "word": "damselfish",
+        "ja": "スズメダイ",
+        "tier": "superRare",
+        "aliases": [
+          "damsel fish"
+        ]
+      },
+      {
+        "word": "surgeonfish",
+        "ja": "ニザダイの仲間",
+        "tier": "superRare",
+        "aliases": [
+          "surgeon fish",
+          "blue tang",
+          "tang"
+        ]
+      },
+      {
+        "word": "barracuda",
+        "ja": "オニカマス",
+        "tier": "rare"
+      },
+      {
+        "word": "wrasse",
+        "ja": "ベラ",
+        "tier": "rare"
+      },
+      {
+        "word": "tropical fish",
+        "ja": "熱帯魚",
+        "tier": "uncommon"
+      },
+      {
+        "word": "rainbow trout",
+        "ja": "ニジマス",
+        "tier": "rare"
+      },
+      {
+        "word": "trout",
+        "ja": "マス",
+        "tier": "uncommon"
+      },
+      {
+        "word": "catfish",
+        "ja": "ナマズ",
+        "tier": "uncommon",
+        "aliases": [
+          "cat fish"
+        ]
+      },
+      {
+        "word": "bass",
+        "ja": "バス",
+        "tier": "rare",
+        "aliases": [
+          "black bass"
+        ]
+      },
+      {
+        "word": "flatfish",
+        "ja": "カレイなど",
+        "tier": "rare",
+        "aliases": [
+          "flat fish"
+        ]
+      },
+      {
+        "word": "flounder",
+        "ja": "カレイなど",
+        "tier": "rare"
+      },
+      {
+        "word": "halibut",
+        "ja": "オヒョウ",
+        "tier": "superRare"
+      },
+      {
+        "word": "hammerhead shark",
+        "ja": "シュモクザメ",
+        "tier": "rare",
+        "aliases": [
+          "hammerhead"
+        ]
+      },
+      {
+        "word": "great white shark",
+        "ja": "ホホジロザメ",
+        "tier": "rare",
+        "aliases": [
+          "great white",
+          "white shark"
+        ]
+      },
+      {
+        "word": "tiger shark",
+        "ja": "イタチザメ",
+        "tier": "rare"
+      },
+      {
+        "word": "reef shark",
+        "ja": "サンゴ礁にすむサメ",
+        "tier": "rare"
+      },
+      {
+        "word": "sawfish",
+        "ja": "ノコギリエイ",
+        "tier": "superRare",
+        "aliases": [
+          "saw fish"
+        ]
+      },
+      {
+        "word": "electric ray",
+        "ja": "シビレエイ",
+        "tier": "superRare"
+      },
+      {
+        "word": "giant squid",
+        "ja": "ダイオウイカ",
+        "tier": "rare"
+      },
+      {
+        "word": "giant octopus",
+        "ja": "巨大なタコ",
+        "tier": "rare"
+      },
+      {
+        "word": "blue-ringed octopus",
+        "ja": "ヒョウモンダコ",
+        "tier": "superRare",
+        "aliases": [
+          "blue ring octopus"
+        ]
+      },
+      {
+        "word": "crayfish",
+        "ja": "ザリガニ",
+        "tier": "uncommon",
+        "aliases": [
+          "crawfish",
+          "crawdad"
+        ]
+      },
+      {
+        "word": "king crab",
+        "ja": "タラバガニ",
+        "tier": "rare"
+      },
+      {
+        "word": "snow crab",
+        "ja": "ズワイガニ",
+        "tier": "rare"
+      },
+      {
+        "word": "fiddler crab",
+        "ja": "シオマネキ",
+        "tier": "superRare"
+      },
+      {
+        "word": "horseshoe crab",
+        "ja": "カブトガニ",
+        "tier": "superRare"
+      },
+      {
+        "word": "krill",
+        "ja": "オキアミ",
+        "tier": "superRare"
+      },
+      {
+        "word": "barnacle",
+        "ja": "フジツボ",
+        "tier": "superRare",
+        "aliases": [
+          "barnacles"
+        ]
+      },
+      {
+        "word": "sea slug",
+        "ja": "ウミウシ",
+        "tier": "rare",
+        "aliases": [
+          "nudibranch"
+        ]
+      },
+      {
+        "word": "sea anemone",
+        "ja": "イソギンチャク",
+        "tier": "rare",
+        "aliases": [
+          "anemone"
+        ]
+      },
+      {
+        "word": "sand dollar",
+        "ja": "カシパン",
+        "tier": "legendary"
+      },
+      {
+        "word": "sea sponge",
+        "ja": "海綿動物",
+        "tier": "superRare",
+        "aliases": [
+          "sponge"
+        ]
+      },
+      {
+        "word": "coral",
+        "ja": "サンゴ",
+        "tier": "uncommon",
+        "aliases": [
+          "coral polyp"
+        ]
+      },
+      {
+        "word": "manatee",
+        "ja": "マナティー",
+        "tier": "rare"
+      },
+      {
+        "word": "beluga whale",
+        "ja": "シロイルカ",
+        "tier": "rare",
+        "aliases": [
+          "beluga"
+        ]
+      },
+      {
+        "word": "harbor seal",
+        "ja": "ゼニガタアザラシ",
+        "tier": "superRare",
+        "aliases": [
+          "harbour seal"
+        ]
+      },
+      {
+        "word": "elephant seal",
+        "ja": "ゾウアザラシ",
+        "tier": "superRare"
+      },
+      {
+        "word": "leopard seal",
+        "ja": "ヒョウアザラシ",
+        "tier": "superRare"
+      },
+      {
+        "word": "stegosaurus",
+        "ja": "ステゴサウルス",
+        "tier": "rare"
+      },
+      {
+        "word": "velociraptor",
+        "ja": "ヴェロキラプトル",
+        "tier": "rare",
+        "aliases": [
+          "raptor"
+        ]
+      },
+      {
+        "word": "brachiosaurus",
+        "ja": "ブラキオサウルス",
+        "tier": "rare"
+      },
+      {
+        "word": "spinosaurus",
+        "ja": "スピノサウルス",
+        "tier": "rare"
+      },
+      {
+        "word": "ankylosaurus",
+        "ja": "アンキロサウルス",
+        "tier": "superRare"
+      },
+      {
+        "word": "diplodocus",
+        "ja": "ディプロドクス",
+        "tier": "superRare"
+      },
+      {
+        "word": "mammoth",
+        "ja": "マンモス",
+        "tier": "uncommon",
+        "aliases": [
+          "woolly mammoth"
+        ]
+      },
+      {
+        "word": "saber-toothed cat",
+        "ja": "剣歯ネコ",
+        "tier": "superRare",
+        "aliases": [
+          "saber tooth tiger",
+          "sabre tooth tiger",
+          "smilodon"
+        ]
+      },
+      {
+        "word": "dodo",
+        "ja": "ドードー",
+        "tier": "rare"
+      },
+      {
+        "word": "trilobite",
+        "ja": "三葉虫",
+        "tier": "superRare"
+      },
+      {
+        "word": "ammonite",
+        "ja": "アンモナイト",
+        "tier": "rare"
       }
     ]
   },

@@ -27,7 +27,7 @@ The existing five teacher-assigned tiers and point values remain:
 | Super Rare | 1,600 |
 | Legendary | 3,200 |
 
-Rarity is a classroom editorial judgment, not a claim about objective English word frequency. Each tier adds a fixed depth increment alongside its points: Common 50m, Uncommon 100m, Rare 200m, Super Rare 400m, and Legendary 800m. Seven Legendary answers reach 5,600m. Keep score visible and explain that depth is a game progression scale.
+Rarity estimates what Okinawan elementary and junior high English learners are likely to produce on each prompt. Familiar classroom vocabulary and local loanwords often belong in the lower tiers. Reserve higher tiers for less familiar English names and useful specific terms, and adjust after observing real class answers. Each tier adds a fixed depth increment alongside its points: Common 50m, Uncommon 100m, Rare 200m, Super Rare 400m, and Legendary 800m. Seven Legendary answers reach 5,600m. Keep score visible and explain that depth is a game progression scale.
 
 ## Visual and interaction direction
 

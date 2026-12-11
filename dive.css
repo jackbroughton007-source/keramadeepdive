@@ -627,7 +627,7 @@
 }
 
 #play-screen .reveal-card { isolation: isolate; position: relative; }
-#play-screen .super-rare-ray,
+#play-screen .super-rare-jelly,
 #play-screen .legendary-eel { display: none; }
 
 #play-screen .reveal-card:is([data-tier="common"], [data-tier="uncommon"]) .reveal-icon::after {
@@ -643,17 +643,24 @@
   animation: small-landing-bubbles .42s ease-out both;
 }
 
-#play-screen .reveal-card[data-tier="superRare"] .super-rare-ray {
-  display: block;
-  position: absolute;
-  z-index: -1;
-  top: 16%;
-  left: -30%;
-  width: 72%;
-  pointer-events: none;
-  animation: ray-crossing 1.35s ease-in-out both;
+#play-screen .reveal-card[data-tier="superRare"] .super-rare-jelly {
+  display: grid;
+  place-items: center;
+  height: 78px;
 }
-#play-screen .super-rare-ray img { display: block; width: 100%; height: auto; }
+#play-screen .super-rare-jelly img {
+  display: block;
+  width: 70px;
+  height: 78px;
+  object-fit: contain;
+  filter: brightness(1.3) drop-shadow(0 0 8px var(--tier-color));
+  animation: super-rare-pulse .8s ease-out both;
+}
+#play-screen .reveal-card[data-tier="superRare"] .reveal-icon {
+  height: 0;
+  top: -39px;
+  font-size: 0;
+}
 
 #play-screen .reveal-card[data-tier="legendary"] .reveal-icon { display: none; }
 #play-screen .reveal-card[data-tier="legendary"] .legendary-eel {
@@ -672,11 +679,10 @@
   from { opacity: .85; transform: translate(-50%, -45%) scale(.65); }
   to { opacity: 0; transform: translate(-50%, -150%) scale(1.5); }
 }
-@keyframes ray-crossing {
-  0% { opacity: 0; transform: translateX(-35%) rotate(-5deg); }
-  40% { opacity: .58; }
-  72% { opacity: .42; }
-  100% { opacity: 0; transform: translateX(185%) rotate(4deg); }
+@keyframes super-rare-pulse {
+  0% { opacity: 0; transform: translateY(4px) scale(.87); }
+  45% { opacity: 1; transform: translateY(-4px) scale(1.05); }
+  100% { opacity: 1; transform: none; }
 }
 @keyframes legendary-awakening {
   0% { opacity: 0; transform: translateY(7px); filter: brightness(.6); }
@@ -686,11 +692,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   #play-screen .reveal-card[data-tier] .reveal-icon::after { animation: none; }
-  #play-screen .reveal-card[data-tier="superRare"] .super-rare-ray {
-    left: 12%;
-    opacity: .28;
-    animation: none;
-  }
+  #play-screen .super-rare-jelly img { animation: none; }
   #play-screen .legendary-eel img {
     animation: none;
     filter: brightness(1.3) drop-shadow(0 0 9px var(--tier-color));
@@ -718,4 +720,170 @@
 #play-screen.diving[data-tier="legendary"] .submarine::before { opacity: .38; }
 @media (prefers-reduced-motion: reduce) {
   #play-screen .submarine::before { transition: none; }
+}
+
+/* Leave the landing in open water and give the submarine its own space. */
+#play-screen .reveal-backdrop {
+  background: none;
+}
+#play-screen .reveal-topline { display: none; }
+#play-screen .reveal-card {
+  width: min(340px, calc(100% - 40px));
+  overflow-wrap: anywhere;
+  text-shadow: 0 2px 8px #030916, 0 0 12px #030916;
+}
+#play-screen .submarine { transition: left .42s ease, top .42s ease; }
+#play-screen.landed .submarine { left: max(14%, calc(50% - 272px)); }
+
+.recap-entry { background: #0c2a42; }
+.recap-prompt { margin: 0; padding: 5px 7px; color: #b6e4eb; font-size: 16px; }
+.recap-suggestions { padding: 5px 7px; color: #d6f5fa; font-size: 16px; }
+.recap-suggestions summary { cursor: pointer; }
+.recap-suggestions summary span { margin-left: 6px; font-size: 12px; color: #b8dce5; }
+.recap-suggestions .more-words-list { margin-top: 5px; }
+
+@media (max-width: 650px) {
+  #play-screen.landed .submarine { left: 24%; top: 73%; }
+  #play-screen .reveal-backdrop { place-items: start center; }
+}
+
+/* Milestones share the ruler's midpoint and metres-per-pixel scale. */
+#play-screen .zone-milestones {
+  position: absolute;
+  z-index: 2;
+  inset: 16% 12px 16% 12px;
+  overflow: hidden;
+  pointer-events: none;
+  visibility: hidden;
+  mask-image: linear-gradient(transparent, #000 15%, #000 85%, transparent);
+}
+#play-screen.diving .zone-milestones { visibility: visible; }
+#play-screen .zone-milestone {
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1px;
+  color: var(--zone-accent);
+  opacity: 0;
+  background: linear-gradient(90deg, currentColor, transparent 38%, transparent 57%, currentColor);
+}
+#play-screen .zone-milestone span {
+  position: absolute;
+  right: 17px;
+  bottom: 7px;
+  padding: 2px 4px;
+  background: #081b31d9;
+  font: clamp(13px, 2vw, 19px)/1 var(--body-font);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  #play-screen.diving .zone-milestones { visibility: hidden; }
+}
+
+/* Keep the silhouettes muted against the water and vary their swim paths. */
+#play-screen .ocean-scroll .distant-fish {
+  opacity: .56;
+}
+#play-screen .surface-school {
+  opacity: .62;
+}
+#play-screen .ocean-scroll .deep-creature {
+  opacity: .48;
+  filter: brightness(.58) saturate(.55);
+}
+#play-screen .ocean-scroll .fish-f,
+#play-screen .ocean-scroll .deep-eel {
+  opacity: .4;
+  filter: brightness(.48) saturate(.5);
+}
+
+#play-screen .ocean-scroll :is(.fish-a, .ambient-fish-4, .deep-ray) {
+  left: 0;
+  right: auto;
+  animation: wildlife-crossing var(--crossing-time, 23s) linear infinite;
+  animation-delay: var(--crossing-offset, -8s);
+}
+#play-screen .ocean-scroll .ambient-fish-4 {
+  --crossing-time: 19s;
+  --crossing-offset: -15s;
+  scale: -1 1;
+  animation-direction: reverse;
+}
+#play-screen .ocean-scroll .deep-ray {
+  --crossing-time: 34s;
+  --crossing-offset: -21s;
+  scale: none;
+}
+
+#play-screen .ocean-scroll :is(.fish-b, .ambient-fish-2, .ambient-fish-6, .deep-eel) {
+  animation-name: wildlife-hold;
+}
+#play-screen .ocean-scroll :is(.fish-c, .ambient-fish-5, .fish-f) {
+  animation-name: wildlife-loop;
+  animation-direction: normal;
+}
+
+@keyframes wildlife-crossing {
+  0% { transform: translate(-180px, 0); }
+  28% { transform: translate(calc(28vw - 120px), -12px); }
+  65% { transform: translate(calc(65vw - 45px), 9px); }
+  100% { transform: translate(calc(100vw + 40px), 0); }
+}
+@keyframes wildlife-hold {
+  from { transform: translate(-9px, 4px) rotate(-2deg); }
+  to { transform: translate(11px, -7px) rotate(2deg); }
+}
+@keyframes wildlife-loop {
+  0%, 100% { transform: translate(-16px, 0); }
+  25% { transform: translate(0, -13px) rotate(-3deg); }
+  50% { transform: translate(19px, -3px); }
+  75% { transform: translate(4px, 11px) rotate(3deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #play-screen .ocean-scroll .fish-a { left: 15%; }
+  #play-screen .ocean-scroll .ambient-fish-4 { left: var(--habitat-x); }
+  #play-screen .ocean-scroll .deep-ray { left: 64%; }
+}
+
+#play-screen .ocean-scroll :is(.ocean-jelly, .ocean-squid) {
+  top: var(--creature-depth);
+  left: var(--creature-x);
+  background: var(--creature-art) center / contain no-repeat;
+  mask: none;
+  opacity: .52;
+  filter: brightness(.66) saturate(.55);
+  animation-delay: var(--creature-phase, -5s);
+}
+#play-screen .ocean-jelly {
+  --creature-art: url("./public/assets/dive-jelly-silhouette.png");
+  width: clamp(26px, 4.5vw, 57px);
+  height: clamp(47px, 8vw, 105px);
+  animation: jelly-drift 10s ease-in-out infinite alternate;
+}
+#play-screen .ocean-jelly-1 { --creature-depth: 13%; --creature-x: 83%; }
+#play-screen .ocean-jelly-2 { --creature-depth: 30%; --creature-x: 21%; --creature-phase: -2s; }
+#play-screen .ocean-jelly-3 { --creature-depth: 48%; --creature-x: 75%; --creature-phase: -7s; }
+#play-screen .ocean-jelly-4 { --creature-depth: 66%; --creature-x: 28%; --creature-phase: -3s; }
+#play-screen .ocean-jelly-5 { --creature-depth: 91%; --creature-x: 72%; --creature-phase: -9s; }
+
+#play-screen .ocean-squid {
+  --creature-art: url("./public/assets/dive-squid-silhouette.png");
+  width: clamp(49px, 7vw, 105px);
+  height: clamp(18px, 3.5vw, 50px);
+  animation: squid-jet 12s ease-in-out infinite alternate;
+}
+#play-screen .ocean-squid-1 { --creature-depth: 21%; --creature-x: 52%; --creature-phase: -4s; }
+#play-screen .ocean-squid-2 { --creature-depth: 40%; --creature-x: 65%; --creature-phase: -9s; scale: -1 1; }
+#play-screen .ocean-squid-3 { --creature-depth: 63%; --creature-x: 32%; --creature-phase: -3s; }
+#play-screen .ocean-squid-4 { --creature-depth: 86%; --creature-x: 46%; --creature-phase: -6s; scale: -1 1; }
+
+@keyframes jelly-drift {
+  0% { transform: translate(-8px, 14px) scaleY(1); }
+  45% { transform: translate(3px, -3px) scaleY(.9); }
+  100% { transform: translate(12px, -26px) scaleY(1); }
+}
+@keyframes squid-jet {
+  0%, 22% { transform: translate(-25px, 7px) rotate(-3deg); }
+  48% { transform: translate(12px, -4px) rotate(1deg); }
+  72%, 100% { transform: translate(43px, 1px) rotate(3deg); }
 }

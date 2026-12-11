@@ -31,6 +31,16 @@ const answerFeedback = $("#answer-feedback");
 const answerForm = $("#answer-form");
 const submitButton = answerForm.querySelector('button[type="submit"]');
 const rulerScale = $("#depth-ruler-scale");
+const milestoneLines = ZONES.slice(1).map((zone) => {
+  const line = document.createElement("div");
+  line.className = "zone-milestone";
+  line.style.setProperty("--zone-accent", zone.color);
+  const label = document.createElement("span");
+  label.textContent = zone.name + " · " + zone.threshold.toLocaleString("en-US") + " m";
+  line.append(label);
+  $("#zone-milestones").append(line);
+  return { zone, line };
+});
 let rulerBase = null;
 const revealBackdrop = $("#reveal-backdrop");
 const revealCard = $("#reveal-card");
@@ -49,6 +59,7 @@ let records = [];
 let currentMisses = [];
 let soundEnabled = false;
 let audioContext = null;
+let soundOutput = null;
 let questionsReadyPromise = null;
 let questionLoadError = "";
 
@@ -73,7 +84,15 @@ function zoneForDepth(depth) {
   return [...ZONES].reverse().find((zone) => depth >= zone.threshold) || ZONES[0];
 }
 
-function renderDepth(depth) {
+function renderDepth(depth, highlightedMilestone) {
+  for (const { zone, line } of milestoneLines) {
+    const distance = zone.threshold - depth;
+    const position = distance / RULER_INTERVAL * RULER_PIXELS_PER_TICK;
+    const visibility = Math.max(0, 1 - Math.abs(distance) / 175);
+    const emphasis = zone === highlightedMilestone ? Math.max(0, 1 - Math.abs(distance) / 38) : 0;
+    line.style.transform = "translateY(" + position + "px)";
+    line.style.opacity = String(visibility * .46 + emphasis * .54);
+  }
   $("#depth-value").textContent = depth.toLocaleString("en-US") + "m";
   $("#depth-zone").textContent = depth === 0 ? "SURFACE" : zoneForDepth(depth).name;
   const base = Math.floor(depth / RULER_INTERVAL) * RULER_INTERVAL;
@@ -162,6 +181,7 @@ function updateTimerDisplay() {
 
 function normalize(value) {
   return String(value || "")
+    .normalize("NFKC")
     .toLowerCase()
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
@@ -194,10 +214,15 @@ function acceptedForms(answer) {
 }
 
 function matchAnswer(input, question) {
-  const cleaned = normalize(input);
-  if (!cleaned || cleaned.length > 45) return null;
-  for (const answer of question.answers) {
-    if (acceptedForms(answer).includes(cleaned)) return answer;
+  const normalized = normalize(input);
+  if (!normalized || normalized.length > 45) return null;
+  const cleaned = normalized
+    .replace(/^(?:i can see|i can find|i can wear|i would wear|i wear|i eat|i have|i like|i go by) /, "")
+    .replace(/^(?:a pair of|a|an|the|some) /, "");
+  for (const form of new Set([normalized, cleaned])) {
+    for (const answer of question.answers) {
+      if (acceptedForms(answer).includes(form)) return answer;
+    }
   }
   const maxDistance = cleaned.length >= 9 ? 2 : cleaned.length >= 5 ? 1 : 0;
   if (!maxDistance) return null;
@@ -236,8 +261,10 @@ function submitAnswer(event) {
     answerInput.focus();
     return;
   }
+  playChime("submit");
   const answer = matchAnswer(raw, currentQuestions[currentIndex]);
   if (!answer) {
+    playChime("retry");
     addMissedAnswer(raw);
     answerFeedback.innerHTML = 'We don’t know that word yet. Try another! <span lang="ja">まだリストにないみたい。別の単語を試そう！</span>';
     answerFeedback.className = "answer-feedback feedback-error";
@@ -289,6 +316,9 @@ function animateDive(tier, record) {
   const rank = RARITIES.indexOf(tier);
   const duration = reducedMotion.matches ? 0 : DIVE_TIMINGS[rank];
   const previousDepth = depthForScore(record.scoreAfter - record.points);
+  const deepestCrossed = ZONES.slice().reverse().find((zone) =>
+    zone.threshold > previousDepth && zone.threshold <= record.depthAfter
+  );
   $("#sinking-word").textContent = record.answer.word;
   playScreen.dataset.tier = tier.key;
   playScreen.style.setProperty("--answer-accent", tier.color);
@@ -296,12 +326,18 @@ function animateDive(tier, record) {
   playScreen.style.setProperty("--bubble-speed", (1.65 - rank * .25) + "s");
   playScreen.classList.add("diving");
   updateDepthDisplay({ counters: false });
-  playChime("bubble");
+  playChime(duration ? "sink" : "bubble");
+  const bubbleMoments = rank >= 3 ? [.25, .5, .75] : [.34, .69];
+  let nextBubble = 0;
 
   countTo(duration, (t) => {
     const eased = t * t * (3 - 2 * t);
     const depth = Math.round(previousDepth + (record.depthAfter - previousDepth) * eased);
-    renderDepth(depth);
+    renderDepth(depth, deepestCrossed);
+    if (t < .96 && t >= bubbleMoments[nextBubble]) {
+      playChime("drift");
+      nextBubble += 1;
+    }
   }, () => {
     showReveal(record);
     const quickReveal = rank < 2;
@@ -336,33 +372,30 @@ function showReveal(record) {
   revealCard.classList.toggle("pass-mode", passed);
   $("#reveal-round").textContent = "PROMPT " + (currentIndex + 1) + (passed ? " · KEEP EXPLORING" : " · WORD FOUND!");
   $("#reveal-rarity").textContent = passed ? (record.status === "timeout" ? "TIME TO SURFACE" : "DIVE PAUSED") : tier.label.toUpperCase() + " FIND";
-  $("#reveal-word-label").textContent = passed ? "ONE WORD YOU COULD TRY" : "YOU FOUND THE WORD";
-  const sample = passed ? record.question.answers.find((item) => item.tier === "common") || record.question.answers[0] : answer;
-  $("#reveal-title").textContent = sample ? sample.word : "Keep exploring!";
-  $("#reveal-translation").textContent = sample ? sample.ja : "";
+  $("#reveal-title").textContent = answer ? answer.word : "Keep exploring!";
+  $("#reveal-translation").textContent = answer ? answer.ja : "つぎのおだいへ";
   const gainedMetres = depthForScore(record.points);
   $("#reveal-score-value").textContent = "+0";
   $("#reveal-depth-gain").textContent = "+" + gainedMetres + " m deeper";
   $("#next-button-label").textContent = currentIndex === currentQuestions.length - 1 ? "SEE YOUR DIVE MAP" : "NEXT PROMPT";
-  renderMoreWords(record);
   revealBackdrop.hidden = false;
   $("#next-button").focus({ preventScroll: true });
 }
 
-function renderMoreWords(record) {
-  const panel = $("#more-words");
-  const list = $("#more-words-list");
-  const rarityOrder = RARITIES.map((tier) => tier.key).reverse();
-  const currentWord = record.answer ? normalize(record.answer.word) : "";
-  const alternatives = record.question.answers
-    .filter((answer) => normalize(answer.word) !== currentWord)
-    .sort((left, right) => rarityOrder.indexOf(left.tier) - rarityOrder.indexOf(right.tier))
-    .slice(0, 3);
-  list.innerHTML = alternatives.map((answer) => {
-    const tier = tierFor(answer.tier);
-    return '<div class="more-word-row" style="--tier-color:' + tier.color + '"><span class="more-word-tier">' + escapeHtml(tier.label) + '</span><span class="more-word-name">' + escapeHtml(answer.word) + '</span><span class="more-word-ja" lang="ja">' + escapeHtml(answer.ja || "") + '</span></div>';
-  }).join("");
-  panel.hidden = alternatives.length === 0;
+function renderSuggestedWords(record) {
+  const submitted = record.answer ? normalize(record.answer.word) : "";
+  const available = record.question.answers.filter((answer) => normalize(answer.word) !== submitted);
+  const alternatives = [
+    available.find((answer) => answer.tier === "common"),
+    available.find((answer) => answer.tier === "rare") || available.find((answer) => answer.tier === "uncommon"),
+    available.find((answer) => answer.tier === "legendary") || available.find((answer) => answer.tier === "superRare")
+  ].filter(Boolean);
+  if (!alternatives.length) return "";
+  return '<details class="recap-suggestions"><summary>Other answers <span lang="ja">ほかのことば</span></summary><div class="more-words-list">' +
+    alternatives.map((answer) => {
+      const tier = tierFor(answer.tier);
+      return '<div class="more-word-row" style="--tier-color:' + tier.color + '"><span class="more-word-tier">' + escapeHtml(tier.label) + '</span><span class="more-word-name">' + escapeHtml(answer.word) + '</span><span class="more-word-ja" lang="ja">' + escapeHtml(answer.ja || "") + '</span></div>';
+    }).join("") + '</div></details>';
 }
 
 function goNext() {
@@ -373,6 +406,7 @@ function goNext() {
     endDive();
     return;
   }
+  playChime("continue");
   setScreen(playScreen);
   renderQuestion();
 }
@@ -411,7 +445,7 @@ function renderResults() {
     const wordText = record.answer ? record.answer.word : (record.status === "timeout" ? "Time's up" : "Passed");
     const translation = record.answer ? '<small lang="ja">' + escapeHtml(record.answer.ja) + '</small>' : '<small lang="ja">パス</small>';
     const tierName = tier ? tier.label : "SURFACE";
-    return '<div class="recap-row" style="--tier-color:' + (tier ? tier.color : "#9fc1cc") + '"><span class="recap-index">' + String(index + 1).padStart(2, "0") + '</span><span class="recap-word">' + escapeHtml(wordText) + translation + '</span><span class="recap-points">' + (record.points ? "+" + record.points : tierName) + '</span></div>';
+    return '<article class="recap-entry"><p class="recap-prompt">' + escapeHtml(record.question.promptEn) + '</p><div class="recap-row" style="--tier-color:' + (tier ? tier.color : "#9fc1cc") + '"><span class="recap-index">' + String(index + 1).padStart(2, "0") + '</span><span class="recap-word">' + escapeHtml(wordText) + translation + '</span><span class="recap-points">' + (record.points ? "+" + record.points : tierName) + '</span></div>' + renderSuggestedWords(record) + '</article>';
   }).join("") : "<p>No prompts completed yet.</p>";
   $("#dive-map-content").innerHTML = ZONES.map((zoneItem, index) => {
     const reached = depth >= zoneItem.threshold && (index === ZONES.length - 1 || depth < ZONES[index + 1].threshold);
@@ -493,6 +527,7 @@ async function startGame(mode) {
   score = 0;
   records = [];
   currentMisses = [];
+  playChime("continue");
   setScreen(playScreen);
   renderQuestion();
 }
@@ -508,29 +543,40 @@ function playChime(kind) {
   if (!soundEnabled) return;
   try {
     audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)();
-    audioContext.resume().catch(() => {});
+    if (!soundOutput) {
+      soundOutput = audioContext.createGain();
+      soundOutput.gain.value = .8;
+      soundOutput.connect(audioContext.destination);
+    }
+    if (audioContext.state === "suspended") audioContext.resume().catch(() => {});
     const cues = {
-      bubble: [[260, 0, .10, .035], [410, .06, .09, .022]],
-      common: [[523, 0, .16, .04]],
-      uncommon: [[523, 0, .16, .035], [698, .11, .20, .04]],
-      rare: [[523, 0, .26, .024], [659, .02, .30, .022], [784, .04, .34, .022]],
-      superRare: [[523, 0, .30, .024], [659, .07, .29, .024], [784, .14, .32, .024], [1047, .23, .37, .027]],
-      legendary: [[392, 0, .22, .026], [523, .10, .22, .028], [659, .20, .25, .029],
-        [784, .32, .40, .032], [1047, .32, .48, .025], [523, .32, .45, .022]],
+      submit: [[540, 0, .09, .045, 300, "sine"]],
+      retry: [[280, .08, .14, .035, 210, "sine"]],
+      bubble: [[280, 0, .11, .04, 490, "sine"]],
+      sink: [[190, .04, .47, .065, 72, "sine"], [395, .12, .23, .025, 167]],
+      drift: [[270, 0, .13, .032, 435, "sine"], [440, .055, .09, .019, 590, "sine"]],
+      continue: [[330, 0, .15, .043, 420, "sine"], [520, .09, .18, .045, 360]],
+      common: [[523, 0, .15, .055], [196, 0, .1, .025, 130, "sine"]],
+      uncommon: [[523, 0, .16, .051], [698, .11, .21, .05]],
+      rare: [[262, 0, .29, .042, 220, "sine"], [523, 0, .28, .04], [659, .028, .32, .034], [784, .055, .38, .036]],
+      superRare: [[196, 0, .3, .053, 145, "sine"], [523, 0, .30, .041], [659, .07, .29, .039],
+        [784, .14, .32, .041], [1047, .23, .37, .04], [1568, .26, .20, .015, 1430, "sine"]],
+      legendary: [[131, 0, .39, .07, 90, "sine"], [392, .025, .22, .045], [523, .10, .22, .045],
+        [659, .20, .25, .046], [784, .32, .40, .046], [1047, .32, .48, .035], [523, .32, .45, .034]],
       pass: [[392, 0, .13, .025], [330, .10, .16, .022]]
     };
-    (cues[kind] || cues.common).forEach(([frequency, offset, duration, volume]) => {
+    (cues[kind] || cues.common).forEach(([frequency, offset, duration, volume, endFrequency, waveform = "triangle"]) => {
       const start = audioContext.currentTime + offset;
       const oscillator = audioContext.createOscillator();
       const gain = audioContext.createGain();
-      oscillator.type = kind === "bubble" ? "sine" : "triangle";
+      oscillator.type = waveform;
       oscillator.frequency.setValueAtTime(frequency, start);
-      if (kind === "bubble") oscillator.frequency.exponentialRampToValueAtTime(frequency * 1.4, start + duration);
+      if (endFrequency) oscillator.frequency.exponentialRampToValueAtTime(endFrequency, start + duration);
       gain.gain.setValueAtTime(.001, start);
       gain.gain.exponentialRampToValueAtTime(volume, start + .018);
       gain.gain.exponentialRampToValueAtTime(.001, start + duration);
       oscillator.connect(gain);
-      gain.connect(audioContext.destination);
+      gain.connect(soundOutput);
       oscillator.start(start);
       oscillator.stop(start + duration);
     });
@@ -594,7 +640,8 @@ function toggleSound(event) {
     const label = button.querySelector(".sound-label");
     if (label) label.textContent = soundEnabled ? "SOUND ON" : "SOUND OFF";
   });
-  if (soundEnabled) playChime("common");
+  if (soundOutput) soundOutput.gain.setValueAtTime(soundEnabled ? .8 : 0, audioContext.currentTime);
+  if (soundEnabled) playChime("bubble");
 }
 $("#sound-toggle").addEventListener("click", toggleSound);
 $("#game-sound-toggle").addEventListener("click", toggleSound);

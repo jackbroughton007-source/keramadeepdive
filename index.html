@@ -103,11 +103,21 @@
               <div class="bubbles ocean-bubble-stream ocean-bubble-stream-5"><i></i><i></i><i></i></div>
               <div class="distant-fish deep-creature deep-ray"></div>
               <div class="distant-fish deep-creature deep-eel"></div>
+              <div class="distant-fish ocean-jelly ocean-jelly-1"></div>
+              <div class="distant-fish ocean-jelly ocean-jelly-2"></div>
+              <div class="distant-fish ocean-jelly ocean-jelly-3"></div>
+              <div class="distant-fish ocean-jelly ocean-jelly-4"></div>
+              <div class="distant-fish ocean-jelly ocean-jelly-5"></div>
+              <div class="distant-fish ocean-squid ocean-squid-1"></div>
+              <div class="distant-fish ocean-squid ocean-squid-2"></div>
+              <div class="distant-fish ocean-squid ocean-squid-3"></div>
+              <div class="distant-fish ocean-squid ocean-squid-4"></div>
               <div class="pixel-grain"></div>
             </div>
             <div class="bubbles dive-bubbles"><i></i><i></i><i></i><i></i><i></i><i></i></div>
             <div class="bubbles bubble-current current-left"><i></i><i></i><i></i></div>
             <div class="bubbles bubble-current current-right"><i></i><i></i><i></i></div>
+            <div class="zone-milestones" id="zone-milestones"></div>
             <div class="depth-ticks" aria-hidden="true">
               <div class="depth-ruler-scale" id="depth-ruler-scale"></div>
               <span class="depth-marker">YOU</span>
@@ -147,15 +157,14 @@
           <div class="reveal-backdrop" id="reveal-backdrop" hidden>
             <section class="reveal-card" id="reveal-card" role="region" aria-labelledby="reveal-title">
               <div class="reveal-topline"><span id="reveal-round">PROMPT 1</span><span class="reveal-depth-label">DIVE UPDATE</span></div>
-              <div class="super-rare-ray" aria-hidden="true"><img src="./public/assets/dive-deep-ray.png" alt="" /></div>
+              <div class="super-rare-jelly" aria-hidden="true"><img src="./public/assets/dive-jelly-silhouette.png" alt="" /></div>
               <div class="legendary-eel" aria-hidden="true"><img src="./public/assets/dive-deep-eel.png" alt="" /></div>
               <div class="rare-lanternfish" aria-hidden="true"><img src="./public/assets/dive-lanternfish.png" alt="" /></div>
               <span id="reveal-icon" class="reveal-icon" aria-hidden="true"></span>
               <div class="reveal-rarity" id="reveal-rarity">COMMON FIND</div>
-              <div class="reveal-word-wrap"><p class="reveal-word-label" id="reveal-word-label">WORD FOUND!</p><h2 id="reveal-title">Apple</h2><p class="reveal-translation" id="reveal-translation" lang="ja">りんご</p></div>
+              <div class="reveal-word-wrap"><h2 id="reveal-title">Apple</h2><p class="reveal-translation" id="reveal-translation" lang="ja">りんご</p></div>
               <p class="reveal-depth-gain" id="reveal-depth-gain"></p>
               <div class="reveal-score"><span aria-hidden="true">✦</span><b id="reveal-score-value">+0</b><span>POINTS</span></div>
-              <section class="more-words" id="more-words" aria-label="More words in this category" hidden><div class="more-words-heading">OTHER WORDS TO EXPLORE <span lang="ja">ほかのことば</span></div><div class="more-words-list" id="more-words-list"></div></section>
               <div class="reveal-actions"><button class="stop-button" id="stop-button" type="button"><span>END DIVE</span><span lang="ja">おわる</span></button><button class="next-button" id="next-button" type="button"><span id="next-button-label">NEXT PROMPT</span><span lang="ja">つぎのおだい</span><span aria-hidden="true">↓</span></button></div>
             </section>
           </div>

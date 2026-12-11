@@ -1,0 +1,12 @@
+{
+  "name": "keramadeepdive",
+  "main": "scripts/static-worker.mjs",
+  "compatibility_date": "2026-12-10",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS"
+  },
+  "build": {
+    "command": "node scripts/stage-assets.mjs"
+  }
+}

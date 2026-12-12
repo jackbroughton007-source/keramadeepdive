@@ -110,7 +110,13 @@ function renderDepth(depth, highlightedMilestone, landingDepth = null) {
   const lightBlend = Math.max(0, Math.min(1, (depth - 300) / 900));
   oceanWorld.style.setProperty("--headlight-level", lightBlend * lightBlend * (3 - 2 * lightBlend));
   const progress = Math.min(depth / ORIGINAL_MAX_DEPTH, 1);
-  oceanWorld.style.setProperty("--depth-shade", String(progress * .48));
+  const belowReef = Math.max(0, depth - 700);
+  // Ease out of the sunlit reef before the water starts absorbing light quickly.
+  const dimmingDepth = belowReef - 160 * (1 - Math.exp(-belowReef / 160));
+  const shallowShade = Math.min(depth, 700) / ORIGINAL_MAX_DEPTH * .48;
+  const depthShade = shallowShade + (.81 - shallowShade) * (1 - Math.pow(.5, dimmingDepth / 830));
+  oceanWorld.style.setProperty("--depth-shade", depthShade);
+  oceanWorld.style.setProperty("--plankton-visibility", Math.min(1, Math.max(0, (depth - 1500) / 2200)));
   oceanWorld.style.setProperty("--surface-bubbles", String(Math.max(0, 1 - progress * 3)));
   oceanWorld.style.setProperty("--far-shift", progress * 15 + "%");
   oceanWorld.style.setProperty("--mid-shift", progress * 12 + "vh");

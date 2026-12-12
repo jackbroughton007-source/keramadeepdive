@@ -17927,5 +17927,1086 @@
         ]
       }
     ]
+  },
+  {
+    "id": "trip-packing",
+    "category": "Packing for a trip",
+    "promptEn": "Name something you pack for a trip.",
+    "promptJa": "旅行に持っていくものを一つ答えよう。",
+    "answers": [
+      {
+        "word": "clothes",
+        "ja": "服",
+        "tier": "common",
+        "aliases": [
+          "clothing"
+        ]
+      },
+      {
+        "word": "bag",
+        "ja": "かばん",
+        "tier": "common",
+        "aliases": [
+          "bags"
+        ]
+      },
+      {
+        "word": "money",
+        "ja": "お金",
+        "tier": "common",
+        "aliases": [
+          "cash"
+        ]
+      },
+      {
+        "word": "phone",
+        "ja": "携帯電話",
+        "tier": "common",
+        "aliases": [
+          "mobile phone",
+          "cell phone",
+          "smartphone",
+          "smart phone"
+        ]
+      },
+      {
+        "word": "shoes",
+        "ja": "靴",
+        "tier": "common",
+        "aliases": [
+          "shoe"
+        ]
+      },
+      {
+        "word": "water",
+        "ja": "水",
+        "tier": "common"
+      },
+      {
+        "word": "towel",
+        "ja": "タオル",
+        "tier": "common",
+        "aliases": [
+          "towels"
+        ]
+      },
+      {
+        "word": "snacks",
+        "ja": "おやつ",
+        "tier": "common",
+        "aliases": [
+          "snack"
+        ]
+      },
+      {
+        "word": "shirt",
+        "ja": "シャツ",
+        "tier": "common",
+        "aliases": [
+          "shirts",
+          "T-shirt",
+          "T-shirts"
+        ]
+      },
+      {
+        "word": "socks",
+        "ja": "靴下",
+        "tier": "uncommon",
+        "aliases": [
+          "sock"
+        ]
+      },
+      {
+        "word": "underwear",
+        "ja": "下着",
+        "tier": "uncommon",
+        "aliases": [
+          "underpants"
+        ]
+      },
+      {
+        "word": "pajamas",
+        "ja": "パジャマ",
+        "tier": "uncommon",
+        "aliases": [
+          "pyjamas",
+          "PJs"
+        ]
+      },
+      {
+        "word": "jacket",
+        "ja": "上着",
+        "tier": "uncommon",
+        "aliases": [
+          "jackets"
+        ]
+      },
+      {
+        "word": "suitcase",
+        "ja": "スーツケース",
+        "tier": "uncommon",
+        "aliases": [
+          "suitcases",
+          "luggage"
+        ]
+      },
+      {
+        "word": "backpack",
+        "ja": "リュックサック",
+        "tier": "uncommon",
+        "aliases": [
+          "backpacks",
+          "rucksack"
+        ]
+      },
+      {
+        "word": "hat",
+        "ja": "帽子",
+        "tier": "uncommon",
+        "aliases": [
+          "hats",
+          "cap"
+        ]
+      },
+      {
+        "word": "wallet",
+        "ja": "財布",
+        "tier": "uncommon",
+        "aliases": [
+          "wallets",
+          "purse"
+        ]
+      },
+      {
+        "word": "camera",
+        "ja": "カメラ",
+        "tier": "uncommon",
+        "aliases": [
+          "cameras",
+          "digital camera"
+        ]
+      },
+      {
+        "word": "umbrella",
+        "ja": "傘",
+        "tier": "uncommon",
+        "aliases": [
+          "umbrellas"
+        ]
+      },
+      {
+        "word": "food",
+        "ja": "食べ物",
+        "tier": "uncommon"
+      },
+      {
+        "word": "book",
+        "ja": "本",
+        "tier": "uncommon",
+        "aliases": [
+          "books"
+        ]
+      },
+      {
+        "word": "game console",
+        "ja": "ゲーム機",
+        "tier": "rare",
+        "aliases": [
+          "game system",
+          "handheld console"
+        ]
+      },
+      {
+        "word": "toothbrush",
+        "ja": "歯ブラシ",
+        "tier": "rare",
+        "aliases": [
+          "tooth brush",
+          "toothbrushes"
+        ]
+      },
+      {
+        "word": "toothpaste",
+        "ja": "歯磨き粉",
+        "tier": "rare",
+        "aliases": [
+          "tooth paste"
+        ]
+      },
+      {
+        "word": "passport",
+        "ja": "パスポート",
+        "tier": "rare",
+        "aliases": [
+          "passports"
+        ]
+      },
+      {
+        "word": "ticket",
+        "ja": "切符・チケット",
+        "tier": "rare",
+        "aliases": [
+          "tickets",
+          "plane ticket",
+          "train ticket"
+        ]
+      },
+      {
+        "word": "map",
+        "ja": "地図",
+        "tier": "rare",
+        "aliases": [
+          "maps"
+        ]
+      },
+      {
+        "word": "water bottle",
+        "ja": "水筒",
+        "tier": "rare",
+        "aliases": [
+          "water bottles"
+        ]
+      },
+      {
+        "word": "swimsuit",
+        "ja": "水着",
+        "tier": "rare",
+        "aliases": [
+          "swimsuits",
+          "bathing suit",
+          "swimwear"
+        ]
+      },
+      {
+        "word": "sandals",
+        "ja": "サンダル",
+        "tier": "rare",
+        "aliases": [
+          "flip-flops"
+        ]
+      },
+      {
+        "word": "sunglasses",
+        "ja": "サングラス",
+        "tier": "rare",
+        "aliases": [
+          "sun glasses"
+        ]
+      },
+      {
+        "word": "sunscreen",
+        "ja": "日焼け止め",
+        "tier": "rare",
+        "aliases": [
+          "sunblock",
+          "sun cream"
+        ]
+      },
+      {
+        "word": "raincoat",
+        "ja": "レインコート",
+        "tier": "rare",
+        "aliases": [
+          "rain coat",
+          "rain jacket"
+        ]
+      },
+      {
+        "word": "medicine",
+        "ja": "薬",
+        "tier": "rare",
+        "aliases": [
+          "medication",
+          "medicines"
+        ]
+      },
+      {
+        "word": "tissues",
+        "ja": "ティッシュ",
+        "tier": "rare",
+        "aliases": [
+          "tissue",
+          "pocket tissues"
+        ]
+      },
+      {
+        "word": "shampoo",
+        "ja": "シャンプー",
+        "tier": "rare"
+      },
+      {
+        "word": "soap",
+        "ja": "石けん",
+        "tier": "rare",
+        "aliases": [
+          "bar of soap",
+          "body soap",
+          "body wash"
+        ]
+      },
+      {
+        "word": "earphones",
+        "ja": "イヤホン",
+        "tier": "rare",
+        "aliases": [
+          "earbuds",
+          "headphones"
+        ]
+      },
+      {
+        "word": "phone charger",
+        "ja": "携帯電話の充電器",
+        "tier": "rare",
+        "aliases": [
+          "charger",
+          "mobile phone charger",
+          "charging cable",
+          "USB cable"
+        ]
+      },
+      {
+        "word": "glasses",
+        "ja": "眼鏡",
+        "tier": "rare",
+        "aliases": [
+          "eyeglasses",
+          "spectacles"
+        ]
+      },
+      {
+        "word": "notebook",
+        "ja": "ノート",
+        "tier": "rare",
+        "aliases": [
+          "notebooks"
+        ]
+      },
+      {
+        "word": "pen",
+        "ja": "ペン",
+        "tier": "rare",
+        "aliases": [
+          "pens"
+        ]
+      },
+      {
+        "word": "power bank",
+        "ja": "モバイルバッテリー",
+        "tier": "superRare",
+        "aliases": [
+          "portable charger",
+          "portable battery",
+          "battery pack"
+        ]
+      },
+      {
+        "word": "plastic bag",
+        "ja": "ビニール袋",
+        "tier": "superRare",
+        "aliases": [
+          "plastic bags"
+        ]
+      },
+      {
+        "word": "laundry bag",
+        "ja": "洗濯物入れ",
+        "tier": "superRare",
+        "aliases": [
+          "dirty clothes bag"
+        ]
+      },
+      {
+        "word": "wet wipes",
+        "ja": "ウェットティッシュ",
+        "tier": "superRare",
+        "aliases": [
+          "wet tissue",
+          "wipes",
+          "wet wipe"
+        ]
+      },
+      {
+        "word": "first aid kit",
+        "ja": "救急セット",
+        "tier": "superRare"
+      },
+      {
+        "word": "bandage",
+        "ja": "包帯・ばんそうこう",
+        "tier": "superRare",
+        "aliases": [
+          "bandages",
+          "band aid",
+          "plaster"
+        ]
+      },
+      {
+        "word": "insect repellent",
+        "ja": "虫よけ",
+        "tier": "superRare",
+        "aliases": [
+          "bug spray",
+          "mosquito repellent"
+        ]
+      },
+      {
+        "word": "travel pillow",
+        "ja": "携帯用の枕",
+        "tier": "superRare",
+        "aliases": [
+          "neck pillow"
+        ]
+      },
+      {
+        "word": "eye mask",
+        "ja": "アイマスク",
+        "tier": "superRare",
+        "aliases": [
+          "sleep mask"
+        ]
+      },
+      {
+        "word": "earplugs",
+        "ja": "耳栓",
+        "tier": "superRare",
+        "aliases": [
+          "ear plugs",
+          "earplug"
+        ]
+      },
+      {
+        "word": "boarding pass",
+        "ja": "搭乗券",
+        "tier": "superRare",
+        "aliases": [
+          "boarding passes"
+        ]
+      },
+      {
+        "word": "travel guide",
+        "ja": "旅行ガイドブック",
+        "tier": "superRare",
+        "aliases": [
+          "guidebook",
+          "travel guidebook"
+        ]
+      },
+      {
+        "word": "luggage tag",
+        "ja": "荷物用の名札",
+        "tier": "superRare",
+        "aliases": [
+          "bag tag",
+          "suitcase tag"
+        ]
+      },
+      {
+        "word": "padlock",
+        "ja": "南京錠",
+        "tier": "superRare",
+        "aliases": [
+          "luggage lock"
+        ]
+      },
+      {
+        "word": "travel adapter",
+        "ja": "旅行用の変換プラグ",
+        "tier": "legendary",
+        "aliases": [
+          "plug adapter",
+          "power adapter",
+          "travel adaptor"
+        ]
+      },
+      {
+        "word": "packing cubes",
+        "ja": "荷物整理用のポーチ",
+        "tier": "legendary",
+        "aliases": [
+          "packing cube"
+        ]
+      },
+      {
+        "word": "luggage scale",
+        "ja": "荷物の重さを量るはかり",
+        "tier": "legendary",
+        "aliases": [
+          "suitcase scale"
+        ]
+      },
+      {
+        "word": "shoe bag",
+        "ja": "靴を入れる袋",
+        "tier": "legendary",
+        "aliases": [
+          "shoe pouch"
+        ]
+      },
+      {
+        "word": "sewing kit",
+        "ja": "裁縫セット",
+        "tier": "legendary",
+        "aliases": [
+          "travel sewing kit"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "living-room",
+    "category": "Living room",
+    "promptEn": "Name something you can find in a living room.",
+    "promptJa": "リビングにあるものを一つ答えよう。",
+    "answers": [
+      {
+        "word": "TV",
+        "ja": "テレビ",
+        "tier": "common",
+        "aliases": [
+          "television",
+          "TV set"
+        ]
+      },
+      {
+        "word": "sofa",
+        "ja": "ソファ",
+        "tier": "common",
+        "aliases": [
+          "couch",
+          "sofas",
+          "couches"
+        ]
+      },
+      {
+        "word": "table",
+        "ja": "テーブル",
+        "tier": "common",
+        "aliases": [
+          "tables"
+        ]
+      },
+      {
+        "word": "chair",
+        "ja": "いす",
+        "tier": "common",
+        "aliases": [
+          "chairs"
+        ]
+      },
+      {
+        "word": "clock",
+        "ja": "時計",
+        "tier": "common",
+        "aliases": [
+          "clocks",
+          "wall clock"
+        ]
+      },
+      {
+        "word": "book",
+        "ja": "本",
+        "tier": "common",
+        "aliases": [
+          "books"
+        ]
+      },
+      {
+        "word": "window",
+        "ja": "窓",
+        "tier": "common",
+        "aliases": [
+          "windows"
+        ]
+      },
+      {
+        "word": "door",
+        "ja": "ドア",
+        "tier": "uncommon",
+        "aliases": [
+          "doors"
+        ]
+      },
+      {
+        "word": "floor",
+        "ja": "床",
+        "tier": "uncommon",
+        "aliases": [
+          "flooring"
+        ]
+      },
+      {
+        "word": "wall",
+        "ja": "壁",
+        "tier": "uncommon",
+        "aliases": [
+          "walls"
+        ]
+      },
+      {
+        "word": "picture",
+        "ja": "絵・写真",
+        "tier": "uncommon",
+        "aliases": [
+          "pictures",
+          "photo",
+          "photograph",
+          "painting"
+        ]
+      },
+      {
+        "word": "lamp",
+        "ja": "ランプ",
+        "tier": "uncommon",
+        "aliases": [
+          "lamps",
+          "table lamp",
+          "desk lamp"
+        ]
+      },
+      {
+        "word": "light",
+        "ja": "照明",
+        "tier": "uncommon",
+        "aliases": [
+          "lights",
+          "ceiling light"
+        ]
+      },
+      {
+        "word": "curtains",
+        "ja": "カーテン",
+        "tier": "uncommon",
+        "aliases": [
+          "curtain",
+          "drapes"
+        ]
+      },
+      {
+        "word": "carpet",
+        "ja": "じゅうたん",
+        "tier": "uncommon",
+        "aliases": [
+          "carpets"
+        ]
+      },
+      {
+        "word": "cushion",
+        "ja": "クッション",
+        "tier": "uncommon",
+        "aliases": [
+          "cushions",
+          "throw pillow",
+          "pillow",
+          "sofa cushion"
+        ]
+      },
+      {
+        "word": "fan",
+        "ja": "扇風機",
+        "tier": "uncommon",
+        "aliases": [
+          "electric fan"
+        ]
+      },
+      {
+        "word": "air conditioner",
+        "ja": "エアコン",
+        "tier": "uncommon",
+        "aliases": [
+          "AC",
+          "air conditioning",
+          "aircon"
+        ]
+      },
+      {
+        "word": "plant",
+        "ja": "観葉植物",
+        "tier": "uncommon",
+        "aliases": [
+          "plants",
+          "houseplant",
+          "potted plant"
+        ]
+      },
+      {
+        "word": "toy",
+        "ja": "おもちゃ",
+        "tier": "uncommon",
+        "aliases": [
+          "toys"
+        ]
+      },
+      {
+        "word": "blanket",
+        "ja": "毛布",
+        "tier": "uncommon",
+        "aliases": [
+          "blankets",
+          "throw blanket"
+        ]
+      },
+      {
+        "word": "mirror",
+        "ja": "鏡",
+        "tier": "uncommon",
+        "aliases": [
+          "mirrors"
+        ]
+      },
+      {
+        "word": "shelf",
+        "ja": "棚",
+        "tier": "uncommon",
+        "aliases": [
+          "shelves"
+        ]
+      },
+      {
+        "word": "phone",
+        "ja": "電話・携帯電話",
+        "tier": "uncommon",
+        "aliases": [
+          "telephone",
+          "mobile phone",
+          "cell phone",
+          "smartphone"
+        ]
+      },
+      {
+        "word": "remote control",
+        "ja": "リモコン",
+        "tier": "rare",
+        "aliases": [
+          "remote",
+          "TV remote",
+          "television remote",
+          "remotes"
+        ]
+      },
+      {
+        "word": "coffee table",
+        "ja": "ローテーブル",
+        "tier": "rare",
+        "aliases": [
+          "low table"
+        ]
+      },
+      {
+        "word": "rug",
+        "ja": "敷物・ラグ",
+        "tier": "rare",
+        "aliases": [
+          "rugs",
+          "area rug"
+        ]
+      },
+      {
+        "word": "bookshelf",
+        "ja": "本棚",
+        "tier": "rare",
+        "aliases": [
+          "bookcase",
+          "book shelf",
+          "bookshelves"
+        ]
+      },
+      {
+        "word": "TV stand",
+        "ja": "テレビ台",
+        "tier": "rare",
+        "aliases": [
+          "TV cabinet",
+          "television stand",
+          "TV unit"
+        ]
+      },
+      {
+        "word": "floor lamp",
+        "ja": "フロアランプ",
+        "tier": "rare",
+        "aliases": [
+          "standing lamp"
+        ]
+      },
+      {
+        "word": "side table",
+        "ja": "サイドテーブル",
+        "tier": "rare",
+        "aliases": [
+          "end table"
+        ]
+      },
+      {
+        "word": "armchair",
+        "ja": "ひじ掛けいす",
+        "tier": "rare",
+        "aliases": [
+          "arm chair"
+        ]
+      },
+      {
+        "word": "stool",
+        "ja": "背もたれのないいす",
+        "tier": "rare",
+        "aliases": [
+          "stools"
+        ]
+      },
+      {
+        "word": "picture frame",
+        "ja": "額縁・写真立て",
+        "tier": "rare",
+        "aliases": [
+          "photo frame",
+          "frame"
+        ]
+      },
+      {
+        "word": "family photo",
+        "ja": "家族写真",
+        "tier": "rare",
+        "aliases": [
+          "family picture"
+        ]
+      },
+      {
+        "word": "vase",
+        "ja": "花びん",
+        "tier": "rare",
+        "aliases": [
+          "vases"
+        ]
+      },
+      {
+        "word": "flowers",
+        "ja": "花",
+        "tier": "rare",
+        "aliases": [
+          "flower",
+          "bouquet"
+        ]
+      },
+      {
+        "word": "calendar",
+        "ja": "カレンダー",
+        "tier": "rare",
+        "aliases": [
+          "wall calendar"
+        ]
+      },
+      {
+        "word": "tissue box",
+        "ja": "ティッシュの箱",
+        "tier": "rare",
+        "aliases": [
+          "box of tissues",
+          "tissues"
+        ]
+      },
+      {
+        "word": "magazine",
+        "ja": "雑誌",
+        "tier": "rare",
+        "aliases": [
+          "magazines"
+        ]
+      },
+      {
+        "word": "newspaper",
+        "ja": "新聞",
+        "tier": "rare",
+        "aliases": [
+          "newspapers"
+        ]
+      },
+      {
+        "word": "speaker",
+        "ja": "スピーカー",
+        "tier": "rare",
+        "aliases": [
+          "speakers",
+          "Bluetooth speaker"
+        ]
+      },
+      {
+        "word": "game console",
+        "ja": "ゲーム機",
+        "tier": "rare",
+        "aliases": [
+          "video game console",
+          "game system"
+        ]
+      },
+      {
+        "word": "game controller",
+        "ja": "ゲームコントローラー",
+        "tier": "rare",
+        "aliases": [
+          "controller",
+          "gamepad"
+        ]
+      },
+      {
+        "word": "garbage can",
+        "ja": "ごみ箱",
+        "tier": "rare",
+        "aliases": [
+          "trash can",
+          "rubbish bin",
+          "trash bin"
+        ]
+      },
+      {
+        "word": "vacuum cleaner",
+        "ja": "掃除機",
+        "tier": "rare",
+        "aliases": [
+          "vacuum",
+          "hoover"
+        ]
+      },
+      {
+        "word": "fish tank",
+        "ja": "水槽",
+        "tier": "superRare",
+        "aliases": [
+          "aquarium"
+        ]
+      },
+      {
+        "word": "beanbag chair",
+        "ja": "ビーズクッション",
+        "tier": "superRare",
+        "aliases": [
+          "bean bag",
+          "beanbag"
+        ]
+      },
+      {
+        "word": "footstool",
+        "ja": "足置き",
+        "tier": "superRare",
+        "aliases": [
+          "foot stool",
+          "ottoman"
+        ]
+      },
+      {
+        "word": "coaster",
+        "ja": "コースター",
+        "tier": "superRare",
+        "aliases": [
+          "coasters"
+        ]
+      },
+      {
+        "word": "blinds",
+        "ja": "ブラインド",
+        "tier": "superRare",
+        "aliases": [
+          "window blinds"
+        ]
+      },
+      {
+        "word": "extension cord",
+        "ja": "延長コード",
+        "tier": "superRare",
+        "aliases": [
+          "extension cable",
+          "extension lead"
+        ]
+      },
+      {
+        "word": "power strip",
+        "ja": "電源タップ",
+        "tier": "superRare",
+        "aliases": [
+          "plug strip"
+        ]
+      },
+      {
+        "word": "light switch",
+        "ja": "照明のスイッチ",
+        "tier": "superRare",
+        "aliases": [
+          "switch"
+        ]
+      },
+      {
+        "word": "humidifier",
+        "ja": "加湿器",
+        "tier": "superRare",
+        "aliases": [
+          "humidifiers"
+        ]
+      },
+      {
+        "word": "air purifier",
+        "ja": "空気清浄機",
+        "tier": "superRare",
+        "aliases": [
+          "air cleaner"
+        ]
+      },
+      {
+        "word": "recliner",
+        "ja": "リクライニングチェア",
+        "tier": "superRare",
+        "aliases": [
+          "reclining chair"
+        ]
+      },
+      {
+        "word": "stereo",
+        "ja": "ステレオ",
+        "tier": "superRare",
+        "aliases": [
+          "stereo system"
+        ]
+      },
+      {
+        "word": "curtain rod",
+        "ja": "カーテンレール・棒",
+        "tier": "legendary",
+        "aliases": [
+          "curtain pole"
+        ]
+      },
+      {
+        "word": "dimmer switch",
+        "ja": "調光スイッチ",
+        "tier": "legendary",
+        "aliases": [
+          "dimmer"
+        ]
+      },
+      {
+        "word": "corner guard",
+        "ja": "家具の角を保護するカバー",
+        "tier": "legendary",
+        "aliases": [
+          "corner protector"
+        ]
+      },
+      {
+        "word": "felt pads",
+        "ja": "家具の脚に貼るフェルト",
+        "tier": "legendary",
+        "aliases": [
+          "furniture pads",
+          "felt pad"
+        ]
+      },
+      {
+        "word": "sofa slipcover",
+        "ja": "ソファカバー",
+        "tier": "legendary",
+        "aliases": [
+          "slipcover",
+          "couch cover",
+          "sofa cover"
+        ]
+      }
+    ]
   }
 ]

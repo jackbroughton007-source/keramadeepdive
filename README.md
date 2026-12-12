@@ -15,7 +15,7 @@ Open http://127.0.0.1:4173 in a browser. Leave Terminal open while playing; pres
 
 ## Edit questions and answer banks
 
-All prompts, Japanese translations, accepted answer names, aliases, and rarity tiers are in `data/questions.json`. The bundled pool has sixteen questions. Each dive draws seven without repeats unless a teacher selects exactly seven in the title screen picker. The editor can display and export the full pool.
+All prompts, Japanese translations, accepted answer names, aliases, and rarity tiers are in `data/questions.json`. The bundled pool has eighteen questions. Each dive draws seven without repeats unless a teacher selects exactly seven in the title screen picker. The editor can display and export the full pool.
 
 For local previews, open `editor.html`. Its edits stay in that browser and can be exported as JSON.
 

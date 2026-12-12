@@ -19,7 +19,7 @@
 }
 
 #play-screen .ocean-world::after {
-  background: #070c22;
+  background: #02050e;
   opacity: var(--depth-shade, 0);
 }
 
@@ -179,6 +179,43 @@
 #play-screen .ray-two { right: 21%; }
 
 #play-screen .pixel-grain { opacity: .09; }
+
+/* Scattered bioluminescent plankton sit in front of the ambient shade. */
+#play-screen .glowing-plankton {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  opacity: var(--plankton-visibility, 0);
+  pointer-events: none;
+}
+#play-screen[data-phase] .glowing-plankton { opacity: 0; }
+#play-screen .glowing-plankton i {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  color: #83efdb;
+  background: currentColor;
+  box-shadow: 0 0 5px currentColor;
+  opacity: .46;
+  animation: plankton-drift 13s ease-in-out var(--phase) infinite;
+}
+#play-screen .glowing-plankton i:nth-child(3n) {
+  color: #9eaaff;
+  animation-duration: 17s;
+  --drift-x: -13px;
+}
+#play-screen .glowing-plankton i:nth-child(5n) { width: 3px; height: 3px; }
+@keyframes plankton-drift {
+  0%, 100% { opacity: .25; transform: translate(0, 0); }
+  42% { opacity: .57; }
+  66% { opacity: .42; transform: translate(var(--drift-x, 9px), -11px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #play-screen .glowing-plankton i { animation: none; }
+}
 
 #play-screen .dive-bubbles { z-index: 2; top: calc(var(--play-sub-y) + 1%); left: calc(50% - 64px); }
 #play-screen .bubble-current { z-index: 2; top: 73%; opacity: var(--surface-bubbles, 1); transition: opacity 1.15s ease; }

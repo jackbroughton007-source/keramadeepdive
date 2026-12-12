@@ -32,7 +32,7 @@ Rarity estimates what Okinawan elementary and junior high English learners are l
 ## Visual and interaction direction
 
 - Use a bright ocean surface as the start screen, then layer progressively darker ocean zones during play.
-- Use a 16-bit-inspired palette with colorful coral and turquoise near the surface, then dark blue and violet at depth. Keep scenery sparse, with small swimming silhouettes, more rising bubbles, and eerie bioluminescent creatures deeper down. Keep the submarine friendly, the HUD compact, and the prompt bilingual. Place the timer, answer field, and Dive button at the bottom of the play area.
+- Use a 16-bit-inspired palette with colorful coral and turquoise near the surface, then dark blue and violet at depth. Keep scenery sparse, with small swimming silhouettes, more rising bubbles, and eerie bioluminescent creatures deeper down. Preserve the shallow light through roughly 700m, then dim the terrain steadily into a dark trench with faintly visible walls and small bioluminescent plankton. Keep the submarine and gameplay HUD readable. Keep the submarine friendly, the HUD compact, and the prompt bilingual. Place the timer, answer field, and Dive button at the bottom of the play area.
 - Keep the experience playful, calm, and readable for students. Preserve Japanese translations and friendly instructional feedback.
 - Each accepted answer should trigger a brief depth movement before its score and word are revealed. The depth and score should update clearly; avoid long waits between answers.
 - Honor reduced-motion preferences. Sound is on by default, and the browser remembers the player’s choice.

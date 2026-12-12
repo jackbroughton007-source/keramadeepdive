@@ -77,6 +77,7 @@ let cinematicTimer = null;
 let scoreFrame = 0;
 let records = [];
 let currentMisses = [];
+let pendingAnswer = null;
 let soundEnabled = true;
 let audioContext = null;
 let soundOutput = null;
@@ -168,8 +169,7 @@ function renderQuestion() {
   answerInput.value = "";
   answerInput.disabled = true;
   submitButton.disabled = true;
-  answerFeedback.textContent = "";
-  answerFeedback.className = "answer-feedback";
+  clearAnswerSuggestion();
   cancelAnimationFrame(scoreFrame);
   playScreen.classList.remove("diving", "landed");
   landingLine.hidden = true;
@@ -249,7 +249,7 @@ function matchAnswer(input, question) {
     .replace(/^(?:a pair of|a|an|the|some) /, "");
   for (const form of new Set([normalized, cleaned])) {
     for (const answer of question.answers) {
-      if (acceptedForms(answer).includes(form)) return answer;
+      if (acceptedForms(answer).includes(form)) return { answer, correction: null };
     }
   }
   const maxDistance = cleaned.length >= 9 ? 2 : cleaned.length >= 5 ? 1 : 0;
@@ -263,9 +263,9 @@ function matchAnswer(input, question) {
       if (distance < bestDistance) {
         bestDistance = distance;
         bestAnswers.clear();
-        bestAnswers.set(normalize(answer.word), answer);
-      } else if (distance === bestDistance) {
-        bestAnswers.set(normalize(answer.word), answer);
+      }
+      if (distance === bestDistance && !bestAnswers.has(answer.word)) {
+        bestAnswers.set(answer.word, { answer, correction: form });
       }
     }
   }
@@ -279,6 +279,38 @@ function addMissedAnswer(raw) {
   if (!exists && currentMisses.length < 12) currentMisses.push(cleaned);
 }
 
+function clearAnswerSuggestion() {
+  pendingAnswer = null;
+  submitButton.firstElementChild.textContent = "DIVE";
+  answerFeedback.textContent = "";
+  answerFeedback.className = "answer-feedback";
+}
+
+function showAnswerSuggestion(raw, match) {
+  pendingAnswer = { raw, answer: match.answer };
+  const word = document.createElement("strong");
+  word.textContent = match.correction;
+  const hint = document.createElement("span");
+  hint.lang = "ja";
+  hint.textContent = "合っていたらEnter、ちがったら入力し直そう。";
+  answerFeedback.className = "answer-feedback feedback-suggestion";
+  answerFeedback.replaceChildren("Did you mean “", word, "”? Press Enter to accept or edit your answer. ", hint);
+  submitButton.firstElementChild.textContent = "CONFIRM";
+  if (adminPlay) {
+    const add = document.createElement("button");
+    add.type = "button";
+    add.className = "suggestion-add-answer";
+    add.textContent = "Add what I typed";
+    add.addEventListener("click", () => {
+      clearAnswerSuggestion();
+      addMissedAnswer(raw);
+      openMissingAnswer(raw);
+    });
+    answerFeedback.append(add);
+  }
+  if (document.activeElement !== answerInput) answerInput.focus({ preventScroll: true });
+}
+
 function submitAnswer(event) {
   event.preventDefault();
   if (answerInput.disabled || secondsLeft <= 0) return;
@@ -290,8 +322,13 @@ function submitAnswer(event) {
     return;
   }
   playChime("submit");
-  const answer = matchAnswer(raw, currentQuestions[currentIndex]);
-  if (!answer) {
+  if (pendingAnswer?.raw === raw) {
+    finishRound(pendingAnswer.answer, "answered");
+    return;
+  }
+  clearAnswerSuggestion();
+  const match = matchAnswer(raw, currentQuestions[currentIndex]);
+  if (!match) {
     playChime("retry");
     addMissedAnswer(raw);
     if (adminPlay && normalize(raw)) {
@@ -303,8 +340,8 @@ function submitAnswer(event) {
     answerInput.select();
     return;
   }
-  answerInput.disabled = true;
-  finishRound(answer, "answered");
+  if (match.correction) showAnswerSuggestion(raw, match);
+  else finishRound(match.answer, "answered");
 }
 
 const missingDialog = $("#missing-answer-dialog");
@@ -406,6 +443,7 @@ missingForm.addEventListener("submit", async (event) => {
 
 function finishRound(answer, status) {
   if (records[currentIndex]) return;
+  clearAnswerSuggestion();
   clearInterval(timerId);
   answerInput.disabled = true;
   const tier = answer ? tierFor(answer.tier) : null;
@@ -879,6 +917,12 @@ $("#clear-question-picks").addEventListener("click", () => {
   updateQuestionPicker();
 });
 answerForm.addEventListener("submit", submitAnswer);
+answerInput.addEventListener("input", () => {
+  if (pendingAnswer) clearAnswerSuggestion();
+});
+answerInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && event.repeat) event.preventDefault();
+});
 $("#next-button").addEventListener("click", goNext);
 $("#stop-button").addEventListener("click", endDive);
 $("#end-dive").addEventListener("click", endDive);

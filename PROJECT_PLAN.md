@@ -12,7 +12,7 @@ Kerama Deep Dive is a vocabulary-recall game for Japanese elementary and middle-
 - Standard Dive gives players 30 seconds per question. Free Dive has no time limit. Admin play is always untimed.
 - Show the bilingual prompt for 1.2 seconds before accepting answers. Allow repeated attempts until an answer is accepted or the Standard Dive timer runs out.
 - Prompts and accepted answers include Japanese support.
-- A recognized answer is checked against the teacher-reviewed word bank and aliases. Conservative typo matching is allowed only when there is one clear match.
+- A recognized answer is checked against the teacher-reviewed word bank and aliases. Offer a spelling suggestion only when there is one clear match. Award it after the player confirms or submits an exact answer.
 - Keep unrecognized submissions for teacher review at the end of the session.
 
 ## Scoring and depth

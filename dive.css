@@ -281,6 +281,20 @@
   padding: 6px;
   background: #e5f6f2;
 }
+#play-screen .answer-feedback.feedback-suggestion {
+  color: #164756;
+  border-color: #6cb6ac;
+}
+#play-screen .feedback-suggestion .suggestion-add-answer {
+  display: block;
+  margin-top: 5px;
+  padding: 3px 8px;
+  color: #f3ffff;
+  background: #164756;
+  border: 0;
+  border-radius: 3px;
+  cursor: pointer;
+}
 #play-screen .question-card {
   padding: 12px 14px;
   background: #0b2339eb;

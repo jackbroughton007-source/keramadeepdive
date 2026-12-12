@@ -29,7 +29,7 @@ Create a D1 database called `kerama-answer-bank`, apply `migrations/0001_answer_
 
 Each question has an id, category, promptEn, promptJa, and answers. Each answer has a canonical word, Japanese translation (`ja`), a tier, and optional aliases. The five tiers award 200, 400, 800, 1,600, and 3,200 points. They add 50, 150, 450, 800, and 1,200 metres respectively, so rarer answers move the dive farther. All aliases share the canonical answer’s translation, tier, points, and depth increase.
 
-The game normalizes capitalization and punctuation, then allows a conservative spelling match only when it points clearly to one reviewed answer. Plausible unrecognized submissions appear in the end-of-game teacher review note.
+The game normalizes capitalization and punctuation, then offers a spelling suggestion only when it points clearly to one reviewed answer. The player can confirm with Enter or edit their answer. Plausible unrecognized submissions appear in the end-of-game teacher review note.
 
 ## Deploy
 

@@ -15,5 +15,12 @@
   "build": {
     "command": "node scripts/stage-assets.mjs"
   },
-  "keep_vars": true
+  "keep_vars": true,
+  "d1_databases": [
+    {
+      "binding": "ANSWER_BANK",
+      "database_name": "kerama-answer-bank",
+      "database_id": "778a1dce-e5c1-460f-a96b-2e30b71960ca"
+    }
+  ]
 }

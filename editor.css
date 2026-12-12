@@ -58,6 +58,7 @@
 .subtle-action:hover { background: #f2ebde; }
 .export-action { display: flex; align-items: center; gap: 7px; background: var(--red); color: white; }
 .export-action:hover { background: var(--red-dark); }
+#publish-live[aria-busy="true"] { opacity: .75; cursor: wait; }
 .export-action span:nth-child(2) { font-size: 9px; letter-spacing: 0; }
 .export-action span:last-child { font-size: 17px; }
 .editor-note { display: flex; align-items: flex-start; gap: 9px; padding: 11px 13px; border: 1px dashed #cfb78a; background: #fff8e6; color: #756582; }

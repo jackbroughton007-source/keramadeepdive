@@ -33,7 +33,16 @@ function setStatus(message, error) {
   status.classList.toggle("error", Boolean(error));
 }
 
+const publishButton = editor$("#publish-live");
+
+function setPublishButton(label, busy = false) {
+  publishButton.textContent = label;
+  publishButton.disabled = busy;
+  publishButton.setAttribute("aria-busy", String(busy));
+}
+
 function saveDraft() {
+  if (liveEditor && !publishing) setPublishButton("Publish Live");
   try {
     localStorage.setItem(draftKey, JSON.stringify(liveEditor ? { revision, questions: draftData } : draftData));
     setStatus(liveEditor ? "Unpublished changes · saved in this browser" : "Draft saved in this browser", false);
@@ -288,19 +297,21 @@ editor$("#reset-draft").addEventListener("click", () => {
   selectedQuestion = 0;
   editor$("#word-search").value = "";
   renderEditor();
+  if (liveEditor) setPublishButton("Publish Live");
   setStatus("Reset to the published word list", false);
 });
 
-editor$("#publish-live").addEventListener("click", async () => {
+publishButton.addEventListener("click", async () => {
   if (publishing || !revision) return;
   const problem = validateForExport();
   if (problem) return setStatus(problem, true);
   const submitted = cloneData(draftData);
   if (JSON.stringify(submitted) === JSON.stringify(publishedData)) {
-    return setStatus("The editor already matches the live list", false);
+    setPublishButton("Up to date ✓");
+    return setStatus("This list already matches what players see in new dives.", false);
   }
   publishing = true;
-  editor$("#publish-live").disabled = true;
+  setPublishButton("Publishing…", true);
   setStatus("Publishing…", false);
   try {
     const response = await fetch("/admin/api/questions", {
@@ -308,21 +319,29 @@ editor$("#publish-live").addEventListener("click", async () => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ revision, questions: submitted })
     });
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.error || "Could not publish. Check your admin sign-in.");
+    const data = await response.json().catch(() => null);
+    if (!response.ok || !data?.revision) {
+      throw new Error(data?.error || "Could not confirm publishing. Check your connection and admin sign-in.");
+    }
     revision = data.revision;
     publishedData = submitted;
     if (JSON.stringify(draftData) === JSON.stringify(submitted)) {
-      localStorage.removeItem(draftKey);
+      setPublishButton("Published ✓");
       setStatus("Published live · available in new dives", false);
+      try {
+        localStorage.removeItem(draftKey);
+      } catch {
+        // The server has already saved the live list.
+      }
     } else {
+      setPublishButton("Publish newer edits");
       saveDraft();
     }
   } catch (error) {
-    setStatus(error.message || "Could not publish. Check your admin sign-in.", true);
+    setPublishButton("Retry publish");
+    setStatus(error.message || "Could not confirm publishing. Check your connection.", true);
   } finally {
     publishing = false;
-    editor$("#publish-live").disabled = false;
   }
 });
 

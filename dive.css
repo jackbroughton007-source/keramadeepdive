@@ -23,8 +23,15 @@
 }
 
 #play-screen .ocean-scroll {
-  --surface: 2.6%;
   height: calc(100% * var(--ocean-screens, 14));
+  background: #030611;
+}
+
+#play-screen .ocean-original {
+  --surface: calc(var(--surface-height) / var(--original-ocean-screens, 14));
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(100% * var(--original-ocean-screens, 14) / var(--ocean-screens, 14));
   background: linear-gradient(to bottom,
     #93d5e5 0%, #c9e9ea var(--surface), #328fa1 var(--surface),
     #238998 14%, #155669 27%, #162b49 46%, #111b38 62%,
@@ -35,7 +42,7 @@
 #play-screen .ocean-panels {
   position: absolute;
   inset: var(--surface) 0 auto;
-  height: calc(700% / var(--ocean-screens) - var(--surface));
+  height: calc(700% / var(--original-ocean-screens, 14) - var(--surface));
 }
 
 #play-screen .ocean-panel {
@@ -61,6 +68,7 @@
   filter: brightness(.7);
 }
 
+#play-screen .ocean-panel-extension { filter: brightness(.57); }
 #play-screen .ocean-panel-mirrored { transform: scaleX(-1); }
 #play-screen .ocean-panel-last {
   mask-image: linear-gradient(transparent, #000 19%);
@@ -905,7 +913,6 @@
   background: #93d5e5;
 }
 #play-screen .ocean-scroll {
-  --surface: calc(var(--surface-height) / var(--ocean-screens));
   transform: translate3d(0, calc(var(--launch-shift) / var(--ocean-screens) - var(--depth-metres, 0) * var(--pixels-per-metre, 0px)), 0);
   transition: none;
 }

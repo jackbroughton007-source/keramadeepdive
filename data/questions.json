@@ -180,7 +180,7 @@
       {
         "word": "yuzu",
         "ja": "ゆず",
-        "tier": "rare"
+        "tier": "superRare"
       },
       {
         "word": "durian",
@@ -255,7 +255,7 @@
       {
         "word": "eggplant",
         "ja": "なす",
-        "tier": "rare",
+        "tier": "superRare",
         "aliases": [
           "aubergine",
           "egg plant"
@@ -264,7 +264,7 @@
       {
         "word": "zucchini",
         "ja": "ズッキーニ",
-        "tier": "superRare",
+        "tier": "legendary",
         "aliases": [
           "courgette"
         ]
@@ -339,7 +339,7 @@
       {
         "word": "nectarine",
         "ja": "ネクタリン",
-        "tier": "legendary"
+        "tier": "superRare"
       },
       {
         "word": "cranberry",
@@ -354,7 +354,7 @@
       {
         "word": "star fruit",
         "ja": "スターフルーツ",
-        "tier": "superRare",
+        "tier": "legendary",
         "aliases": [
           "carambola"
         ]
@@ -367,7 +367,7 @@
       {
         "word": "shikuwasa",
         "ja": "シークヮーサー",
-        "tier": "rare",
+        "tier": "superRare",
         "aliases": [
           "okinawa lime",
           "shiikuwasha",
@@ -442,7 +442,7 @@
       {
         "word": "sudachi",
         "ja": "すだち",
-        "tier": "superRare"
+        "tier": "legendary"
       },
       {
         "word": "mangosteen",
@@ -491,7 +491,7 @@
       {
         "word": "Okinawan banana",
         "ja": "島バナナ",
-        "tier": "rare",
+        "tier": "superRare",
         "aliases": [
           "shima banana",
           "island banana"
@@ -551,6 +551,142 @@
         "tier": "legendary",
         "aliases": [
           "sweetsop"
+        ]
+      },
+      {
+        "word": "blood orange",
+        "ja": "ブラッドオレンジ",
+        "tier": "superRare",
+        "aliases": [
+          "blood oranges"
+        ]
+      },
+      {
+        "word": "white peach",
+        "ja": "白桃",
+        "tier": "rare",
+        "aliases": [
+          "white peaches"
+        ]
+      },
+      {
+        "word": "yellow watermelon",
+        "ja": "黄色いスイカ",
+        "tier": "superRare",
+        "aliases": [
+          "yellow watermelons"
+        ]
+      },
+      {
+        "word": "green apple",
+        "ja": "青リンゴ",
+        "tier": "uncommon",
+        "aliases": [
+          "green apples"
+        ]
+      },
+      {
+        "word": "red grape",
+        "ja": "赤ブドウ",
+        "tier": "uncommon",
+        "aliases": [
+          "red grapes"
+        ]
+      },
+      {
+        "word": "seedless grape",
+        "ja": "種なしブドウ",
+        "tier": "rare",
+        "aliases": [
+          "seedless grapes"
+        ]
+      },
+      {
+        "word": "white strawberry",
+        "ja": "白イチゴ",
+        "tier": "superRare",
+        "aliases": [
+          "white strawberries"
+        ]
+      },
+      {
+        "word": "calamansi",
+        "ja": "カラマンシー",
+        "tier": "legendary",
+        "aliases": [
+          "calamondin"
+        ]
+      },
+      {
+        "word": "rambutan",
+        "ja": "ランブータン",
+        "tier": "legendary",
+        "aliases": [
+          "rambutans"
+        ]
+      },
+      {
+        "word": "salak",
+        "ja": "サラク",
+        "tier": "legendary",
+        "aliases": [
+          "snake fruit"
+        ]
+      },
+      {
+        "word": "feijoa",
+        "ja": "フェイジョア",
+        "tier": "legendary",
+        "aliases": [
+          "pineapple guava"
+        ]
+      },
+      {
+        "word": "soursop",
+        "ja": "サワーソップ",
+        "tier": "legendary",
+        "aliases": [
+          "guanabana"
+        ]
+      },
+      {
+        "word": "breadfruit",
+        "ja": "パンノキの実",
+        "tier": "legendary",
+        "aliases": [
+          "breadfruits"
+        ]
+      },
+      {
+        "word": "santol",
+        "ja": "サントル",
+        "tier": "legendary",
+        "aliases": [
+          "cotton fruit"
+        ]
+      },
+      {
+        "word": "miracle fruit",
+        "ja": "ミラクルフルーツ",
+        "tier": "legendary",
+        "aliases": [
+          "miracle berry"
+        ]
+      },
+      {
+        "word": "prickly pear",
+        "ja": "ウチワサボテンの実",
+        "tier": "superRare",
+        "aliases": [
+          "cactus pear"
+        ]
+      },
+      {
+        "word": "Cape gooseberry",
+        "ja": "食用ホオズキ",
+        "tier": "legendary",
+        "aliases": [
+          "goldenberry"
         ]
       }
     ]
@@ -2914,7 +3050,7 @@
       {
         "word": "cassowary",
         "ja": "ヒクイドリ",
-        "tier": "superRare",
+        "tier": "legendary",
         "aliases": [
           "cassowaries"
         ]
@@ -3377,6 +3513,128 @@
           "fawns",
           "baby deer"
         ]
+      },
+      {
+        "word": "pug",
+        "ja": "パグ",
+        "tier": "rare",
+        "aliases": [
+          "pugs"
+        ]
+      },
+      {
+        "word": "chihuahua",
+        "ja": "チワワ",
+        "tier": "rare",
+        "aliases": [
+          "chihuahuas"
+        ]
+      },
+      {
+        "word": "poodle",
+        "ja": "プードル",
+        "tier": "rare",
+        "aliases": [
+          "poodles"
+        ]
+      },
+      {
+        "word": "golden retriever",
+        "ja": "ゴールデンレトリバー",
+        "tier": "rare",
+        "aliases": [
+          "golden retrievers"
+        ]
+      },
+      {
+        "word": "swan chick",
+        "ja": "ハクチョウのひな",
+        "tier": "superRare",
+        "aliases": [
+          "cygnet"
+        ]
+      },
+      {
+        "word": "Japanese giant hornet",
+        "ja": "オオスズメバチ",
+        "tier": "superRare",
+        "aliases": [
+          "Japanese giant hornets"
+        ]
+      },
+      {
+        "word": "stag beetle larva",
+        "ja": "クワガタの幼虫",
+        "tier": "superRare"
+      },
+      {
+        "word": "spiny lobster",
+        "ja": "イセエビの仲間",
+        "tier": "rare",
+        "aliases": [
+          "spiny lobsters"
+        ]
+      },
+      {
+        "word": "sea robin",
+        "ja": "ホウボウの仲間",
+        "tier": "superRare",
+        "aliases": [
+          "sea robins"
+        ]
+      },
+      {
+        "word": "weedy seadragon",
+        "ja": "ウィーディーシードラゴン",
+        "tier": "legendary",
+        "aliases": [
+          "weedy sea dragon"
+        ]
+      },
+      {
+        "word": "leafy seadragon",
+        "ja": "リーフィーシードラゴン",
+        "tier": "legendary",
+        "aliases": [
+          "leafy sea dragon"
+        ]
+      },
+      {
+        "word": "blanket octopus",
+        "ja": "ムラサキダコ",
+        "tier": "legendary",
+        "aliases": [
+          "blanket octopuses"
+        ]
+      },
+      {
+        "word": "vampire squid",
+        "ja": "コウモリダコ",
+        "tier": "superRare",
+        "aliases": [
+          "vampire squids"
+        ]
+      },
+      {
+        "word": "tiger beetle",
+        "ja": "ハンミョウ",
+        "tier": "superRare",
+        "aliases": [
+          "tiger beetles"
+        ]
+      },
+      {
+        "word": "blue dragon sea slug",
+        "ja": "アオミノウミウシ",
+        "tier": "legendary",
+        "aliases": [
+          "blue dragon nudibranch"
+        ]
+      },
+      {
+        "word": "long-spined sea urchin",
+        "ja": "ガンガゼの仲間",
+        "tier": "superRare"
       }
     ]
   },
@@ -3496,7 +3754,7 @@
       {
         "word": "astronaut",
         "ja": "宇宙飛行士",
-        "tier": "uncommon"
+        "tier": "rare"
       },
       {
         "word": "engineer",
@@ -3520,7 +3778,7 @@
       {
         "word": "veterinarian",
         "ja": "獣医",
-        "tier": "superRare",
+        "tier": "rare",
         "aliases": [
           "vet"
         ]
@@ -3571,7 +3829,7 @@
       {
         "word": "architect",
         "ja": "建築家",
-        "tier": "rare"
+        "tier": "superRare"
       },
       {
         "word": "shopkeeper",
@@ -3601,7 +3859,7 @@
       {
         "word": "zookeeper",
         "ja": "動物園の飼育員",
-        "tier": "legendary",
+        "tier": "superRare",
         "aliases": [
           "zoo keeper"
         ]
@@ -3612,7 +3870,8 @@
         "tier": "superRare",
         "aliases": [
           "stewardess",
-          "steward"
+          "steward",
+          "cabin crew"
         ]
       },
       {
@@ -3643,7 +3902,7 @@
       {
         "word": "post office worker",
         "ja": "郵便局員",
-        "tier": "rare",
+        "tier": "superRare",
         "aliases": [
           "postman",
           "mail carrier",
@@ -3655,7 +3914,7 @@
       {
         "word": "archaeologist",
         "ja": "考古学者",
-        "tier": "superRare"
+        "tier": "legendary"
       },
       {
         "word": "game developer",
@@ -3675,7 +3934,7 @@
       {
         "word": "beekeeper",
         "ja": "養蜂家",
-        "tier": "superRare"
+        "tier": "legendary"
       },
       {
         "word": "plumber",
@@ -3690,12 +3949,12 @@
       {
         "word": "writer",
         "ja": "作家",
-        "tier": "uncommon"
+        "tier": "rare"
       },
       {
         "word": "dental assistant",
         "ja": "歯科助手",
-        "tier": "superRare",
+        "tier": "legendary",
         "aliases": [
           "dentist assistant"
         ]
@@ -3723,12 +3982,12 @@
       {
         "word": "bus driver",
         "ja": "バス運転手",
-        "tier": "superRare"
+        "tier": "rare"
       },
       {
         "word": "taxi driver",
         "ja": "タクシー運転手",
-        "tier": "uncommon"
+        "tier": "rare"
       },
       {
         "word": "truck driver",
@@ -3738,7 +3997,7 @@
       {
         "word": "train driver",
         "ja": "電車の運転士",
-        "tier": "uncommon",
+        "tier": "rare",
         "aliases": [
           "train operator"
         ]
@@ -3834,7 +4093,7 @@
       {
         "word": "barber",
         "ja": "理容師",
-        "tier": "uncommon"
+        "tier": "superRare"
       },
       {
         "word": "athlete",
@@ -3870,7 +4129,7 @@
       {
         "word": "model",
         "ja": "モデル",
-        "tier": "uncommon",
+        "tier": "rare",
         "aliases": [
           "fashion model"
         ]
@@ -3918,7 +4177,7 @@
       {
         "word": "lawyer",
         "ja": "弁護士",
-        "tier": "uncommon",
+        "tier": "rare",
         "aliases": [
           "attorney"
         ]
@@ -3936,12 +4195,12 @@
       {
         "word": "paramedic",
         "ja": "救急救命士",
-        "tier": "superRare"
+        "tier": "legendary"
       },
       {
         "word": "soldier",
         "ja": "兵士",
-        "tier": "uncommon"
+        "tier": "superRare"
       },
       {
         "word": "sailor",
@@ -3966,7 +4225,7 @@
       {
         "word": "secretary",
         "ja": "秘書",
-        "tier": "rare"
+        "tier": "superRare"
       },
       {
         "word": "receptionist",
@@ -3976,7 +4235,7 @@
       {
         "word": "interpreter",
         "ja": "通訳者",
-        "tier": "rare"
+        "tier": "superRare"
       },
       {
         "word": "shop worker",
@@ -3994,7 +4253,7 @@
       {
         "word": "fisheries worker",
         "ja": "漁業従事者",
-        "tier": "superRare"
+        "tier": "legendary"
       },
       {
         "word": "diver",
@@ -4024,7 +4283,7 @@
       {
         "word": "park ranger",
         "ja": "自然公園の管理員",
-        "tier": "rare",
+        "tier": "legendary",
         "aliases": [
           "ranger"
         ]
@@ -4037,7 +4296,7 @@
       {
         "word": "school nurse",
         "ja": "保健室の先生",
-        "tier": "uncommon"
+        "tier": "rare"
       },
       {
         "word": "kindergarten teacher",
@@ -4071,7 +4330,7 @@
       {
         "word": "homemaker",
         "ja": "家事をする人",
-        "tier": "uncommon",
+        "tier": "superRare",
         "aliases": [
           "housewife",
           "househusband"
@@ -4095,7 +4354,7 @@
       {
         "word": "factory worker",
         "ja": "工場作業員",
-        "tier": "uncommon"
+        "tier": "superRare"
       },
       {
         "word": "counselor",
@@ -4113,7 +4372,7 @@
       {
         "word": "physical therapist",
         "ja": "理学療法士",
-        "tier": "superRare",
+        "tier": "legendary",
         "aliases": [
           "physiotherapist"
         ]
@@ -4131,7 +4390,7 @@
       {
         "word": "dental hygienist",
         "ja": "歯科衛生士",
-        "tier": "superRare"
+        "tier": "legendary"
       },
       {
         "word": "music teacher",
@@ -4149,7 +4408,7 @@
       {
         "word": "news anchor",
         "ja": "ニュースキャスター",
-        "tier": "rare",
+        "tier": "legendary",
         "aliases": [
           "newscaster",
           "news presenter"
@@ -4158,12 +4417,12 @@
       {
         "word": "reporter",
         "ja": "記者",
-        "tier": "uncommon"
+        "tier": "rare"
       },
       {
         "word": "film director",
         "ja": "映画監督",
-        "tier": "rare",
+        "tier": "superRare",
         "aliases": [
           "movie director"
         ]
@@ -4171,12 +4430,12 @@
       {
         "word": "clown",
         "ja": "道化師",
-        "tier": "uncommon"
+        "tier": "superRare"
       },
       {
         "word": "magician",
         "ja": "マジシャン",
-        "tier": "uncommon"
+        "tier": "superRare"
       },
       {
         "word": "comedian",
@@ -4194,7 +4453,7 @@
       {
         "word": "streamer",
         "ja": "配信者",
-        "tier": "uncommon",
+        "tier": "legendary",
         "aliases": [
           "live streamer"
         ]
@@ -4215,7 +4474,7 @@
       {
         "word": "IT support technician",
         "ja": "ITサポート担当者",
-        "tier": "superRare"
+        "tier": "legendary"
       },
       {
         "word": "tailor",
@@ -4225,7 +4484,7 @@
       {
         "word": "shoemaker",
         "ja": "靴職人",
-        "tier": "superRare"
+        "tier": "legendary"
       },
       {
         "word": "potter",
@@ -4254,7 +4513,7 @@
       {
         "word": "deputy mayor",
         "ja": "副市長・副町長・副村長",
-        "tier": "superRare",
+        "tier": "legendary",
         "aliases": [
           "vice mayor"
         ]
@@ -4262,7 +4521,7 @@
       {
         "word": "governor",
         "ja": "知事",
-        "tier": "rare",
+        "tier": "legendary",
         "aliases": [
           "prefectural governor",
           "state governor",
@@ -4272,7 +4531,7 @@
       {
         "word": "politician",
         "ja": "政治家",
-        "tier": "rare",
+        "tier": "superRare",
         "aliases": [
           "politicians"
         ]
@@ -4280,7 +4539,7 @@
       {
         "word": "president",
         "ja": "大統領・社長",
-        "tier": "uncommon",
+        "tier": "superRare",
         "aliases": [
           "presidents"
         ]
@@ -4288,7 +4547,7 @@
       {
         "word": "prime minister",
         "ja": "首相",
-        "tier": "rare",
+        "tier": "superRare",
         "aliases": [
           "prime ministers",
           "PM"
@@ -4305,7 +4564,7 @@
       {
         "word": "cabinet minister",
         "ja": "閣僚・大臣",
-        "tier": "superRare",
+        "tier": "legendary",
         "aliases": [
           "government minister"
         ]
@@ -4336,7 +4595,7 @@
       {
         "word": "senator",
         "ja": "上院議員",
-        "tier": "rare",
+        "tier": "legendary",
         "aliases": [
           "senators"
         ]
@@ -4352,7 +4611,7 @@
       {
         "word": "diplomat",
         "ja": "外交官",
-        "tier": "superRare",
+        "tier": "legendary",
         "aliases": [
           "diplomats"
         ]
@@ -4382,7 +4641,7 @@
       {
         "word": "urban planner",
         "ja": "都市計画担当者",
-        "tier": "superRare",
+        "tier": "legendary",
         "aliases": [
           "city planner",
           "town planner"
@@ -4391,7 +4650,7 @@
       {
         "word": "tax inspector",
         "ja": "税務調査官",
-        "tier": "superRare",
+        "tier": "legendary",
         "aliases": [
           "tax officer"
         ]
@@ -4407,7 +4666,7 @@
       {
         "word": "immigration officer",
         "ja": "入国審査官",
-        "tier": "rare",
+        "tier": "legendary",
         "aliases": [
           "immigration agent"
         ]
@@ -4415,7 +4674,7 @@
       {
         "word": "election official",
         "ja": "選挙事務職員",
-        "tier": "superRare",
+        "tier": "legendary",
         "aliases": [
           "election worker"
         ]
@@ -4423,12 +4682,12 @@
       {
         "word": "court clerk",
         "ja": "裁判所書記官",
-        "tier": "superRare"
+        "tier": "legendary"
       },
       {
         "word": "prosecutor",
         "ja": "検察官",
-        "tier": "rare",
+        "tier": "legendary",
         "aliases": [
           "public prosecutor"
         ]
@@ -4436,7 +4695,7 @@
       {
         "word": "public defender",
         "ja": "公選弁護人",
-        "tier": "superRare"
+        "tier": "legendary"
       },
       {
         "word": "school board member",
@@ -4446,7 +4705,7 @@
       {
         "word": "museum curator",
         "ja": "博物館・美術館の学芸員",
-        "tier": "superRare",
+        "tier": "legendary",
         "aliases": [
           "curator"
         ]
@@ -4463,12 +4722,175 @@
       {
         "word": "garbage collector",
         "ja": "ごみ収集作業員",
-        "tier": "uncommon",
+        "tier": "superRare",
         "aliases": [
           "trash collector",
           "refuse collector",
           "sanitation worker",
           "garbage man"
+        ]
+      },
+      {
+        "word": "alarm technician",
+        "ja": "警報装置の技術者",
+        "tier": "superRare",
+        "aliases": [
+          "security alarm installer"
+        ]
+      },
+      {
+        "word": "elevator technician",
+        "ja": "エレベーター技術者",
+        "tier": "superRare",
+        "aliases": [
+          "lift technician"
+        ]
+      },
+      {
+        "word": "traffic controller",
+        "ja": "交通誘導員",
+        "tier": "superRare",
+        "aliases": [
+          "traffic control worker"
+        ]
+      },
+      {
+        "word": "bicycle mechanic",
+        "ja": "自転車整備士",
+        "tier": "rare",
+        "aliases": [
+          "bike mechanic"
+        ]
+      },
+      {
+        "word": "marine mechanic",
+        "ja": "船舶整備士",
+        "tier": "superRare",
+        "aliases": [
+          "boat mechanic"
+        ]
+      },
+      {
+        "word": "fishmonger",
+        "ja": "魚屋",
+        "tier": "superRare",
+        "aliases": [
+          "fish seller"
+        ]
+      },
+      {
+        "word": "butcher",
+        "ja": "肉屋",
+        "tier": "rare",
+        "aliases": [
+          "meat cutter"
+        ]
+      },
+      {
+        "word": "rice farmer",
+        "ja": "稲作農家",
+        "tier": "rare",
+        "aliases": [
+          "rice grower"
+        ]
+      },
+      {
+        "word": "sugarcane farmer",
+        "ja": "サトウキビ農家",
+        "tier": "superRare",
+        "aliases": [
+          "sugar cane farmer"
+        ]
+      },
+      {
+        "word": "submarine pilot",
+        "ja": "潜水艇の操縦士",
+        "tier": "superRare",
+        "aliases": [
+          "submersible pilot"
+        ]
+      },
+      {
+        "word": "stunt performer",
+        "ja": "スタントマン・スタントウーマン",
+        "tier": "superRare",
+        "aliases": [
+          "stunt double",
+          "stuntman",
+          "stuntwoman"
+        ]
+      },
+      {
+        "word": "puppeteer",
+        "ja": "人形劇の人形遣い",
+        "tier": "superRare",
+        "aliases": [
+          "puppet performer"
+        ]
+      },
+      {
+        "word": "toy designer",
+        "ja": "おもちゃのデザイナー",
+        "tier": "superRare",
+        "aliases": [
+          "toy maker"
+        ]
+      },
+      {
+        "word": "sound engineer",
+        "ja": "音響技術者",
+        "tier": "superRare",
+        "aliases": [
+          "audio engineer"
+        ]
+      },
+      {
+        "word": "film editor",
+        "ja": "映画編集者",
+        "tier": "rare",
+        "aliases": [
+          "movie editor"
+        ]
+      },
+      {
+        "word": "clockmaker",
+        "ja": "時計職人",
+        "tier": "superRare",
+        "aliases": [
+          "watchmaker"
+        ]
+      },
+      {
+        "word": "locksmith",
+        "ja": "鍵職人",
+        "tier": "superRare",
+        "aliases": [
+          "locksmiths"
+        ]
+      },
+      {
+        "word": "cartographer",
+        "ja": "地図製作者",
+        "tier": "legendary",
+        "aliases": [
+          "mapmaker",
+          "map maker"
+        ]
+      },
+      {
+        "word": "luthier",
+        "ja": "弦楽器職人",
+        "tier": "legendary",
+        "aliases": [
+          "stringed instrument maker"
+        ]
+      },
+      {
+        "word": "perfumer",
+        "ja": "調香師",
+        "tier": "legendary",
+        "aliases": [
+          "perfume maker"
         ]
       }
     ]
@@ -5206,6 +5628,61 @@
       {
         "word": "sepak takraw",
         "ja": "セパタクロー",
+        "tier": "legendary"
+      },
+      {
+        "word": "indoor soccer",
+        "ja": "屋内サッカー",
+        "tier": "rare",
+        "aliases": [
+          "indoor football"
+        ]
+      },
+      {
+        "word": "street basketball",
+        "ja": "ストリートバスケットボール",
+        "tier": "rare",
+        "aliases": [
+          "streetball"
+        ]
+      },
+      {
+        "word": "wheelchair tennis",
+        "ja": "車いすテニス",
+        "tier": "rare"
+      },
+      {
+        "word": "hammer throw",
+        "ja": "ハンマー投げ",
+        "tier": "superRare"
+      },
+      {
+        "word": "underwater hockey",
+        "ja": "水中ホッケー",
+        "tier": "legendary",
+        "aliases": [
+          "octopush"
+        ]
+      },
+      {
+        "word": "finswimming",
+        "ja": "フィンスイミング",
+        "tier": "legendary",
+        "aliases": [
+          "fin swimming"
+        ]
+      },
+      {
+        "word": "bocce",
+        "ja": "ボッチェ",
+        "tier": "legendary",
+        "aliases": [
+          "bocce ball"
+        ]
+      },
+      {
+        "word": "bossaball",
+        "ja": "ボサボール",
         "tier": "legendary"
       }
     ]
@@ -6074,6 +6551,100 @@
         "aliases": [
           "egg Benedict"
         ]
+      },
+      {
+        "word": "fried banana",
+        "ja": "揚げバナナ",
+        "tier": "rare",
+        "aliases": [
+          "fried bananas"
+        ]
+      },
+      {
+        "word": "banana toast",
+        "ja": "バナナトースト",
+        "tier": "rare"
+      },
+      {
+        "word": "peanut butter toast",
+        "ja": "ピーナッツバタートースト",
+        "tier": "rare"
+      },
+      {
+        "word": "cinnamon toast",
+        "ja": "シナモントースト",
+        "tier": "rare"
+      },
+      {
+        "word": "rice omelet",
+        "ja": "オムライス",
+        "tier": "rare",
+        "aliases": [
+          "omurice",
+          "omelet rice"
+        ]
+      },
+      {
+        "word": "tuna sandwich",
+        "ja": "ツナサンド",
+        "tier": "uncommon",
+        "aliases": [
+          "tuna sandwiches"
+        ]
+      },
+      {
+        "word": "seaweed soup",
+        "ja": "わかめスープ",
+        "tier": "rare",
+        "aliases": [
+          "wakame soup"
+        ]
+      },
+      {
+        "word": "tofu scramble",
+        "ja": "豆腐のスクランブル",
+        "tier": "superRare",
+        "aliases": [
+          "scrambled tofu"
+        ]
+      },
+      {
+        "word": "breakfast tacos",
+        "ja": "朝食のタコス",
+        "tier": "rare",
+        "aliases": [
+          "breakfast taco"
+        ]
+      },
+      {
+        "word": "breakfast quesadilla",
+        "ja": "朝食のケサディーヤ",
+        "tier": "superRare"
+      },
+      {
+        "word": "huevos rancheros",
+        "ja": "ウエボス・ランチェロス",
+        "tier": "legendary"
+      },
+      {
+        "word": "chilaquiles",
+        "ja": "チラキレス",
+        "tier": "legendary"
+      },
+      {
+        "word": "kaya toast",
+        "ja": "カヤトースト",
+        "tier": "superRare"
+      },
+      {
+        "word": "upma",
+        "ja": "ウプマ",
+        "tier": "legendary"
+      },
+      {
+        "word": "idli",
+        "ja": "イドゥリ",
+        "tier": "legendary"
       }
     ]
   },
@@ -7126,6 +7697,128 @@
         "word": "visitor",
         "ja": "訪問者",
         "tier": "uncommon"
+      },
+      {
+        "word": "pencil grip",
+        "ja": "鉛筆用グリップ",
+        "tier": "rare",
+        "aliases": [
+          "pencil grips"
+        ]
+      },
+      {
+        "word": "homework tray",
+        "ja": "宿題提出トレイ",
+        "tier": "rare",
+        "aliases": [
+          "homework box"
+        ]
+      },
+      {
+        "word": "spare pencil",
+        "ja": "予備の鉛筆",
+        "tier": "uncommon",
+        "aliases": [
+          "extra pencil"
+        ]
+      },
+      {
+        "word": "math worksheet",
+        "ja": "算数・数学のプリント",
+        "tier": "rare",
+        "aliases": [
+          "maths worksheet"
+        ]
+      },
+      {
+        "word": "class photo",
+        "ja": "クラス写真",
+        "tier": "rare",
+        "aliases": [
+          "class photograph"
+        ]
+      },
+      {
+        "word": "name stamp",
+        "ja": "名前のはんこ",
+        "tier": "rare",
+        "aliases": [
+          "name seal"
+        ]
+      },
+      {
+        "word": "shoe bag",
+        "ja": "上履き袋",
+        "tier": "rare",
+        "aliases": [
+          "indoor shoe bag"
+        ]
+      },
+      {
+        "word": "class flag",
+        "ja": "クラスの旗",
+        "tier": "rare",
+        "aliases": [
+          "classroom flag"
+        ]
+      },
+      {
+        "word": "board magnet",
+        "ja": "黒板・ホワイトボード用の磁石",
+        "tier": "rare",
+        "aliases": [
+          "whiteboard magnet"
+        ]
+      },
+      {
+        "word": "paper clip holder",
+        "ja": "クリップ入れ",
+        "tier": "superRare",
+        "aliases": [
+          "paperclip holder"
+        ]
+      },
+      {
+        "word": "pencil sharpener blade",
+        "ja": "鉛筆削りの刃",
+        "tier": "superRare"
+      },
+      {
+        "word": "teacher's stamp pad",
+        "ja": "先生の朱肉・スタンプ台",
+        "tier": "superRare",
+        "aliases": [
+          "stamp pad"
+        ]
+      },
+      {
+        "word": "broken pencil",
+        "ja": "折れた鉛筆",
+        "tier": "rare",
+        "aliases": [
+          "broken pencils"
+        ]
+      },
+      {
+        "word": "pencil shavings",
+        "ja": "鉛筆の削りかす",
+        "tier": "superRare"
+      },
+      {
+        "word": "window latch",
+        "ja": "窓の留め具",
+        "tier": "superRare",
+        "aliases": [
+          "window lock"
+        ]
+      },
+      {
+        "word": "felt board",
+        "ja": "フェルトボード",
+        "tier": "legendary",
+        "aliases": [
+          "flannel board"
+        ]
       }
     ]
   },
@@ -7963,6 +8656,98 @@
         "aliases": [
           "ice skating"
         ]
+      },
+      {
+        "word": "night train",
+        "ja": "夜行列車",
+        "tier": "rare",
+        "aliases": [
+          "overnight train"
+        ]
+      },
+      {
+        "word": "direct flight",
+        "ja": "直行便",
+        "tier": "rare",
+        "aliases": [
+          "nonstop flight"
+        ]
+      },
+      {
+        "word": "connecting flight",
+        "ja": "乗り継ぎ便",
+        "tier": "rare",
+        "aliases": [
+          "connecting plane"
+        ]
+      },
+      {
+        "word": "passenger ferry",
+        "ja": "旅客フェリー",
+        "tier": "rare"
+      },
+      {
+        "word": "car ferry",
+        "ja": "カーフェリー",
+        "tier": "rare",
+        "aliases": [
+          "vehicle ferry"
+        ]
+      },
+      {
+        "word": "glass-bottom boat",
+        "ja": "グラスボート",
+        "tier": "superRare"
+      },
+      {
+        "word": "water bus",
+        "ja": "水上バス",
+        "tier": "rare",
+        "aliases": [
+          "river bus"
+        ]
+      },
+      {
+        "word": "airport shuttle",
+        "ja": "空港シャトルバス",
+        "tier": "rare",
+        "aliases": [
+          "airport shuttle bus"
+        ]
+      },
+      {
+        "word": "community bus",
+        "ja": "コミュニティーバス",
+        "tier": "rare"
+      },
+      {
+        "word": "packraft",
+        "ja": "パックラフト",
+        "tier": "legendary",
+        "aliases": [
+          "pack rafting"
+        ]
+      },
+      {
+        "word": "outrigger canoe",
+        "ja": "アウトリガーカヌー",
+        "tier": "superRare"
+      },
+      {
+        "word": "paddle steamer",
+        "ja": "外輪蒸気船",
+        "tier": "legendary",
+        "aliases": [
+          "paddle steamboat"
+        ]
+      },
+      {
+        "word": "amphibious bus",
+        "ja": "水陸両用バス",
+        "tier": "superRare",
+        "aliases": [
+          "amphibious vehicle"
+        ]
       }
     ]
   },
@@ -8312,6 +9097,90 @@
         "word": "dust storm",
         "ja": "砂ぼこりの嵐",
         "tier": "superRare"
+      },
+      {
+        "word": "light snow",
+        "ja": "小雪",
+        "tier": "rare"
+      },
+      {
+        "word": "scattered clouds",
+        "ja": "雲が点在する天気",
+        "tier": "rare"
+      },
+      {
+        "word": "scattered showers",
+        "ja": "所によりにわか雨",
+        "tier": "superRare"
+      },
+      {
+        "word": "steady rain",
+        "ja": "降り続く雨",
+        "tier": "rare"
+      },
+      {
+        "word": "gusty",
+        "ja": "突風が吹く",
+        "tier": "rare",
+        "aliases": [
+          "gusty wind"
+        ]
+      },
+      {
+        "word": "storm surge",
+        "ja": "高潮",
+        "tier": "superRare"
+      },
+      {
+        "word": "tropical storm",
+        "ja": "熱帯性暴風雨",
+        "tier": "superRare"
+      },
+      {
+        "word": "sea fog",
+        "ja": "海霧",
+        "tier": "superRare"
+      },
+      {
+        "word": "low clouds",
+        "ja": "低い雲",
+        "tier": "rare"
+      },
+      {
+        "word": "haze",
+        "ja": "もや",
+        "tier": "rare",
+        "aliases": [
+          "hazy"
+        ]
+      },
+      {
+        "word": "sticky heat",
+        "ja": "蒸し暑さ",
+        "tier": "superRare"
+      },
+      {
+        "word": "dry heat",
+        "ja": "乾燥した暑さ",
+        "tier": "rare"
+      },
+      {
+        "word": "freezing fog",
+        "ja": "着氷性の霧",
+        "tier": "legendary"
+      },
+      {
+        "word": "graupel",
+        "ja": "あられ",
+        "tier": "legendary",
+        "aliases": [
+          "snow pellets"
+        ]
+      },
+      {
+        "word": "virga",
+        "ja": "尾流雲",
+        "tier": "legendary"
       }
     ]
   },
@@ -9764,6 +10633,74 @@
           "floaties",
           "arm bands"
         ]
+      },
+      {
+        "word": "school cap",
+        "ja": "通学帽",
+        "tier": "rare",
+        "aliases": [
+          "school hat"
+        ]
+      },
+      {
+        "word": "basketball jersey",
+        "ja": "バスケットボールのユニフォーム",
+        "tier": "rare"
+      },
+      {
+        "word": "cycling gloves",
+        "ja": "サイクリング用手袋",
+        "tier": "rare",
+        "aliases": [
+          "bike gloves"
+        ]
+      },
+      {
+        "word": "water shoes",
+        "ja": "マリンシューズ",
+        "tier": "rare",
+        "aliases": [
+          "aqua shoes"
+        ]
+      },
+      {
+        "word": "running tights",
+        "ja": "ランニングタイツ",
+        "tier": "rare"
+      },
+      {
+        "word": "thermal underwear",
+        "ja": "防寒肌着",
+        "tier": "superRare",
+        "aliases": [
+          "thermals"
+        ]
+      },
+      {
+        "word": "clip-on tie",
+        "ja": "ワンタッチネクタイ",
+        "tier": "superRare"
+      },
+      {
+        "word": "wrist brace",
+        "ja": "手首用サポーター",
+        "tier": "superRare",
+        "aliases": [
+          "wrist support"
+        ]
+      },
+      {
+        "word": "pocket watch",
+        "ja": "懐中時計",
+        "tier": "superRare"
+      },
+      {
+        "word": "bolero",
+        "ja": "ボレロ",
+        "tier": "legendary",
+        "aliases": [
+          "bolero jacket"
+        ]
       }
     ]
   },
@@ -10998,6 +11935,65 @@
         "word": "knuckle bone",
         "ja": "指関節の骨",
         "tier": "rare"
+      },
+      {
+        "word": "fingertip",
+        "ja": "指先",
+        "tier": "uncommon",
+        "aliases": [
+          "finger tip",
+          "fingertips"
+        ]
+      },
+      {
+        "word": "lower lip",
+        "ja": "下唇",
+        "tier": "rare",
+        "aliases": [
+          "bottom lip"
+        ]
+      },
+      {
+        "word": "upper lip",
+        "ja": "上唇",
+        "tier": "rare",
+        "aliases": [
+          "top lip"
+        ]
+      },
+      {
+        "word": "crown of the head",
+        "ja": "頭頂部",
+        "tier": "rare",
+        "aliases": [
+          "top of the head"
+        ]
+      },
+      {
+        "word": "tear duct",
+        "ja": "涙管",
+        "tier": "superRare",
+        "aliases": [
+          "tear ducts"
+        ]
+      },
+      {
+        "word": "optic nerve",
+        "ja": "視神経",
+        "tier": "superRare"
+      },
+      {
+        "word": "eustachian tube",
+        "ja": "耳管",
+        "tier": "legendary",
+        "aliases": [
+          "auditory tube"
+        ]
+      },
+      {
+        "word": "sacrum",
+        "ja": "仙骨",
+        "tier": "legendary"
       }
     ]
   },
@@ -11413,6 +12409,102 @@
         "aliases": [
           "cerulean blue"
         ]
+      },
+      {
+        "word": "baby pink",
+        "ja": "淡いピンク",
+        "tier": "rare"
+      },
+      {
+        "word": "bubblegum pink",
+        "ja": "ガムのような鮮やかなピンク",
+        "tier": "superRare",
+        "aliases": [
+          "bubble gum pink"
+        ]
+      },
+      {
+        "word": "powder blue",
+        "ja": "淡いくすみ青",
+        "tier": "superRare"
+      },
+      {
+        "word": "sea green",
+        "ja": "海緑色",
+        "tier": "rare",
+        "aliases": [
+          "seagreen"
+        ]
+      },
+      {
+        "word": "moss green",
+        "ja": "苔色",
+        "tier": "rare"
+      },
+      {
+        "word": "sand beige",
+        "ja": "砂色",
+        "tier": "rare",
+        "aliases": [
+          "sand color",
+          "sand colour"
+        ]
+      },
+      {
+        "word": "rose gold",
+        "ja": "ローズゴールド",
+        "tier": "rare"
+      },
+      {
+        "word": "coffee brown",
+        "ja": "コーヒーのような茶色",
+        "tier": "rare"
+      },
+      {
+        "word": "chocolate brown",
+        "ja": "チョコレート色",
+        "tier": "rare"
+      },
+      {
+        "word": "caramel brown",
+        "ja": "キャラメル色",
+        "tier": "rare"
+      },
+      {
+        "word": "copper red",
+        "ja": "赤銅色",
+        "tier": "superRare"
+      },
+      {
+        "word": "electric blue",
+        "ja": "鮮やかな電光ブルー",
+        "tier": "superRare"
+      },
+      {
+        "word": "wisteria",
+        "ja": "藤色",
+        "tier": "superRare",
+        "aliases": [
+          "wisteria purple"
+        ]
+      },
+      {
+        "word": "ochre",
+        "ja": "黄土色",
+        "tier": "superRare",
+        "aliases": [
+          "ocher"
+        ]
+      },
+      {
+        "word": "chartreuse",
+        "ja": "シャルトルーズ色",
+        "tier": "legendary"
+      },
+      {
+        "word": "ecru",
+        "ja": "生成り色",
+        "tier": "legendary"
       }
     ]
   },
@@ -11911,6 +13003,113 @@
         "aliases": [
           "jews harp"
         ]
+      },
+      {
+        "word": "electric piano",
+        "ja": "電子ピアノ",
+        "tier": "rare",
+        "aliases": [
+          "digital piano"
+        ]
+      },
+      {
+        "word": "toy piano",
+        "ja": "おもちゃのピアノ",
+        "tier": "superRare"
+      },
+      {
+        "word": "slide whistle",
+        "ja": "スライドホイッスル",
+        "tier": "superRare"
+      },
+      {
+        "word": "pan flute",
+        "ja": "パンフルート",
+        "tier": "superRare",
+        "aliases": [
+          "panpipes",
+          "pan pipes"
+        ]
+      },
+      {
+        "word": "frame drum",
+        "ja": "枠太鼓",
+        "tier": "superRare"
+      },
+      {
+        "word": "ocean drum",
+        "ja": "オーシャンドラム",
+        "tier": "superRare",
+        "aliases": [
+          "wave drum"
+        ]
+      },
+      {
+        "word": "rainstick",
+        "ja": "レインスティック",
+        "tier": "superRare",
+        "aliases": [
+          "rain stick"
+        ]
+      },
+      {
+        "word": "log drum",
+        "ja": "木のスリットドラム",
+        "tier": "legendary",
+        "aliases": [
+          "slit drum"
+        ]
+      },
+      {
+        "word": "taishogoto",
+        "ja": "大正琴",
+        "tier": "superRare",
+        "aliases": [
+          "taisho koto"
+        ]
+      },
+      {
+        "word": "kokyu",
+        "ja": "胡弓",
+        "tier": "legendary"
+      },
+      {
+        "word": "erhu",
+        "ja": "二胡",
+        "tier": "superRare",
+        "aliases": [
+          "Chinese fiddle"
+        ]
+      },
+      {
+        "word": "pipa",
+        "ja": "中国琵琶",
+        "tier": "legendary"
+      },
+      {
+        "word": "sitar",
+        "ja": "シタール",
+        "tier": "superRare"
+      },
+      {
+        "word": "tabla",
+        "ja": "タブラ",
+        "tier": "superRare"
+      },
+      {
+        "word": "oud",
+        "ja": "ウード",
+        "tier": "legendary"
+      },
+      {
+        "word": "theremin",
+        "ja": "テルミン",
+        "tier": "superRare"
+      },
+      {
+        "word": "hurdy-gurdy",
+        "ja": "ハーディ・ガーディ",
+        "tier": "legendary"
       }
     ]
   },
@@ -13507,6 +14706,101 @@
         "word": "public market",
         "ja": "公設市場",
         "tier": "rare"
+      },
+      {
+        "word": "snack shop",
+        "ja": "お菓子屋",
+        "tier": "rare",
+        "aliases": [
+          "snack store"
+        ]
+      },
+      {
+        "word": "bicycle repair shop",
+        "ja": "自転車修理店",
+        "tier": "rare",
+        "aliases": [
+          "bike repair shop"
+        ]
+      },
+      {
+        "word": "pet grooming salon",
+        "ja": "ペットのトリミング店",
+        "tier": "superRare",
+        "aliases": [
+          "dog grooming salon"
+        ]
+      },
+      {
+        "word": "school gate",
+        "ja": "学校の門",
+        "tier": "rare"
+      },
+      {
+        "word": "village square",
+        "ja": "村の広場",
+        "tier": "rare"
+      },
+      {
+        "word": "roadside rest area",
+        "ja": "道路沿いの休憩所",
+        "tier": "rare",
+        "aliases": [
+          "highway rest area"
+        ]
+      },
+      {
+        "word": "sugar mill",
+        "ja": "製糖工場",
+        "tier": "superRare",
+        "aliases": [
+          "sugar factory"
+        ]
+      },
+      {
+        "word": "ferry ticket office",
+        "ja": "フェリーの切符売り場",
+        "tier": "rare",
+        "aliases": [
+          "ferry ticket counter"
+        ]
+      },
+      {
+        "word": "boat repair yard",
+        "ja": "船の修理場",
+        "tier": "superRare",
+        "aliases": [
+          "boat repair shop"
+        ]
+      },
+      {
+        "word": "tourist information desk",
+        "ja": "観光案内所",
+        "tier": "rare",
+        "aliases": [
+          "tourist information counter"
+        ]
+      },
+      {
+        "word": "parcel locker",
+        "ja": "宅配ロッカー",
+        "tier": "superRare",
+        "aliases": [
+          "package locker"
+        ]
+      },
+      {
+        "word": "public bathhouse",
+        "ja": "銭湯",
+        "tier": "rare"
+      },
+      {
+        "word": "village notice board",
+        "ja": "村の掲示板",
+        "tier": "superRare",
+        "aliases": [
+          "community notice board"
+        ]
       }
     ]
   },
@@ -14567,6 +15861,109 @@
         "aliases": [
           "lifeguard jet ski"
         ]
+      },
+      {
+        "word": "shell fragment",
+        "ja": "貝殻のかけら",
+        "tier": "rare",
+        "aliases": [
+          "broken shell",
+          "shell pieces"
+        ]
+      },
+      {
+        "word": "white sand",
+        "ja": "白い砂",
+        "tier": "uncommon"
+      },
+      {
+        "word": "wet sand",
+        "ja": "ぬれた砂",
+        "tier": "uncommon"
+      },
+      {
+        "word": "seawater foam",
+        "ja": "波の泡",
+        "tier": "rare"
+      },
+      {
+        "word": "sand shovel",
+        "ja": "砂遊び用スコップ",
+        "tier": "rare",
+        "aliases": [
+          "beach shovel"
+        ]
+      },
+      {
+        "word": "sand sieve",
+        "ja": "砂ふるい",
+        "tier": "superRare",
+        "aliases": [
+          "beach sieve"
+        ]
+      },
+      {
+        "word": "beach wagon",
+        "ja": "ビーチワゴン",
+        "tier": "superRare",
+        "aliases": [
+          "beach cart"
+        ]
+      },
+      {
+        "word": "dry bag",
+        "ja": "防水バッグ",
+        "tier": "rare",
+        "aliases": [
+          "waterproof bag"
+        ]
+      },
+      {
+        "word": "snorkel vest",
+        "ja": "シュノーケリング用ベスト",
+        "tier": "superRare"
+      },
+      {
+        "word": "lifeguard binoculars",
+        "ja": "監視員の双眼鏡",
+        "tier": "superRare"
+      },
+      {
+        "word": "lifeguard radio",
+        "ja": "監視員の無線機",
+        "tier": "superRare",
+        "aliases": [
+          "rescue radio"
+        ]
+      },
+      {
+        "word": "beach wheelchair",
+        "ja": "砂浜用車いす",
+        "tier": "superRare",
+        "aliases": [
+          "sand wheelchair"
+        ]
+      },
+      {
+        "word": "sargassum",
+        "ja": "ホンダワラの仲間",
+        "tier": "legendary"
+      },
+      {
+        "word": "seagrass",
+        "ja": "海草",
+        "tier": "rare",
+        "aliases": [
+          "sea grass"
+        ]
+      },
+      {
+        "word": "empty crab shell",
+        "ja": "カニの抜け殻",
+        "tier": "superRare",
+        "aliases": [
+          "crab shell"
+        ]
       }
     ]
   },
@@ -14703,7 +16100,8 @@
         "ja": "ベトナム",
         "tier": "rare",
         "aliases": [
-          "Viet Nam"
+          "Viet Nam",
+          "Socialist Republic of Vietnam"
         ]
       },
       {
@@ -14741,13 +16139,17 @@
         "tier": "uncommon",
         "aliases": [
           "DPRK",
-          "Democratic People's Republic of Korea"
+          "Democratic People's Republic of Korea",
+          "DPR Korea"
         ]
       },
       {
         "word": "Nepal",
         "ja": "ネパール",
-        "tier": "superRare"
+        "tier": "superRare",
+        "aliases": [
+          "Federal Democratic Republic of Nepal"
+        ]
       },
       {
         "word": "Egypt",
@@ -14898,7 +16300,10 @@
       {
         "word": "Iran",
         "ja": "イラン",
-        "tier": "rare"
+        "tier": "rare",
+        "aliases": [
+          "Islamic Republic of Iran"
+        ]
       },
       {
         "word": "Iraq",
@@ -14935,7 +16340,8 @@
         "ja": "ラオス",
         "tier": "rare",
         "aliases": [
-          "Lao PDR"
+          "Lao PDR",
+          "Lao People's Democratic Republic"
         ]
       },
       {
@@ -15009,7 +16415,8 @@
         "aliases": [
           "Vatican",
           "the Vatican",
-          "Holy See"
+          "Holy See",
+          "Vatican City State"
         ]
       },
       {
@@ -15025,7 +16432,10 @@
       {
         "word": "Libya",
         "ja": "リビア",
-        "tier": "superRare"
+        "tier": "superRare",
+        "aliases": [
+          "State of Libya"
+        ]
       },
       {
         "word": "Sudan",
@@ -15040,7 +16450,10 @@
       {
         "word": "Tanzania",
         "ja": "タンザニア",
-        "tier": "superRare"
+        "tier": "superRare",
+        "aliases": [
+          "United Republic of Tanzania"
+        ]
       },
       {
         "word": "Uganda",
@@ -15070,7 +16483,10 @@
       {
         "word": "Botswana",
         "ja": "ボツワナ",
-        "tier": "superRare"
+        "tier": "superRare",
+        "aliases": [
+          "Republic of Botswana"
+        ]
       },
       {
         "word": "Zimbabwe",
@@ -15085,7 +16501,10 @@
       {
         "word": "Madagascar",
         "ja": "マダガスカル",
-        "tier": "superRare"
+        "tier": "superRare",
+        "aliases": [
+          "Republic of Madagascar"
+        ]
       },
       {
         "word": "Mozambique",
@@ -15227,7 +16646,8 @@
         "ja": "東ティモール",
         "tier": "superRare",
         "aliases": [
-          "East Timor"
+          "East Timor",
+          "Democratic Republic of Timor-Leste"
         ]
       },
       {
@@ -15258,7 +16678,10 @@
       {
         "word": "Syria",
         "ja": "シリア",
-        "tier": "superRare"
+        "tier": "superRare",
+        "aliases": [
+          "Syrian Arab Republic"
+        ]
       },
       {
         "word": "Yemen",
@@ -15296,7 +16719,10 @@
       {
         "word": "Bolivia",
         "ja": "ボリビア",
-        "tier": "superRare"
+        "tier": "superRare",
+        "aliases": [
+          "Plurinational State of Bolivia"
+        ]
       },
       {
         "word": "Ecuador",
@@ -15306,7 +16732,10 @@
       {
         "word": "Venezuela",
         "ja": "ベネズエラ",
-        "tier": "superRare"
+        "tier": "superRare",
+        "aliases": [
+          "Bolivarian Republic of Venezuela"
+        ]
       },
       {
         "word": "Uruguay",
@@ -15366,7 +16795,8 @@
         "ja": "バハマ",
         "tier": "superRare",
         "aliases": [
-          "the Bahamas"
+          "the Bahamas",
+          "Commonwealth of the Bahamas"
         ]
       },
       {
@@ -15455,7 +16885,10 @@
       {
         "word": "Moldova",
         "ja": "モルドバ",
-        "tier": "legendary"
+        "tier": "legendary",
+        "aliases": [
+          "Republic of Moldova"
+        ]
       },
       {
         "word": "Kyrgyzstan",
@@ -15745,6 +17178,753 @@
         "word": "Niue",
         "ja": "ニウエ",
         "tier": "legendary"
+      }
+    ]
+  },
+  {
+    "id": "kitchen",
+    "category": "Kitchen",
+    "promptEn": "Name something you can find in a kitchen.",
+    "promptJa": "台所にあるものを一つ答えよう。",
+    "answers": [
+      {
+        "word": "cup",
+        "ja": "カップ",
+        "tier": "common",
+        "aliases": [
+          "cups"
+        ]
+      },
+      {
+        "word": "plate",
+        "ja": "皿",
+        "tier": "common",
+        "aliases": [
+          "plates"
+        ]
+      },
+      {
+        "word": "spoon",
+        "ja": "スプーン",
+        "tier": "common",
+        "aliases": [
+          "spoons"
+        ]
+      },
+      {
+        "word": "fork",
+        "ja": "フォーク",
+        "tier": "common",
+        "aliases": [
+          "forks"
+        ]
+      },
+      {
+        "word": "knife",
+        "ja": "ナイフ",
+        "tier": "common",
+        "aliases": [
+          "knives"
+        ]
+      },
+      {
+        "word": "chopsticks",
+        "ja": "箸",
+        "tier": "common",
+        "aliases": [
+          "chopstick"
+        ]
+      },
+      {
+        "word": "bowl",
+        "ja": "ボウル・茶わん",
+        "tier": "common",
+        "aliases": [
+          "bowls"
+        ]
+      },
+      {
+        "word": "fridge",
+        "ja": "冷蔵庫",
+        "tier": "common",
+        "aliases": [
+          "refrigerator",
+          "fridges",
+          "refrigerators"
+        ]
+      },
+      {
+        "word": "water",
+        "ja": "水",
+        "tier": "common"
+      },
+      {
+        "word": "food",
+        "ja": "食べ物",
+        "tier": "common"
+      },
+      {
+        "word": "rice",
+        "ja": "米・ご飯",
+        "tier": "common"
+      },
+      {
+        "word": "table",
+        "ja": "テーブル",
+        "tier": "common",
+        "aliases": [
+          "tables"
+        ]
+      },
+      {
+        "word": "pot",
+        "ja": "鍋",
+        "tier": "common",
+        "aliases": [
+          "pots",
+          "cooking pot"
+        ]
+      },
+      {
+        "word": "frying pan",
+        "ja": "フライパン",
+        "tier": "rare",
+        "aliases": [
+          "frying pans",
+          "fry pan",
+          "skillet"
+        ]
+      },
+      {
+        "word": "pan",
+        "ja": "調理用の鍋・フライパン",
+        "tier": "common",
+        "aliases": [
+          "pans"
+        ]
+      },
+      {
+        "word": "sink",
+        "ja": "流し台",
+        "tier": "uncommon",
+        "aliases": [
+          "kitchen sink"
+        ]
+      },
+      {
+        "word": "sponge",
+        "ja": "スポンジ",
+        "tier": "uncommon",
+        "aliases": [
+          "sponges",
+          "kitchen sponge"
+        ]
+      },
+      {
+        "word": "microwave",
+        "ja": "電子レンジ",
+        "tier": "rare",
+        "aliases": [
+          "microwave oven"
+        ]
+      },
+      {
+        "word": "rice cooker",
+        "ja": "炊飯器",
+        "tier": "rare",
+        "aliases": [
+          "rice cookers"
+        ]
+      },
+      {
+        "word": "stove",
+        "ja": "コンロ",
+        "tier": "rare",
+        "aliases": [
+          "cooktop",
+          "kitchen stove"
+        ]
+      },
+      {
+        "word": "oven",
+        "ja": "オーブン",
+        "tier": "rare",
+        "aliases": [
+          "ovens"
+        ]
+      },
+      {
+        "word": "toaster",
+        "ja": "トースター",
+        "tier": "rare",
+        "aliases": [
+          "toasters"
+        ]
+      },
+      {
+        "word": "kettle",
+        "ja": "やかん・ケトル",
+        "tier": "rare",
+        "aliases": [
+          "electric kettle",
+          "tea kettle"
+        ]
+      },
+      {
+        "word": "glass",
+        "ja": "コップ",
+        "tier": "common",
+        "aliases": [
+          "drinking glass",
+          "drinking glasses"
+        ]
+      },
+      {
+        "word": "mug",
+        "ja": "マグカップ",
+        "tier": "common",
+        "aliases": [
+          "mugs",
+          "mug cup"
+        ]
+      },
+      {
+        "word": "cutting board",
+        "ja": "まな板",
+        "tier": "rare",
+        "aliases": [
+          "chopping board",
+          "cutting boards"
+        ]
+      },
+      {
+        "word": "dish soap",
+        "ja": "食器用洗剤",
+        "tier": "rare",
+        "aliases": [
+          "dishwashing liquid",
+          "washing up liquid"
+        ]
+      },
+      {
+        "word": "dish towel",
+        "ja": "ふきん",
+        "tier": "superRare",
+        "aliases": [
+          "dishcloth",
+          "tea towel",
+          "kitchen towel"
+        ]
+      },
+      {
+        "word": "paper towel",
+        "ja": "キッチンペーパー",
+        "tier": "superRare",
+        "aliases": [
+          "paper towels",
+          "kitchen paper",
+          "kitchen roll"
+        ]
+      },
+      {
+        "word": "apron",
+        "ja": "エプロン",
+        "tier": "uncommon",
+        "aliases": [
+          "aprons"
+        ]
+      },
+      {
+        "word": "food container",
+        "ja": "食品保存容器",
+        "tier": "superRare",
+        "aliases": [
+          "storage container",
+          "food storage box",
+          "tupperware"
+        ]
+      },
+      {
+        "word": "bin",
+        "ja": "ごみ箱",
+        "tier": "uncommon",
+        "aliases": [
+          "trash can",
+          "garbage can",
+          "rubbish bin",
+          "trash bin"
+        ]
+      },
+      {
+        "word": "cabinet",
+        "ja": "戸棚",
+        "tier": "superRare",
+        "aliases": [
+          "kitchen cabinet",
+          "cupboard"
+        ]
+      },
+      {
+        "word": "drawer",
+        "ja": "引き出し",
+        "tier": "superRare",
+        "aliases": [
+          "drawers"
+        ]
+      },
+      {
+        "word": "freezer",
+        "ja": "冷凍庫",
+        "tier": "uncommon",
+        "aliases": [
+          "freezers"
+        ]
+      },
+      {
+        "word": "dishwasher",
+        "ja": "食器洗い機",
+        "tier": "superRare",
+        "aliases": [
+          "dish washer"
+        ]
+      },
+      {
+        "word": "blender",
+        "ja": "ミキサー",
+        "tier": "superRare",
+        "aliases": [
+          "smoothie maker"
+        ]
+      },
+      {
+        "word": "spatula",
+        "ja": "フライ返し・へら",
+        "tier": "superRare",
+        "aliases": [
+          "turner"
+        ]
+      },
+      {
+        "word": "ladle",
+        "ja": "おたま",
+        "tier": "superRare",
+        "aliases": [
+          "soup ladle"
+        ]
+      },
+      {
+        "word": "tongs",
+        "ja": "トング",
+        "tier": "superRare",
+        "aliases": [
+          "kitchen tongs"
+        ]
+      },
+      {
+        "word": "measuring cup",
+        "ja": "計量カップ",
+        "tier": "superRare",
+        "aliases": [
+          "measuring cups"
+        ]
+      },
+      {
+        "word": "oven mitt",
+        "ja": "オーブン用ミトン",
+        "tier": "superRare",
+        "aliases": [
+          "oven glove",
+          "oven mitts"
+        ]
+      },
+      {
+        "word": "faucet",
+        "ja": "蛇口",
+        "tier": "superRare",
+        "aliases": [
+          "tap",
+          "kitchen tap",
+          "kitchen faucet"
+        ]
+      },
+      {
+        "word": "kitchen timer",
+        "ja": "キッチンタイマー",
+        "tier": "superRare",
+        "aliases": [
+          "cooking timer"
+        ]
+      },
+      {
+        "word": "water bottle",
+        "ja": "水筒・水のボトル",
+        "tier": "uncommon",
+        "aliases": [
+          "water bottles"
+        ]
+      },
+      {
+        "word": "salt",
+        "ja": "塩",
+        "tier": "uncommon"
+      },
+      {
+        "word": "sugar",
+        "ja": "砂糖",
+        "tier": "uncommon"
+      },
+      {
+        "word": "soy sauce",
+        "ja": "しょうゆ",
+        "tier": "uncommon",
+        "aliases": [
+          "soya sauce"
+        ]
+      },
+      {
+        "word": "cooking oil",
+        "ja": "食用油",
+        "tier": "superRare",
+        "aliases": [
+          "vegetable oil"
+        ]
+      },
+      {
+        "word": "ice",
+        "ja": "氷",
+        "tier": "uncommon",
+        "aliases": [
+          "ice cube",
+          "ice cubes"
+        ]
+      },
+      {
+        "word": "can opener",
+        "ja": "缶切り",
+        "tier": "superRare",
+        "aliases": [
+          "tin opener"
+        ]
+      },
+      {
+        "word": "bottle opener",
+        "ja": "栓抜き",
+        "tier": "superRare",
+        "aliases": [
+          "bottle openers"
+        ]
+      },
+      {
+        "word": "corkscrew",
+        "ja": "コルク抜き",
+        "tier": "superRare",
+        "aliases": [
+          "cork screw"
+        ]
+      },
+      {
+        "word": "rolling pin",
+        "ja": "めん棒",
+        "tier": "superRare",
+        "aliases": [
+          "rolling pins"
+        ]
+      },
+      {
+        "word": "whisk",
+        "ja": "泡立て器",
+        "tier": "superRare",
+        "aliases": [
+          "egg whisk"
+        ]
+      },
+      {
+        "word": "peeler",
+        "ja": "皮むき器",
+        "tier": "superRare",
+        "aliases": [
+          "vegetable peeler",
+          "potato peeler"
+        ]
+      },
+      {
+        "word": "grater",
+        "ja": "おろし器",
+        "tier": "superRare",
+        "aliases": [
+          "cheese grater"
+        ]
+      },
+      {
+        "word": "strainer",
+        "ja": "こし器",
+        "tier": "superRare",
+        "aliases": [
+          "sieve"
+        ]
+      },
+      {
+        "word": "colander",
+        "ja": "水切りざる",
+        "tier": "legendary",
+        "aliases": [
+          "pasta strainer"
+        ]
+      },
+      {
+        "word": "rice paddle",
+        "ja": "しゃもじ",
+        "tier": "superRare",
+        "aliases": [
+          "rice scoop",
+          "shamoji"
+        ]
+      },
+      {
+        "word": "bento box",
+        "ja": "弁当箱",
+        "tier": "superRare",
+        "aliases": [
+          "lunch box",
+          "lunchbox"
+        ]
+      },
+      {
+        "word": "measuring spoon",
+        "ja": "計量スプーン",
+        "tier": "superRare",
+        "aliases": [
+          "measuring spoons"
+        ]
+      },
+      {
+        "word": "kitchen scale",
+        "ja": "キッチンスケール",
+        "tier": "superRare",
+        "aliases": [
+          "food scale",
+          "kitchen scales"
+        ]
+      },
+      {
+        "word": "tea strainer",
+        "ja": "茶こし",
+        "tier": "superRare",
+        "aliases": [
+          "tea infuser"
+        ]
+      },
+      {
+        "word": "chopstick rest",
+        "ja": "箸置き",
+        "tier": "legendary",
+        "aliases": [
+          "chopstick holder"
+        ]
+      },
+      {
+        "word": "dish rack",
+        "ja": "水切りラック",
+        "tier": "superRare",
+        "aliases": [
+          "drying rack",
+          "dish drainer"
+        ]
+      },
+      {
+        "word": "ice cube tray",
+        "ja": "製氷皿",
+        "tier": "superRare",
+        "aliases": [
+          "ice tray"
+        ]
+      },
+      {
+        "word": "plastic wrap",
+        "ja": "食品用ラップ",
+        "tier": "superRare",
+        "aliases": [
+          "cling film",
+          "cling wrap"
+        ]
+      },
+      {
+        "word": "aluminum foil",
+        "ja": "アルミホイル",
+        "tier": "superRare",
+        "aliases": [
+          "aluminium foil",
+          "tin foil"
+        ]
+      },
+      {
+        "word": "parchment paper",
+        "ja": "クッキングシート",
+        "tier": "legendary",
+        "aliases": [
+          "baking paper"
+        ]
+      },
+      {
+        "word": "rubber gloves",
+        "ja": "ゴム手袋",
+        "tier": "superRare",
+        "aliases": [
+          "rubber glove",
+          "dishwashing gloves"
+        ]
+      },
+      {
+        "word": "pressure cooker",
+        "ja": "圧力鍋",
+        "tier": "superRare",
+        "aliases": [
+          "pressure cookers"
+        ]
+      },
+      {
+        "word": "steamer",
+        "ja": "蒸し器",
+        "tier": "superRare",
+        "aliases": [
+          "bamboo steamer"
+        ]
+      },
+      {
+        "word": "range hood",
+        "ja": "レンジフード",
+        "tier": "legendary",
+        "aliases": [
+          "extractor hood",
+          "hood fan"
+        ]
+      },
+      {
+        "word": "spice rack",
+        "ja": "スパイスラック",
+        "tier": "legendary",
+        "aliases": [
+          "seasoning rack"
+        ]
+      },
+      {
+        "word": "wok",
+        "ja": "中華鍋",
+        "tier": "superRare",
+        "aliases": [
+          "woks"
+        ]
+      },
+      {
+        "word": "air fryer",
+        "ja": "エアフライヤー",
+        "tier": "rare",
+        "aliases": [
+          "airfryer"
+        ]
+      },
+      {
+        "word": "earthenware pot",
+        "ja": "土鍋",
+        "tier": "legendary",
+        "aliases": [
+          "donabe",
+          "clay pot"
+        ]
+      },
+      {
+        "word": "bonito flakes",
+        "ja": "かつお節",
+        "tier": "superRare",
+        "aliases": [
+          "katsuobushi"
+        ]
+      },
+      {
+        "word": "mortar and pestle",
+        "ja": "すり鉢とすりこぎ",
+        "tier": "legendary",
+        "aliases": [
+          "suribachi"
+        ]
+      },
+      {
+        "word": "garlic press",
+        "ja": "にんにくつぶし器",
+        "tier": "legendary",
+        "aliases": [
+          "garlic crusher"
+        ]
+      },
+      {
+        "word": "apple corer",
+        "ja": "リンゴの芯抜き",
+        "tier": "legendary",
+        "aliases": [
+          "apple corers"
+        ]
+      },
+      {
+        "word": "apple slicer",
+        "ja": "リンゴカッター",
+        "tier": "legendary",
+        "aliases": [
+          "apple slicers"
+        ]
+      },
+      {
+        "word": "salad spinner",
+        "ja": "サラダスピナー",
+        "tier": "legendary",
+        "aliases": [
+          "salad spinners"
+        ]
+      },
+      {
+        "word": "citrus zester",
+        "ja": "柑橘類の皮を削る道具",
+        "tier": "legendary",
+        "aliases": [
+          "zester",
+          "lemon zester"
+        ]
+      },
+      {
+        "word": "egg separator",
+        "ja": "卵黄分け器",
+        "tier": "legendary",
+        "aliases": [
+          "egg yolk separator"
+        ]
+      },
+      {
+        "word": "sugar thermometer",
+        "ja": "製菓用温度計",
+        "tier": "legendary",
+        "aliases": [
+          "candy thermometer"
+        ]
+      },
+      {
+        "word": "fish scaler",
+        "ja": "うろこ取り",
+        "tier": "legendary",
+        "aliases": [
+          "fish descaler"
+        ]
+      },
+      {
+        "word": "tofu press",
+        "ja": "豆腐の水切り器",
+        "tier": "legendary"
+      },
+      {
+        "word": "slotted spoon",
+        "ja": "穴あきおたま・スプーン",
+        "tier": "legendary",
+        "aliases": [
+          "draining spoon"
+        ]
       }
     ]
   }

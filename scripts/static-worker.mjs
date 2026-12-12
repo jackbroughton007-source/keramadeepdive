@@ -61,13 +61,13 @@ async function readBank(request, env) {
 
 function validateBank(questions, previous) {
   const nonempty = (value, max) => typeof value === "string" && value.trim() && value.length <= max;
-  if (!Array.isArray(questions) || questions.length !== previous.length ||
+  if (!Array.isArray(questions) || questions.length < previous.length ||
       new Set(questions.map((q) => q?.id)).size !== questions.length ||
       !previous.every((q) => questions.some((item) => item?.id === q.id))) {
     return "Keep all existing questions and their IDs.";
   }
   for (const q of questions) {
-    if (!nonempty(q.category, 120) || !nonempty(q.promptEn, 300) || !nonempty(q.promptJa, 300) ||
+    if (!nonempty(q.id, 120) || !nonempty(q.category, 120) || !nonempty(q.promptEn, 300) || !nonempty(q.promptJa, 300) ||
         !Array.isArray(q.answers) || !q.answers.length || q.answers.length > 5000) {
       return "Every question needs a category, both prompts, and an answer.";
     }

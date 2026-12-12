@@ -1,9 +1,9 @@
 const RARITIES = [
   { key: "common", label: "Common", points: 200, metres: 50, color: "#9fc1cc" },
   { key: "uncommon", label: "Uncommon", points: 400, metres: 150, color: "#63d0cf" },
-  { key: "rare", label: "Rare", points: 800, metres: 300, color: "#95d969" },
-  { key: "superRare", label: "Super Rare", points: 1600, metres: 550, color: "#ffc364" },
-  { key: "legendary", label: "Legendary", points: 3200, metres: 800, color: "#ff8fba" }
+  { key: "rare", label: "Rare", points: 800, metres: 450, color: "#95d969" },
+  { key: "superRare", label: "Super Rare", points: 1600, metres: 800, color: "#ffc364" },
+  { key: "legendary", label: "Legendary", points: 3200, metres: 1200, color: "#ff8fba" }
 ];
 const ZONES = [
   { name: "SUNLIT REEF", threshold: 0, color: "#ffdc73" },
@@ -18,11 +18,13 @@ const PROMPT_READING_MS = 1200;
 const LAUNCH_MS = 2000;
 const SURFACE_MS = 1750;
 const RULER_INTERVAL = 25;
-const OCEAN_SCREEN_HEIGHTS = 14;
+const ORIGINAL_OCEAN_SCREENS = 14;
+const ORIGINAL_MAX_DEPTH = 5600;
 const LAUNCH_TRAVEL = .36;
-const SCORED_TRAVEL = OCEAN_SCREEN_HEIGHTS - 1 - LAUNCH_TRAVEL;
+const SCREENS_PER_METRE = (ORIGINAL_OCEAN_SCREENS - 1 - LAUNCH_TRAVEL) / ORIGINAL_MAX_DEPTH;
 const RULER_TICKS_EACH_SIDE = 25;
 const MAX_DIVE_DEPTH = QUESTIONS_PER_DIVE * RARITIES.at(-1).metres;
+const OCEAN_SCREEN_HEIGHTS = 1 + LAUNCH_TRAVEL + MAX_DIVE_DEPTH * SCREENS_PER_METRE;
 const adminPlay = location.pathname === "/admin/play";
 const DRAFT_KEY = "gacha-word-quest-data";
 
@@ -37,12 +39,13 @@ const submitButton = answerForm.querySelector('button[type="submit"]');
 const rulerScale = $("#depth-ruler-scale");
 const oceanWorld = $("#ocean-world");
 oceanWorld.style.setProperty("--ocean-screens", OCEAN_SCREEN_HEIGHTS);
+oceanWorld.style.setProperty("--original-ocean-screens", ORIGINAL_OCEAN_SCREENS);
 oceanWorld.style.setProperty("--launch-shift", -LAUNCH_TRAVEL * 100 + "%");
 
 new ResizeObserver(([entry]) => {
   const height = entry.contentRect.height;
   if (!height) return;
-  const pixelsPerMetre = height * SCORED_TRAVEL / MAX_DIVE_DEPTH;
+  const pixelsPerMetre = height * SCREENS_PER_METRE;
   oceanWorld.style.setProperty("--pixels-per-metre", pixelsPerMetre + "px");
 }).observe(oceanWorld);
 const milestoneLines = ZONES.slice(1).map((zone) => {
@@ -101,7 +104,7 @@ function zoneForDepth(depth) {
 
 function renderDepth(depth, highlightedMilestone) {
   oceanWorld.style.setProperty("--depth-metres", depth);
-  const progress = depth / MAX_DIVE_DEPTH;
+  const progress = Math.min(depth / ORIGINAL_MAX_DEPTH, 1);
   oceanWorld.style.setProperty("--depth-shade", String(progress * .48));
   oceanWorld.style.setProperty("--surface-bubbles", String(Math.max(0, 1 - progress * 3)));
   oceanWorld.style.setProperty("--far-shift", progress * 15 + "%");
@@ -401,7 +404,7 @@ function finishRound(answer, status) {
   }
 }
 
-const DIVE_TIMINGS = [2200, 2500, 2850, 3200, 3700];
+const DIVE_TIMINGS = [2200, 2500, 3050, 3700, 4400];
 const TIER_ICONS = ["·", "◇", "✦", "✧", "✷"];
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 

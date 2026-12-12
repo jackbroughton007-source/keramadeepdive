@@ -15,7 +15,7 @@ Open http://127.0.0.1:4173 in a browser. Leave Terminal open while playing; pres
 
 ## Edit questions and answer banks
 
-All prompts, Japanese translations, accepted answer names, aliases, and rarity tiers are in `data/questions.json`. The official pool currently has fifteen questions. Each dive draws seven without repeats unless a teacher selects exactly seven in the title screen picker. The editor can display and export the full pool.
+All prompts, Japanese translations, accepted answer names, aliases, and rarity tiers are in `data/questions.json`. The bundled pool has sixteen questions. Each dive draws seven without repeats unless a teacher selects exactly seven in the title screen picker. The editor can display and export the full pool.
 
 For local previews, open `editor.html`. Its edits stay in that browser and can be exported as JSON.
 
@@ -27,7 +27,7 @@ Set up a Cloudflare Access self-hosted application for the production hostname u
 
 Create a D1 database called `kerama-answer-bank`, apply `migrations/0001_answer_bank.sql`, and bind it to the Worker as `ANSWER_BANK`. Put the database name and ID in the Worker configuration so recurring GitHub builds keep the binding. The bundled JSON is the initial official list. After the first live publish, D1 owns that list across deploys. Use the live editor or import an updated exported list there for subsequent vocabulary changes.
 
-Each question has an id, category, promptEn, promptJa, and answers. Each answer has a canonical word, Japanese translation (`ja`), a tier, and optional aliases. The five tiers award 200, 400, 800, 1,600, and 3,200 points. They add 50, 150, 300, 550, and 800 metres respectively, so rarer answers move the dive farther. All aliases share the canonical answer’s translation, tier, points, and depth increase.
+Each question has an id, category, promptEn, promptJa, and answers. Each answer has a canonical word, Japanese translation (`ja`), a tier, and optional aliases. The five tiers award 200, 400, 800, 1,600, and 3,200 points. They add 50, 150, 450, 800, and 1,200 metres respectively, so rarer answers move the dive farther. All aliases share the canonical answer’s translation, tier, points, and depth increase.
 
 The game normalizes capitalization and punctuation, then allows a conservative spelling match only when it points clearly to one reviewed answer. Plausible unrecognized submissions appear in the end-of-game teacher review note.
 

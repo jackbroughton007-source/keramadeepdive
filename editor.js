@@ -180,15 +180,18 @@ function downloadJson() {
   setStatus("Downloaded a copy of this question list", false);
 }
 
+function mergeQuestionDraft(questions) {
+  const byId = new Map(publishedData.map((question) => [question.id, question]));
+  for (const question of questions) byId.set(question.id, question);
+  return cloneData([...byId.values()]);
+}
+
 async function importJson(file) {
   if (!file) return;
   try {
     const data = JSON.parse(await file.text());
     if (!validQuestionShape(data)) throw new Error("The file must contain at least seven questions in this game's format.");
-    const incomingById = new Map(data.map((question) => [question.id, question]));
-    draftData = data.length < publishedData.length
-      ? cloneData(publishedData.map((question) => incomingById.get(question.id) || question))
-      : cloneData(data);
+    draftData = mergeQuestionDraft(data);
     selectedQuestion = 0;
     renderEditor();
     saveDraft();
@@ -212,8 +215,7 @@ async function loadEditor() {
         const stored = JSON.parse(saved);
         if (liveEditor && stored.revision !== revision) throw new Error("Stale draft");
         const parsed = liveEditor ? stored.questions : stored;
-        const draftsById = new Map(validQuestionShape(parsed) ? parsed.map((question) => [question.id, question]) : []);
-        draftData = cloneData(publishedData.map((question) => draftsById.get(question.id) || question));
+        draftData = mergeQuestionDraft(validQuestionShape(parsed) ? parsed : []);
       } catch (_) {
         draftData = cloneData(publishedData);
       }

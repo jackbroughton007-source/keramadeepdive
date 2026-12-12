@@ -77,46 +77,51 @@
         <section class="screen play-screen" id="play-screen" aria-labelledby="question-title" hidden>
           <div class="ocean-world" id="ocean-world" aria-hidden="true">
             <div class="ocean-scroll" id="ocean-scroll">
-              <div class="ocean-panels">
-                <div class="ocean-panel ocean-panel-reef" style="--band-start: 0%"></div>
-                <div class="ocean-panel ocean-panel-reef ocean-panel-mirrored" style="--band-start: 31%"></div>
-                <div class="ocean-panel ocean-panel-kelp" style="--band-start: 62%"></div>
-                <div class="ocean-panel ocean-panel-kelp ocean-panel-mirrored" style="--band-start: 93%"></div>
-                <div class="ocean-panel ocean-panel-trench" style="--band-start: 126%"></div>
-                <div class="ocean-panel ocean-panel-trench ocean-panel-mirrored ocean-panel-last" style="--band-start: 164%"></div>
+              <div class="ocean-original">
+                <div class="ocean-panels">
+                  <div class="ocean-panel ocean-panel-reef" style="--band-start: 0%"></div>
+                  <div class="ocean-panel ocean-panel-reef ocean-panel-mirrored" style="--band-start: 31%"></div>
+                  <div class="ocean-panel ocean-panel-kelp" style="--band-start: 62%"></div>
+                  <div class="ocean-panel ocean-panel-kelp ocean-panel-mirrored" style="--band-start: 93%"></div>
+                  <div class="ocean-panel ocean-panel-trench" style="--band-start: 126%"></div>
+                  <div class="ocean-panel ocean-panel-trench ocean-panel-mirrored" style="--band-start: 164%"></div>
+                  <div class="ocean-panel ocean-panel-trench ocean-panel-extension" style="--band-start: 195%"></div>
+                  <div class="ocean-panel ocean-panel-trench ocean-panel-extension ocean-panel-mirrored" style="--band-start: 227%"></div>
+                  <div class="ocean-panel ocean-panel-trench ocean-panel-extension ocean-panel-last" style="--band-start: 263%"></div>
+                </div>
+                <img class="surface-boat" src="./public/assets/dive-boat.png" alt="" />
+                <div class="waterline"></div>
+                <div class="surface-school"><i></i><i></i><i></i><i></i></div>
+                <div class="light-ray ray-one"></div><div class="light-ray ray-two"></div>
+                <div class="distant-fish fish-a"></div><div class="distant-fish fish-b"></div><div class="distant-fish fish-c"></div>
+                <div class="distant-fish deep-creature fish-d"></div><div class="distant-fish deep-creature fish-e"></div><div class="distant-fish deep-creature fish-f"></div>
+                <div class="bubbles bubbles-one"><i></i><i></i><i></i><i></i></div><div class="bubbles bubbles-two"><i></i><i></i><i></i></div>
+                <div class="distant-fish ambient-fish ambient-fish-1"></div>
+                <div class="distant-fish ambient-fish ambient-fish-2"></div>
+                <div class="distant-fish ambient-fish ambient-fish-3"></div>
+                <div class="distant-fish ambient-fish ambient-fish-4"></div>
+                <div class="distant-fish ambient-fish ambient-fish-5"></div>
+                <div class="distant-fish ambient-fish ambient-fish-6"></div>
+                <div class="distant-fish ambient-fish ambient-fish-7"></div>
+                <div class="distant-fish ambient-fish ambient-fish-8"></div>
+                <div class="bubbles ocean-bubble-stream ocean-bubble-stream-1"><i></i><i></i><i></i></div>
+                <div class="bubbles ocean-bubble-stream ocean-bubble-stream-2"><i></i><i></i><i></i></div>
+                <div class="bubbles ocean-bubble-stream ocean-bubble-stream-3"><i></i><i></i><i></i></div>
+                <div class="bubbles ocean-bubble-stream ocean-bubble-stream-4"><i></i><i></i><i></i></div>
+                <div class="bubbles ocean-bubble-stream ocean-bubble-stream-5"><i></i><i></i><i></i></div>
+                <div class="distant-fish deep-creature deep-ray"></div>
+                <div class="distant-fish deep-creature deep-eel"></div>
+                <div class="distant-fish ocean-jelly ocean-jelly-1"></div>
+                <div class="distant-fish ocean-jelly ocean-jelly-2"></div>
+                <div class="distant-fish ocean-jelly ocean-jelly-3"></div>
+                <div class="distant-fish ocean-jelly ocean-jelly-4"></div>
+                <div class="distant-fish ocean-jelly ocean-jelly-5"></div>
+                <div class="distant-fish ocean-squid ocean-squid-1"></div>
+                <div class="distant-fish ocean-squid ocean-squid-2"></div>
+                <div class="distant-fish ocean-squid ocean-squid-3"></div>
+                <div class="distant-fish ocean-squid ocean-squid-4"></div>
+                <div class="pixel-grain"></div>
               </div>
-              <img class="surface-boat" src="./public/assets/dive-boat.png" alt="" />
-              <div class="waterline"></div>
-              <div class="surface-school"><i></i><i></i><i></i><i></i></div>
-              <div class="light-ray ray-one"></div><div class="light-ray ray-two"></div>
-              <div class="distant-fish fish-a"></div><div class="distant-fish fish-b"></div><div class="distant-fish fish-c"></div>
-              <div class="distant-fish deep-creature fish-d"></div><div class="distant-fish deep-creature fish-e"></div><div class="distant-fish deep-creature fish-f"></div>
-              <div class="bubbles bubbles-one"><i></i><i></i><i></i><i></i></div><div class="bubbles bubbles-two"><i></i><i></i><i></i></div>
-              <div class="distant-fish ambient-fish ambient-fish-1"></div>
-              <div class="distant-fish ambient-fish ambient-fish-2"></div>
-              <div class="distant-fish ambient-fish ambient-fish-3"></div>
-              <div class="distant-fish ambient-fish ambient-fish-4"></div>
-              <div class="distant-fish ambient-fish ambient-fish-5"></div>
-              <div class="distant-fish ambient-fish ambient-fish-6"></div>
-              <div class="distant-fish ambient-fish ambient-fish-7"></div>
-              <div class="distant-fish ambient-fish ambient-fish-8"></div>
-              <div class="bubbles ocean-bubble-stream ocean-bubble-stream-1"><i></i><i></i><i></i></div>
-              <div class="bubbles ocean-bubble-stream ocean-bubble-stream-2"><i></i><i></i><i></i></div>
-              <div class="bubbles ocean-bubble-stream ocean-bubble-stream-3"><i></i><i></i><i></i></div>
-              <div class="bubbles ocean-bubble-stream ocean-bubble-stream-4"><i></i><i></i><i></i></div>
-              <div class="bubbles ocean-bubble-stream ocean-bubble-stream-5"><i></i><i></i><i></i></div>
-              <div class="distant-fish deep-creature deep-ray"></div>
-              <div class="distant-fish deep-creature deep-eel"></div>
-              <div class="distant-fish ocean-jelly ocean-jelly-1"></div>
-              <div class="distant-fish ocean-jelly ocean-jelly-2"></div>
-              <div class="distant-fish ocean-jelly ocean-jelly-3"></div>
-              <div class="distant-fish ocean-jelly ocean-jelly-4"></div>
-              <div class="distant-fish ocean-jelly ocean-jelly-5"></div>
-              <div class="distant-fish ocean-squid ocean-squid-1"></div>
-              <div class="distant-fish ocean-squid ocean-squid-2"></div>
-              <div class="distant-fish ocean-squid ocean-squid-3"></div>
-              <div class="distant-fish ocean-squid ocean-squid-4"></div>
-              <div class="pixel-grain"></div>
             </div>
             <div class="bubbles dive-bubbles"><i></i><i></i><i></i><i></i><i></i><i></i></div>
             <div class="bubbles bubble-current current-left"><i></i><i></i><i></i></div>

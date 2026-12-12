@@ -5,15 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f8f0de" />
     <title>Teacher Word Lists · Kerama Deep Dive</title>
-    <link rel="stylesheet" href="./styles.css" />
-    <link rel="stylesheet" href="./editor.css" />
-    <script defer src="./editor.js"></script>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/editor.css" />
+    <script defer src="/editor.js"></script>
   </head>
   <body>
     <div class="site-shell editor-shell">
       <header class="topbar">
-        <a class="brand" href="./index.html"><span class="brand-mark">★</span><span>KERAMA <b>DEEP DIVE</b></span></a>
-        <div class="editor-header-right"><span class="edition-tag">TEACHER TOOL · 先生用</span><a class="editor-back" href="./index.html">← GAME HOME <span lang="ja">ゲームへ戻る</span></a></div>
+        <a class="brand" href="/"><span class="brand-mark">★</span><span>KERAMA <b>DEEP DIVE</b></span></a>
+        <div class="editor-header-right"><span class="edition-tag">TEACHER TOOL · 先生用</span><a class="editor-back" href="/">← GAME HOME <span lang="ja">ゲームへ戻る</span></a></div>
       </header>
 
       <main class="editor-main">
@@ -58,6 +58,8 @@
         <div class="editor-save-row">
           <div class="save-status" id="save-status" role="status" aria-live="polite"><span class="save-dot"></span><span>Loading word list…</span></div>
           <div class="editor-actions">
+            <span id="admin-play" hidden><a class="subtle-action" href="/admin/play">PLAY AS ADMIN</a></span>
+            <span id="publish-controls" hidden><button class="export-action" id="publish-live" type="button">PUBLISH LIVE</button></span>
             <button class="subtle-action" id="reset-draft" type="button">RESET TO PUBLISHED LIST</button>
             <button class="subtle-action" id="import-json" type="button">IMPORT JSON</button>
             <input id="json-file" type="file" accept="application/json,.json" hidden />
@@ -67,7 +69,7 @@
 
         <aside class="editor-note">
           <span class="note-icon">✦</span>
-          <p><b>YOUR CHANGES ARE SAVED IN THIS BROWSER.</b> They update the game on this same device. To update the live GitHub site, download the JSON and upload it to replace <code>data/questions.json</code> in your repository.</p>
+          <p id="editor-note-text"><b>YOUR CHANGES ARE SAVED IN THIS BROWSER.</b> They update the game on this same device. To update the live GitHub site, download the JSON and upload it to replace <code>data/questions.json</code> in your repository.</p>
         </aside>
       </main>
 

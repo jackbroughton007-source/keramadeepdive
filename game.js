@@ -23,6 +23,7 @@ const LAUNCH_TRAVEL = .36;
 const SCORED_TRAVEL = OCEAN_SCREEN_HEIGHTS - 1 - LAUNCH_TRAVEL;
 const RULER_TICKS_EACH_SIDE = 25;
 const MAX_DIVE_DEPTH = QUESTIONS_PER_DIVE * RARITIES.at(-1).metres;
+const adminPlay = location.pathname === "/admin/play";
 const DRAFT_KEY = "gacha-word-quest-data";
 
 const $ = (selector) => document.querySelector(selector);
@@ -160,11 +161,13 @@ function renderQuestion() {
   clearTimeout(readingTimer);
   $("#timer-unit").textContent = "READY";
   readingTimer = window.setTimeout(() => {
-    $("#timer-unit").textContent = "SEC";
+    $("#timer-unit").textContent = adminPlay ? "UNTIMED" : "SEC";
     answerInput.disabled = false;
     submitButton.disabled = false;
-    roundEndsAt = Date.now() + ROUND_SECONDS * 1000;
-    timerId = window.setInterval(tick, 100);
+    if (!adminPlay) {
+      roundEndsAt = Date.now() + ROUND_SECONDS * 1000;
+      timerId = window.setInterval(tick, 100);
+    }
     answerInput.focus({ preventScroll: true });
   }, PROMPT_READING_MS);
 }
@@ -177,7 +180,7 @@ function tick() {
 
 function updateTimerDisplay() {
   const shown = Math.ceil(secondsLeft);
-  $("#timer-value").textContent = String(shown);
+  $("#timer-value").textContent = adminPlay ? "∞" : String(shown);
   const timerBox = $("#timer-box");
   timerBox.classList.toggle("warning", shown <= 10 && shown > 5);
   timerBox.classList.toggle("urgent", shown <= 5);
@@ -270,6 +273,10 @@ function submitAnswer(event) {
   if (!answer) {
     playChime("retry");
     addMissedAnswer(raw);
+    if (adminPlay && normalize(raw)) {
+      openMissingAnswer(raw);
+      return;
+    }
     answerFeedback.innerHTML = 'We don’t know that word yet. Try another! <span lang="ja">まだリストにないみたい。別の単語を試そう！</span>';
     answerFeedback.className = "answer-feedback feedback-error";
     answerInput.select();
@@ -278,6 +285,93 @@ function submitAnswer(event) {
   answerInput.disabled = true;
   finishRound(answer, "answered");
 }
+
+const missingDialog = $("#missing-answer-dialog");
+const missingForm = $("#missing-answer-form");
+const missingAliasTarget = $("#missing-alias-target");
+const missingTier = $("#missing-tier");
+let publishingAnswer = false;
+
+function openMissingAnswer(raw) {
+  const question = currentQuestions[currentIndex];
+  missingForm.reset();
+  $("#missing-answer-question").textContent = question.promptEn;
+  $("#missing-word").value = raw;
+  missingAliasTarget.replaceChildren(new Option("New answer", ""));
+  for (const { word } of question.answers.slice().sort((a, b) => a.word.localeCompare(b.word))) {
+    missingAliasTarget.add(new Option("Alias for " + word, word));
+  }
+  missingTier.replaceChildren(...RARITIES.map((tier) => new Option(tier.label, tier.key)));
+  $("#missing-new-fields").hidden = false;
+  $("#missing-answer-status").textContent = "";
+  missingDialog.showModal();
+}
+
+missingAliasTarget.addEventListener("change", () => {
+  $("#missing-new-fields").hidden = Boolean(missingAliasTarget.value);
+});
+$("#missing-cancel").addEventListener("click", () => missingDialog.close());
+missingDialog.addEventListener("cancel", (event) => {
+  if (publishingAnswer) event.preventDefault();
+});
+missingDialog.addEventListener("close", () => {
+  if (!answerInput.disabled) answerInput.select();
+});
+missingForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!adminPlay || publishingAnswer) return;
+  const question = currentQuestions[currentIndex];
+  const word = $("#missing-word").value.trim();
+  const ja = $("#missing-ja").value.trim();
+  const target = missingAliasTarget.value;
+  const aliases = $("#missing-aliases").value.split(";").map((item) => item.trim()).filter(Boolean);
+  const tier = missingTier.value;
+  const status = $("#missing-answer-status");
+  if (!normalize(word) || (!target && !ja)) {
+    status.textContent = "Enter an English answer and, for a new answer, a Japanese translation.";
+    return;
+  }
+  publishingAnswer = true;
+  $("#missing-cancel").disabled = true;
+  $("#missing-publish").disabled = true;
+  status.textContent = "Publishing…";
+  try {
+    const response = await fetch("/admin/api/questions", { cache: "no-store" });
+    if (!response.ok) throw new Error("Could not load the live list. Check your admin sign-in.");
+    const { revision, questions } = await response.json();
+    const live = questions.find((item) => item.id === question.id);
+    if (!live) throw new Error("This question is no longer in the live list.");
+    const forms = [word, ...(target ? [] : aliases)].map(normalize);
+    const existing = new Set(live.answers.flatMap(acceptedForms));
+    if (forms.some((form) => !form || existing.has(form)) || new Set(forms).size !== forms.length) {
+      throw new Error("An answer or alternate spelling is already in the live list.");
+    }
+    let answer = { word, ja, tier, aliases };
+    if (target) {
+      answer = live.answers.find((item) => item.word === target);
+      if (!answer) throw new Error("The existing answer changed. Start a new dive and try again.");
+      answer.aliases = [...(answer.aliases || []), word];
+    } else {
+      live.answers.push(answer);
+    }
+    const update = await fetch("/admin/api/questions", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ revision, questions })
+    });
+    const result = await update.json();
+    if (!update.ok) throw new Error(result.error);
+    currentMisses = currentMisses.filter((miss) => normalize(miss) !== normalize(answerInput.value));
+    missingDialog.close();
+    finishRound(answer, "answered");
+  } catch (error) {
+    status.textContent = error.message || "Could not publish this answer.";
+  } finally {
+    publishingAnswer = false;
+    $("#missing-cancel").disabled = false;
+    $("#missing-publish").disabled = false;
+  }
+});
 
 function finishRound(answer, status) {
   if (records[currentIndex]) return;
@@ -487,11 +581,13 @@ function renderResults() {
     const reached = depth >= zoneItem.threshold && (index === ZONES.length - 1 || depth < ZONES[index + 1].threshold);
     return '<div class="map-zone' + (reached ? " active" : "") + '" style="--zone-color:' + zoneItem.color + '"><b>' + zoneItem.name + '</b><span>' + (depth >= zoneItem.threshold ? "EXPLORED" : "KEEP DIVING") + '</span></div>';
   }).join("");
-  const allMisses = records.filter(Boolean).flatMap((record) => record.misses.map((word) => ({ category: record.question.category, word })));
+  const allMisses = records.filter(Boolean).flatMap((record) => record.misses.map((word) => ({ category: record.question.category, id: record.question.id, word })));
   const reviewNote = $("#review-note");
   if (allMisses.length) {
     reviewNote.hidden = false;
-    reviewNote.innerHTML = "<b>TEACHER REVIEW · CHECK THESE WORDS</b><ul>" + allMisses.map((item) => '<li>' + escapeHtml(item.word) + ' <span>(' + escapeHtml(item.category) + ')</span></li>').join("") + "</ul><span>Add valid missing examples to <code>data/questions.json</code> after checking them.</span>";
+    reviewNote.innerHTML = "<b>TEACHER REVIEW · CHECK THESE WORDS</b><ul>" + allMisses.map((item) => '<li>' + escapeHtml(item.word) + ' <span>(' + escapeHtml(item.category) + ')</span>' +
+      (adminPlay ? ' <a href="/admin/editor#' + escapeHtml(new URLSearchParams({ question: item.id, word: item.word }).toString()) + '">Review answer</a>' : '') +
+      '</li>').join("") + "</ul>";
   } else {
     reviewNote.hidden = true;
     reviewNote.innerHTML = "";
@@ -540,7 +636,27 @@ function selectRandomQuestions(pool) {
   return shuffled.slice(0, QUESTIONS_PER_DIVE);
 }
 
+let startingDive = false;
+
 async function startGame(mode) {
+  if (startingDive) return;
+  startingDive = true;
+  try {
+    const pickedIds = [...$("#question-picks").querySelectorAll("input:checked")]
+      .map((box) => questionSet[Number(box.value)]?.id);
+    if (questionSet.length && await loadQuestions()) {
+      $("#question-picks").querySelectorAll("input").forEach((box) => {
+        box.checked = pickedIds.includes(questionSet[Number(box.value)]?.id);
+      });
+      updateQuestionPicker();
+    }
+    await launchSelectedDive(mode);
+  } finally {
+    startingDive = false;
+  }
+}
+
+async function launchSelectedDive(mode) {
   if (questionSet.length < QUESTIONS_PER_DIVE) {
     showToast("Loading the word list… one moment!");
     const loaded = questionsReadyPromise ? await questionsReadyPromise : false;
@@ -643,7 +759,7 @@ async function loadQuestions() {
     if (publishedQuestions.length < QUESTIONS_PER_DIVE) throw new Error("The question bank needs at least seven prompts.");
     questionSet = publishedQuestions;
     try {
-      const savedDraft = localStorage.getItem(DRAFT_KEY);
+      const savedDraft = response.headers.has("X-Kerama-Live") ? null : localStorage.getItem(DRAFT_KEY);
       if (savedDraft) {
         const parsedDraft = JSON.parse(savedDraft);
         if (Array.isArray(parsedDraft) && parsedDraft.every((question) => question && Array.isArray(question.answers))) {

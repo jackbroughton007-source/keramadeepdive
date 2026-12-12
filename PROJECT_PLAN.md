@@ -51,10 +51,10 @@ Krillion informs the broad idea of a timed rare-answer dive, a vertical ocean wo
 
 ## Content and implementation
 
-- data/questions.json remains the source of truth for the question pool, translations, canonical words, aliases, and teacher-assigned rarity tiers.
+- data/questions.json seeds the live D1 answer bank and supplies the local preview with the question pool, translations, canonical words, aliases, and teacher-assigned rarity tiers.
 - index.html, styles.css, and game.js implement the game.
-- editor.html, editor.css, and editor.js remain the teacher word-list editor. Drafts are stored locally and can be exported as JSON.
-- The site remains a small static HTML/CSS/JavaScript project with no build step or external service requirement.
+- editor.html, editor.css, and editor.js remain the teacher word-list editor. Local drafts can be exported as JSON. The signed-in live editor can publish to D1. Admin dives are untimed and can publish valid missed answers directly.
+- The student interface remains static HTML/CSS/JavaScript. The local preview has no external dependencies. The live editor uses a Cloudflare Worker, Access, and D1.
 - Use original pixel artwork for the scrolling terrain, fish, and submarine. Move the artwork, light, and bubbles on separate layers. The generated ocean image may remain on the title screen, but gameplay uses a moving ocean world rather than that still image. Keep the original supplied Gacha assets intact in public/assets/source/.
 - Preview on macOS with `python3 -m http.server 4173 --bind 127.0.0.1`; `npm start` also works when Node.js/npm are installed.
 

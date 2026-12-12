@@ -13703,7 +13703,11 @@
       {
         "word": "buoy",
         "ja": "ブイ",
-        "tier": "rare"
+        "tier": "rare",
+        "aliases": [
+          "buoys",
+          "marker buoy"
+        ]
       },
       {
         "word": "pebble",
@@ -13888,7 +13892,11 @@
         "tier": "uncommon",
         "aliases": [
           "life guard",
-          "lifeguards"
+          "lifeguards",
+          "lifesaver",
+          "life saver",
+          "lifesavers",
+          "beach lifeguard"
         ]
       },
       {
@@ -14126,7 +14134,10 @@
         "tier": "uncommon",
         "aliases": [
           "life vest",
-          "lifejacket"
+          "lifejacket",
+          "life jackets",
+          "life vests",
+          "flotation vest"
         ]
       },
       {
@@ -14170,7 +14181,9 @@
         "ja": "サーフボード",
         "tier": "uncommon",
         "aliases": [
-          "surf board"
+          "surf board",
+          "surfboards",
+          "surf boards"
         ]
       },
       {
@@ -14259,7 +14272,10 @@
         "ja": "監視塔",
         "tier": "rare",
         "aliases": [
-          "lifeguard stand"
+          "lifeguard stand",
+          "lifeguard chair",
+          "lifeguard station",
+          "lookout tower"
         ]
       },
       {
@@ -14460,6 +14476,97 @@
         "word": "seashell necklace",
         "ja": "貝殻のネックレス",
         "tier": "rare"
+      },
+      {
+        "word": "rescue board",
+        "ja": "救助用ボード",
+        "tier": "rare",
+        "aliases": [
+          "rescue boards",
+          "lifeguard board"
+        ]
+      },
+      {
+        "word": "rescue tube",
+        "ja": "救助用チューブ",
+        "tier": "rare",
+        "aliases": [
+          "lifeguard tube",
+          "rescue float",
+          "rescue buoy"
+        ]
+      },
+      {
+        "word": "life ring",
+        "ja": "救命浮環",
+        "tier": "rare",
+        "aliases": [
+          "lifebuoy",
+          "life buoy",
+          "ring buoy",
+          "life preserver",
+          "lifebelt",
+          "life belt"
+        ]
+      },
+      {
+        "word": "first aid kit",
+        "ja": "救急セット",
+        "tier": "rare",
+        "aliases": [
+          "first-aid kit",
+          "medical kit"
+        ]
+      },
+      {
+        "word": "rescue boat",
+        "ja": "救助艇",
+        "tier": "rare",
+        "aliases": [
+          "lifeboat",
+          "lifeguard boat"
+        ]
+      },
+      {
+        "word": "warning flag",
+        "ja": "警告旗",
+        "tier": "rare",
+        "aliases": [
+          "swimming flag"
+        ]
+      },
+      {
+        "word": "red flag",
+        "ja": "遊泳禁止の赤旗",
+        "tier": "rare",
+        "aliases": [
+          "red beach flag"
+        ]
+      },
+      {
+        "word": "whistle",
+        "ja": "ホイッスル",
+        "tier": "rare",
+        "aliases": [
+          "lifeguard whistle"
+        ]
+      },
+      {
+        "word": "wetsuit",
+        "ja": "ウェットスーツ",
+        "tier": "rare",
+        "aliases": [
+          "wet suit",
+          "wetsuits"
+        ]
+      },
+      {
+        "word": "rescue jet ski",
+        "ja": "救助用水上バイク",
+        "tier": "rare",
+        "aliases": [
+          "lifeguard jet ski"
+        ]
       }
     ]
   },

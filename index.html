@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <base href="/" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#8edbf1" />
@@ -203,5 +204,21 @@
     </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  </body>
+    <dialog id="missing-answer-dialog" style="max-width:min(32rem, 92vw); color:#e4f9ff; background:#0b263a; border:1px solid #63d0cf; border-radius:12px; padding:1.4rem">
+    <form id="missing-answer-form">
+      <h2>Add this answer to the live game?</h2>
+      <p id="missing-answer-question"></p>
+      <label>English answer <input id="missing-word" maxlength="45" required /></label>
+      <p><label>Save as <select id="missing-alias-target"><option value="">New answer</option></select></label></p>
+      <div id="missing-new-fields">
+        <p><label>Japanese translation <input id="missing-ja" lang="ja" maxlength="200" /></label></p>
+        <p><label>Other ways to say it <input id="missing-aliases" placeholder="Separate with semicolons" /></label></p>
+        <p><label>Rarity <select id="missing-tier"></select></label></p>
+      </div>
+      <p id="missing-answer-status" role="status"></p>
+      <button type="button" id="missing-cancel">Keep playing</button>
+      <button type="submit" id="missing-publish">Publish and accept answer</button>
+    </form>
+  </dialog>
+</body>
 </html>

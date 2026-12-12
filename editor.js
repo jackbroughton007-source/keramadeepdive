@@ -10,6 +10,10 @@ const editor$ = (selector) => document.querySelector(selector);
 let publishedData = [];
 let draftData = [];
 let selectedQuestion = 0;
+const liveEditor = location.pathname === "/admin/editor";
+const draftKey = liveEditor ? DRAFT_KEY + "-admin" : DRAFT_KEY;
+let revision = "";
+let publishing = false;
 
 function cloneData(data) {
   return JSON.parse(JSON.stringify(data));
@@ -31,8 +35,8 @@ function setStatus(message, error) {
 
 function saveDraft() {
   try {
-    localStorage.setItem(DRAFT_KEY, JSON.stringify(draftData));
-    setStatus("Draft saved in this browser", false);
+    localStorage.setItem(draftKey, JSON.stringify(liveEditor ? { revision, questions: draftData } : draftData));
+    setStatus(liveEditor ? "Unpublished changes · saved in this browser" : "Draft saved in this browser", false);
     updateCount();
   } catch (_) {
     setStatus("Could not save this browser draft", true);
@@ -164,7 +168,7 @@ function downloadJson() {
   link.click();
   link.remove();
   URL.revokeObjectURL(url);
-  setStatus("Downloaded questions.json — replace data/questions.json in GitHub", false);
+  setStatus("Downloaded a copy of this question list", false);
 }
 
 async function importJson(file) {
@@ -187,14 +191,18 @@ async function importJson(file) {
 
 async function loadEditor() {
   try {
-    const response = await fetch("./data/questions.json", { cache: "no-store" });
+    const response = await fetch(liveEditor ? "/admin/api/questions" : "./data/questions.json", { cache: "no-store" });
     if (!response.ok) throw new Error("Could not load the published question file.");
-    publishedData = await response.json();
+    const data = await response.json();
+    publishedData = liveEditor ? data.questions : data;
+    revision = liveEditor ? data.revision : "";
     if (!validQuestionShape(publishedData)) throw new Error("The published question file needs at least seven questions.");
-    const saved = localStorage.getItem(DRAFT_KEY);
+    const saved = localStorage.getItem(draftKey);
     if (saved) {
       try {
-        const parsed = JSON.parse(saved);
+        const stored = JSON.parse(saved);
+        if (liveEditor && stored.revision !== revision) throw new Error("Stale draft");
+        const parsed = liveEditor ? stored.questions : stored;
         const draftsById = new Map(validQuestionShape(parsed) ? parsed.map((question) => [question.id, question]) : []);
         draftData = cloneData(publishedData.map((question) => draftsById.get(question.id) || question));
       } catch (_) {
@@ -203,8 +211,25 @@ async function loadEditor() {
     } else {
       draftData = cloneData(publishedData);
     }
+    const review = new URLSearchParams(location.hash.slice(1));
+    const index = draftData.findIndex((q) => q.id === review.get("question"));
+    if (index >= 0) {
+      selectedQuestion = index;
+      editor$("#word-search").value = (review.get("word") || "").slice(0, 45);
+    }
     renderEditor();
-    setStatus(saved ? "Loaded this browser's saved draft" : "Published word list loaded", false);
+    const missedWord = (review.get("word") || "").slice(0, 45);
+    if (index >= 0 && missedWord) {
+      editor$("#add-answer").dataset.reviewWord = missedWord;
+      editor$("#add-answer").textContent = "Add “" + missedWord + "”";
+    }
+    const dirty = JSON.stringify(draftData) !== JSON.stringify(publishedData);
+    setStatus(dirty ? "Unpublished draft loaded" : "Published word list loaded", false);
+    if (liveEditor) {
+      editor$("#publish-controls").hidden = false;
+      editor$("#admin-play").hidden = false;
+      editor$("#editor-note-text").textContent = "Publish Live makes your changes official for new dives. Unpublished edits stay in this browser.";
+    }
   } catch (error) {
     setStatus(error.message || "Could not load the word list.", true);
   }
@@ -212,6 +237,7 @@ async function loadEditor() {
 
 editor$("#question-select").addEventListener("change", (event) => {
   selectedQuestion = Number(event.target.value);
+  resetAddAnswerButton();
   editor$("#word-search").value = "";
   renderQuestionFields();
   renderAnswerRows();
@@ -234,9 +260,18 @@ editor$("#answer-rows").addEventListener("click", (event) => {
   renderAnswerRows();
   saveDraft();
 });
+function resetAddAnswerButton() {
+  const button = editor$("#add-answer");
+  if (!button.dataset.reviewWord) return;
+  delete button.dataset.reviewWord;
+  button.textContent = "＋ ADD WORD";
+}
+
 editor$("#add-answer").addEventListener("click", () => {
+  const word = editor$("#add-answer").dataset.reviewWord || "";
+  resetAddAnswerButton();
   const index = draftData[selectedQuestion].answers.length;
-  draftData[selectedQuestion].answers.push({ word: "", ja: "", tier: "common", aliases: [] });
+  draftData[selectedQuestion].answers.push({ word, ja: "", tier: "common", aliases: [] });
   editor$("#word-search").value = "";
   renderAnswerRows();
   saveDraft();
@@ -248,12 +283,47 @@ editor$("#import-json").addEventListener("click", () => editor$("#json-file").cl
 editor$("#json-file").addEventListener("change", (event) => importJson(event.target.files[0]));
 editor$("#reset-draft").addEventListener("click", () => {
   if (!window.confirm("Discard this browser's draft and reload the published word list?")) return;
-  localStorage.removeItem(DRAFT_KEY);
+  localStorage.removeItem(draftKey);
   draftData = cloneData(publishedData);
   selectedQuestion = 0;
   editor$("#word-search").value = "";
   renderEditor();
   setStatus("Reset to the published word list", false);
+});
+
+editor$("#publish-live").addEventListener("click", async () => {
+  if (publishing || !revision) return;
+  const problem = validateForExport();
+  if (problem) return setStatus(problem, true);
+  const submitted = cloneData(draftData);
+  if (JSON.stringify(submitted) === JSON.stringify(publishedData)) {
+    return setStatus("The editor already matches the live list", false);
+  }
+  publishing = true;
+  editor$("#publish-live").disabled = true;
+  setStatus("Publishing…", false);
+  try {
+    const response = await fetch("/admin/api/questions", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ revision, questions: submitted })
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Could not publish. Check your admin sign-in.");
+    revision = data.revision;
+    publishedData = submitted;
+    if (JSON.stringify(draftData) === JSON.stringify(submitted)) {
+      localStorage.removeItem(draftKey);
+      setStatus("Published live · available in new dives", false);
+    } else {
+      saveDraft();
+    }
+  } catch (error) {
+    setStatus(error.message || "Could not publish. Check your admin sign-in.", true);
+  } finally {
+    publishing = false;
+    editor$("#publish-live").disabled = false;
+  }
 });
 
 loadEditor();

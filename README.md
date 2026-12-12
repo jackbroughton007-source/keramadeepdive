@@ -7,7 +7,7 @@ A browser-based vocabulary game for Japanese elementary and middle-school Englis
 There is no build step or dependency installation. In Terminal, run:
 
 ```sh
-cd "/Users/jackbroughton/Documents/ChatGPT/Gatcha"
+cd "/Users/jackbroughton/Documents/ChatGPT/keramadeepdive"
 python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
@@ -17,7 +17,15 @@ Open http://127.0.0.1:4173 in a browser. Leave Terminal open while playing; pres
 
 All prompts, Japanese translations, accepted answer names, aliases, and rarity tiers are in `data/questions.json`. The official pool currently has fifteen questions. Each dive draws seven without repeats unless a teacher selects exactly seven in the title screen picker. The editor can display and export the full pool.
 
-Open `editor.html` to use the Teacher Word List Editor. Drafts are saved in that browser. Export JSON to update `data/questions.json` in the project.
+For local previews, open `editor.html`. Its edits stay in that browser and can be exported as JSON.
+
+### Live teacher access
+
+The live editor is at `/admin/editor`. Open **Play as admin** for an untimed dive with a **Publish and accept answer** form when a word is missing. Public dives read the official bank at launch.
+
+Set up a Cloudflare Access self-hosted application for the production hostname under `/admin/*`. Enable One-time PIN and allow only the teacher's email. Configure the Worker with `ADMIN_EMAIL`, `ACCESS_TEAM` (the team name before `.cloudflareaccess.com`), and `ACCESS_AUD` (the application's audience). The Worker independently verifies the signed Access token on each admin request.
+
+Create a D1 database called `kerama-answer-bank`, apply `migrations/0001_answer_bank.sql`, and bind it to the Worker as `ANSWER_BANK`. Put the database name and ID in the Worker configuration so recurring GitHub builds keep the binding. The bundled JSON is the initial official list. After the first live publish, D1 owns that list across deploys. Use the live editor or import an updated exported list there for subsequent vocabulary changes.
 
 Each question has an id, category, promptEn, promptJa, and answers. Each answer has a canonical word, Japanese translation (`ja`), a tier, and optional aliases. The five tiers award 200, 400, 800, 1,600, and 3,200 points. They add 50, 150, 300, 550, and 800 metres respectively, so rarer answers move the dive farther. All aliases share the canonical answer’s translation, tier, points, and depth increase.
 

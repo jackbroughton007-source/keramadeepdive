@@ -317,6 +317,24 @@ missingDialog.addEventListener("cancel", (event) => {
 missingDialog.addEventListener("close", () => {
   if (!answerInput.disabled) answerInput.select();
 });
+async function loadLiveBank() {
+  const response = await fetch("/admin/api/questions", { cache: "no-store" });
+  if (!response.ok) throw new Error("Could not load the live list. Check your admin sign-in.");
+  return response.json();
+}
+
+async function publishLiveBank(bank) {
+  const response = await fetch("/admin/api/questions", {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(bank)
+  });
+  if (!response.ok) {
+    const result = await response.json().catch(() => null);
+    throw new Error(result?.error || "Could not publish. Check your admin sign-in.");
+  }
+}
+
 missingForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!adminPlay || publishingAnswer) return;
@@ -336,10 +354,8 @@ missingForm.addEventListener("submit", async (event) => {
   $("#missing-publish").disabled = true;
   status.textContent = "Publishing…";
   try {
-    const response = await fetch("/admin/api/questions", { cache: "no-store" });
-    if (!response.ok) throw new Error("Could not load the live list. Check your admin sign-in.");
-    const { revision, questions } = await response.json();
-    const live = questions.find((item) => item.id === question.id);
+    const bank = await loadLiveBank();
+    const live = bank.questions.find((item) => item.id === question.id);
     if (!live) throw new Error("This question is no longer in the live list.");
     const forms = [word, ...(target ? [] : aliases)].map(normalize);
     const existing = new Set(live.answers.flatMap(acceptedForms));
@@ -354,13 +370,7 @@ missingForm.addEventListener("submit", async (event) => {
     } else {
       live.answers.push(answer);
     }
-    const update = await fetch("/admin/api/questions", {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ revision, questions })
-    });
-    const result = await update.json();
-    if (!update.ok) throw new Error(result.error);
+    await publishLiveBank(bank);
     currentMisses = currentMisses.filter((miss) => normalize(miss) !== normalize(answerInput.value));
     missingDialog.close();
     finishRound(answer, "answered");
@@ -458,6 +468,47 @@ function animateDive(tier, record) {
   });
 }
 
+const rarityForm = $("#admin-rarity-form");
+const raritySelect = $("#admin-rarity-tier");
+const rarityPublish = $("#admin-rarity-publish");
+const rarityStatus = $("#admin-rarity-status");
+let publishingRarity = false;
+
+if (adminPlay) raritySelect.replaceChildren(...RARITIES.map((tier) => new Option(tier.label, tier.key)));
+
+rarityForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const record = records[currentIndex];
+  const tier = RARITIES.find((item) => item.key === raritySelect.value);
+  if (!adminPlay || rarityForm.hidden || revealBackdrop.hidden || !record?.answer || !tier || publishingRarity) return;
+  publishingRarity = true;
+  raritySelect.disabled = true;
+  rarityPublish.disabled = true;
+  rarityStatus.textContent = "Publishing…";
+  const stillShowingAnswer = () => records[currentIndex] === record && !revealBackdrop.hidden;
+  try {
+    const bank = await loadLiveBank();
+    const question = bank.questions.find((item) => item.id === record.question.id);
+    const answer = question?.answers.find((item) => item.word === record.answer.word);
+    if (!answer) throw new Error("This answer has changed or been removed. Open the editor to review it.");
+    if (answer.tier !== tier.key) {
+      answer.tier = tier.key;
+      await publishLiveBank(bank);
+    }
+    const message = tier.label + " is live for new dives.";
+    if (stillShowingAnswer()) rarityStatus.textContent = message;
+    else showToast(message);
+  } catch (error) {
+    const message = error.message || "Could not publish the rarity.";
+    if (stillShowingAnswer()) rarityStatus.textContent = message;
+    else showToast(message);
+  } finally {
+    publishingRarity = false;
+    raritySelect.disabled = false;
+    rarityPublish.disabled = false;
+  }
+});
+
 function showReveal(record) {
   playScreen.classList.remove("diving");
   playScreen.classList.add("landed");
@@ -477,6 +528,11 @@ function showReveal(record) {
   $("#reveal-score-value").textContent = "+0";
   $("#reveal-depth-gain").textContent = "+" + record.metres + " m deeper";
   $("#next-button-label").textContent = currentIndex === currentQuestions.length - 1 ? "SEE YOUR DIVE MAP" : "NEXT PROMPT";
+  rarityForm.hidden = !adminPlay || !answer;
+  if (!rarityForm.hidden) {
+    raritySelect.value = tier.key;
+    rarityStatus.textContent = "";
+  }
   revealBackdrop.hidden = false;
   $("#next-button").focus({ preventScroll: true });
 }

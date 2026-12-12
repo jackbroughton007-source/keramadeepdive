@@ -1002,3 +1002,29 @@
   transform: translateY(calc(var(--milestone-distance, 0) * var(--pixels-per-metre, 0px)));
 }
 #play-screen.diving .ocean-world::after { transition: none; }
+
+#play-screen .admin-rarity {
+  display: grid;
+  gap: .3rem;
+  margin-block: .4rem;
+  font-size: .75rem;
+}
+
+#play-screen .admin-rarity-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+}
+
+#play-screen .admin-rarity-fields :is(select, button) {
+  color: #e6f9ff;
+  background: #102b40;
+  border: 1px solid #7296ab;
+  border-radius: .3rem;
+  padding: .35rem .5rem;
+  font: inherit;
+}
+
+#play-screen .admin-rarity-fields button:enabled { cursor: pointer; }
+#play-screen .admin-rarity-fields :disabled { opacity: .65; }
+#play-screen #admin-rarity-status { margin: 0; }

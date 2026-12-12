@@ -21,7 +21,7 @@ For local previews, open `editor.html`. Its edits stay in that browser and can b
 
 ### Live teacher access
 
-The live editor is at `/admin/editor`. Open **Play as admin** for an untimed dive with a **Publish and accept answer** form when a word is missing. Public dives read the official bank at launch.
+The live editor is at `/admin/editor`. Open **Play as admin** for an untimed dive with a **Publish and accept answer** form when a word is missing. After an accepted answer, use **Official rarity → Publish rarity** to set its tier for everyone starting a new dive. Dives already in progress keep their existing answer list and score.
 
 Set up a Cloudflare Access self-hosted application for the production hostname under `/admin/*`. Enable One-time PIN and allow only the teacher's email. Configure the Worker with `ADMIN_EMAIL`, `ACCESS_TEAM` (the team name before `.cloudflareaccess.com`), and `ACCESS_AUD` (the application's audience). The Worker independently verifies the signed Access token on each admin request.
 

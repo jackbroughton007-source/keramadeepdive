@@ -19,7 +19,7 @@ All prompts, Japanese translations, accepted answer names, aliases, and rarity t
 
 Open `editor.html` to use the Teacher Word List Editor. Drafts are saved in that browser. Export JSON to update `data/questions.json` in the project.
 
-Each question has an id, category, promptEn, promptJa, and answers. Each answer has a canonical word, Japanese translation (`ja`), a tier, and optional aliases. The five tiers award 200, 400, 800, 1,600, and 3,200 points. They add 50, 100, 200, 400, and 800 metres respectively, so rarer answers move the dive farther. All aliases share the canonical answer’s translation, tier, points, and depth increase.
+Each question has an id, category, promptEn, promptJa, and answers. Each answer has a canonical word, Japanese translation (`ja`), a tier, and optional aliases. The five tiers award 200, 400, 800, 1,600, and 3,200 points. They add 50, 150, 300, 550, and 800 metres respectively, so rarer answers move the dive farther. All aliases share the canonical answer’s translation, tier, points, and depth increase.
 
 The game normalizes capitalization and punctuation, then allows a conservative spelling match only when it points clearly to one reviewed answer. Plausible unrecognized submissions appear in the end-of-game teacher review note.
 

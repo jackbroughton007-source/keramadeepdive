@@ -1,9 +1,9 @@
 const RARITIES = [
-  { key: "common", label: "Common", points: 200, color: "#9fc1cc" },
-  { key: "uncommon", label: "Uncommon", points: 400, color: "#63d0cf" },
-  { key: "rare", label: "Rare", points: 800, color: "#95d969" },
-  { key: "superRare", label: "Super Rare", points: 1600, color: "#ffc364" },
-  { key: "legendary", label: "Legendary", points: 3200, color: "#ff8fba" }
+  { key: "common", label: "Common", points: 200, metres: 50, color: "#9fc1cc" },
+  { key: "uncommon", label: "Uncommon", points: 400, metres: 150, color: "#63d0cf" },
+  { key: "rare", label: "Rare", points: 800, metres: 300, color: "#95d969" },
+  { key: "superRare", label: "Super Rare", points: 1600, metres: 550, color: "#ffc364" },
+  { key: "legendary", label: "Legendary", points: 3200, metres: 800, color: "#ff8fba" }
 ];
 const ZONES = [
   { name: "SUNLIT REEF", threshold: 0, color: "#ffdc73" },
@@ -22,8 +22,7 @@ const OCEAN_SCREEN_HEIGHTS = 14;
 const LAUNCH_TRAVEL = .36;
 const SCORED_TRAVEL = OCEAN_SCREEN_HEIGHTS - 1 - LAUNCH_TRAVEL;
 const RULER_TICKS_EACH_SIDE = 25;
-const DEPTH_METERS_PER_POINT = 0.25;
-const MAX_DIVE_DEPTH = 5600;
+const MAX_DIVE_DEPTH = QUESTIONS_PER_DIVE * RARITIES.at(-1).metres;
 const DRAFT_KEY = "gacha-word-quest-data";
 
 const $ = (selector) => document.querySelector(selector);
@@ -91,8 +90,8 @@ function tierFor(key) {
   return RARITIES.find((tier) => tier.key === key) || RARITIES[0];
 }
 
-function depthForScore(value) {
-  return Math.round(Math.min(value * DEPTH_METERS_PER_POINT, MAX_DIVE_DEPTH) / 10) * 10;
+function currentDepth() {
+  return records.at(-1)?.depthAfter ?? 0;
 }
 
 function zoneForDepth(depth) {
@@ -134,7 +133,7 @@ function renderDepth(depth, highlightedMilestone) {
 }
 
 function updateDepthDisplay() {
-  renderDepth(depthForScore(score));
+  renderDepth(currentDepth());
   $("#score-total").textContent = score.toLocaleString("en-US");
 }
 
@@ -286,9 +285,10 @@ function finishRound(answer, status) {
   answerInput.disabled = true;
   const tier = answer ? tierFor(answer.tier) : null;
   const points = tier ? tier.points : 0;
+  const metres = tier?.metres ?? 0;
+  const depthAfter = currentDepth() + metres;
   score += points;
-  const depth = depthForScore(score);
-  const record = { question: currentQuestions[currentIndex], answer: answer || null, tier: tier ? tier.key : null, points, status, scoreAfter: score, depthAfter: depth, misses: currentMisses.slice() };
+  const record = { question: currentQuestions[currentIndex], answer: answer || null, tier: tier ? tier.key : null, points, metres, status, scoreAfter: score, depthAfter, misses: currentMisses.slice() };
   records[currentIndex] = record;
   if (answer) animateDive(tier, record);
   else {
@@ -320,7 +320,7 @@ function countTo(duration, render, complete, delay = 0) {
 function animateDive(tier, record) {
   const rank = RARITIES.indexOf(tier);
   const duration = reducedMotion.matches ? 0 : DIVE_TIMINGS[rank];
-  const previousDepth = depthForScore(record.scoreAfter - record.points);
+  const previousDepth = record.depthAfter - record.metres;
   const deepestCrossed = ZONES.slice().reverse().find((zone) =>
     zone.threshold > previousDepth && zone.threshold <= record.depthAfter
   );
@@ -380,9 +380,8 @@ function showReveal(record) {
   $("#reveal-rarity").textContent = passed ? (record.status === "timeout" ? "TIME TO SURFACE" : "DIVE PAUSED") : tier.label.toUpperCase() + " FIND";
   $("#reveal-title").textContent = answer ? answer.word : "Keep exploring!";
   $("#reveal-translation").textContent = answer ? answer.ja : "つぎのおだいへ";
-  const gainedMetres = depthForScore(record.points);
   $("#reveal-score-value").textContent = "+0";
-  $("#reveal-depth-gain").textContent = "+" + gainedMetres + " m deeper";
+  $("#reveal-depth-gain").textContent = "+" + record.metres + " m deeper";
   $("#next-button-label").textContent = currentIndex === currentQuestions.length - 1 ? "SEE YOUR DIVE MAP" : "NEXT PROMPT";
   revealBackdrop.hidden = false;
   $("#next-button").focus({ preventScroll: true });
@@ -467,7 +466,7 @@ function goHome() {
 }
 
 function renderResults() {
-  const depth = depthForScore(score);
+  const depth = currentDepth();
   const zone = zoneForDepth(depth);
   $("#final-score").textContent = score.toLocaleString("en-US");
   $("#result-depth").textContent = depth.toLocaleString("en-US") + "m";

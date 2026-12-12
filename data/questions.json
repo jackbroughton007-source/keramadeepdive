@@ -1896,7 +1896,10 @@
       {
         "word": "wombat",
         "ja": "ウォンバット",
-        "tier": "rare"
+        "tier": "rare",
+        "aliases": [
+          "wombats"
+        ]
       },
       {
         "word": "wallaby",
@@ -2780,6 +2783,600 @@
         "word": "ammonite",
         "ja": "アンモナイト",
         "tier": "rare"
+      },
+      {
+        "word": "quokka",
+        "ja": "クオッカ",
+        "tier": "rare",
+        "aliases": [
+          "quokkas"
+        ]
+      },
+      {
+        "word": "quoll",
+        "ja": "フクロネコ",
+        "tier": "superRare",
+        "aliases": [
+          "quolls"
+        ]
+      },
+      {
+        "word": "bandicoot",
+        "ja": "バンディクート",
+        "tier": "superRare",
+        "aliases": [
+          "bandicoots"
+        ]
+      },
+      {
+        "word": "numbat",
+        "ja": "フクロアリクイ",
+        "tier": "legendary",
+        "aliases": [
+          "numbats"
+        ]
+      },
+      {
+        "word": "wolverine",
+        "ja": "クズリ",
+        "tier": "rare",
+        "aliases": [
+          "wolverines"
+        ]
+      },
+      {
+        "word": "honey badger",
+        "ja": "ラーテル",
+        "tier": "superRare",
+        "aliases": [
+          "honey badgers"
+        ]
+      },
+      {
+        "word": "binturong",
+        "ja": "ビントロング",
+        "tier": "legendary",
+        "aliases": [
+          "binturongs",
+          "bearcat",
+          "bearcats"
+        ]
+      },
+      {
+        "word": "fennec fox",
+        "ja": "フェネック",
+        "tier": "rare",
+        "aliases": [
+          "fennec foxes",
+          "fennec",
+          "fennecs"
+        ]
+      },
+      {
+        "word": "arctic fox",
+        "ja": "ホッキョクギツネ",
+        "tier": "rare",
+        "aliases": [
+          "arctic foxes"
+        ]
+      },
+      {
+        "word": "African wild dog",
+        "ja": "リカオン",
+        "tier": "superRare",
+        "aliases": [
+          "African wild dogs",
+          "painted dog",
+          "painted dogs"
+        ]
+      },
+      {
+        "word": "dingo",
+        "ja": "ディンゴ",
+        "tier": "rare",
+        "aliases": [
+          "dingoes",
+          "dingos"
+        ]
+      },
+      {
+        "word": "bonobo",
+        "ja": "ボノボ",
+        "tier": "superRare",
+        "aliases": [
+          "bonobos"
+        ]
+      },
+      {
+        "word": "mandrill",
+        "ja": "マンドリル",
+        "tier": "rare",
+        "aliases": [
+          "mandrills"
+        ]
+      },
+      {
+        "word": "howler monkey",
+        "ja": "ホエザル",
+        "tier": "rare",
+        "aliases": [
+          "howler monkeys"
+        ]
+      },
+      {
+        "word": "spider monkey",
+        "ja": "クモザル",
+        "tier": "rare",
+        "aliases": [
+          "spider monkeys"
+        ]
+      },
+      {
+        "word": "cassowary",
+        "ja": "ヒクイドリ",
+        "tier": "superRare",
+        "aliases": [
+          "cassowaries"
+        ]
+      },
+      {
+        "word": "shoebill",
+        "ja": "ハシビロコウ",
+        "tier": "rare",
+        "aliases": [
+          "shoebills",
+          "shoebill stork"
+        ]
+      },
+      {
+        "word": "secretary bird",
+        "ja": "ヘビクイワシ",
+        "tier": "superRare",
+        "aliases": [
+          "secretary birds",
+          "secretarybird"
+        ]
+      },
+      {
+        "word": "kookaburra",
+        "ja": "ワライカワセミ",
+        "tier": "superRare",
+        "aliases": [
+          "kookaburras"
+        ]
+      },
+      {
+        "word": "lovebird",
+        "ja": "ボタンインコの仲間",
+        "tier": "rare",
+        "aliases": [
+          "lovebirds",
+          "love bird"
+        ]
+      },
+      {
+        "word": "road runner",
+        "ja": "ミチバシリ",
+        "tier": "rare",
+        "aliases": [
+          "roadrunner",
+          "roadrunners",
+          "road runners"
+        ]
+      },
+      {
+        "word": "trumpetfish",
+        "ja": "ヘラヤガラの仲間",
+        "tier": "rare",
+        "aliases": [
+          "trumpet fish",
+          "trumpetfishes"
+        ]
+      },
+      {
+        "word": "batfish",
+        "ja": "ツバメウオの仲間",
+        "tier": "rare",
+        "aliases": [
+          "bat fish",
+          "batfishes"
+        ]
+      },
+      {
+        "word": "garden eel",
+        "ja": "チンアナゴの仲間",
+        "tier": "rare",
+        "aliases": [
+          "garden eels"
+        ]
+      },
+      {
+        "word": "remora",
+        "ja": "コバンザメ",
+        "tier": "superRare",
+        "aliases": [
+          "remoras",
+          "suckerfish",
+          "sucker fish"
+        ]
+      },
+      {
+        "word": "oarfish",
+        "ja": "リュウグウノツカイ",
+        "tier": "superRare",
+        "aliases": [
+          "oarfishes",
+          "oar fish"
+        ]
+      },
+      {
+        "word": "sunfish",
+        "ja": "マンボウ",
+        "tier": "rare",
+        "aliases": [
+          "sun fish",
+          "ocean sunfish",
+          "mola mola"
+        ]
+      },
+      {
+        "word": "mudskipper",
+        "ja": "トビハゼの仲間",
+        "tier": "rare",
+        "aliases": [
+          "mudskippers",
+          "mud skipper"
+        ]
+      },
+      {
+        "word": "green iguana",
+        "ja": "グリーンイグアナ",
+        "tier": "rare",
+        "aliases": [
+          "green iguanas"
+        ]
+      },
+      {
+        "word": "bearded dragon",
+        "ja": "フトアゴヒゲトカゲ",
+        "tier": "rare",
+        "aliases": [
+          "bearded dragons"
+        ]
+      },
+      {
+        "word": "leopard gecko",
+        "ja": "ヒョウモントカゲモドキ",
+        "tier": "rare",
+        "aliases": [
+          "leopard geckos"
+        ]
+      },
+      {
+        "word": "rainbow boa",
+        "ja": "ニジボア",
+        "tier": "superRare",
+        "aliases": [
+          "rainbow boas"
+        ]
+      },
+      {
+        "word": "boa constrictor",
+        "ja": "ボアコンストリクター",
+        "tier": "superRare",
+        "aliases": [
+          "boa constrictors"
+        ]
+      },
+      {
+        "word": "poison dart frog",
+        "ja": "ヤドクガエル",
+        "tier": "superRare",
+        "aliases": [
+          "poison dart frogs",
+          "dart frog",
+          "dart frogs"
+        ]
+      },
+      {
+        "word": "walking catfish",
+        "ja": "クララ",
+        "tier": "superRare",
+        "aliases": [
+          "walking catfishes"
+        ]
+      },
+      {
+        "word": "mantis shrimp",
+        "ja": "シャコ",
+        "tier": "rare",
+        "aliases": [
+          "mantis shrimps"
+        ]
+      },
+      {
+        "word": "water strider",
+        "ja": "アメンボ",
+        "tier": "rare",
+        "aliases": [
+          "water striders",
+          "pond skater",
+          "pond skaters"
+        ]
+      },
+      {
+        "word": "diving beetle",
+        "ja": "ゲンゴロウ",
+        "tier": "rare",
+        "aliases": [
+          "diving beetles"
+        ]
+      },
+      {
+        "word": "water flea",
+        "ja": "ミジンコ",
+        "tier": "rare",
+        "aliases": [
+          "water fleas",
+          "daphnia"
+        ]
+      },
+      {
+        "word": "lacewing",
+        "ja": "クサカゲロウ",
+        "tier": "superRare",
+        "aliases": [
+          "lacewings"
+        ]
+      },
+      {
+        "word": "mayfly",
+        "ja": "カゲロウ",
+        "tier": "rare",
+        "aliases": [
+          "mayflies"
+        ]
+      },
+      {
+        "word": "tardigrade",
+        "ja": "クマムシ",
+        "tier": "superRare",
+        "aliases": [
+          "tardigrades",
+          "water bear",
+          "water bears"
+        ]
+      },
+      {
+        "word": "jumping spider",
+        "ja": "ハエトリグモ",
+        "tier": "rare",
+        "aliases": [
+          "jumping spiders"
+        ]
+      },
+      {
+        "word": "giant isopod",
+        "ja": "ダイオウグソクムシ",
+        "tier": "rare",
+        "aliases": [
+          "giant isopods"
+        ]
+      },
+      {
+        "word": "sea angel",
+        "ja": "クリオネ",
+        "tier": "rare",
+        "aliases": [
+          "sea angels",
+          "clione"
+        ]
+      },
+      {
+        "word": "sea butterfly",
+        "ja": "翼足類の一種",
+        "tier": "superRare",
+        "aliases": [
+          "sea butterflies"
+        ]
+      },
+      {
+        "word": "sea hare",
+        "ja": "アメフラシ",
+        "tier": "rare",
+        "aliases": [
+          "sea hares"
+        ]
+      },
+      {
+        "word": "giant clam",
+        "ja": "シャコガイ",
+        "tier": "rare",
+        "aliases": [
+          "giant clams"
+        ]
+      },
+      {
+        "word": "abalone",
+        "ja": "アワビ",
+        "tier": "rare",
+        "aliases": [
+          "abalones"
+        ]
+      },
+      {
+        "word": "ghost crab",
+        "ja": "スナガニ",
+        "tier": "rare",
+        "aliases": [
+          "ghost crabs"
+        ]
+      },
+      {
+        "word": "blue crab",
+        "ja": "ブルークラブ",
+        "tier": "rare",
+        "aliases": [
+          "blue crabs"
+        ]
+      },
+      {
+        "word": "pearl oyster",
+        "ja": "真珠貝",
+        "tier": "rare",
+        "aliases": [
+          "pearl oysters"
+        ]
+      },
+      {
+        "word": "giant salamander",
+        "ja": "オオサンショウウオ",
+        "tier": "rare",
+        "aliases": [
+          "giant salamanders",
+          "Japanese giant salamander"
+        ]
+      },
+      {
+        "word": "Okinawa flying fox",
+        "ja": "オリイオオコウモリ",
+        "tier": "superRare",
+        "aliases": [
+          "Orii's flying fox"
+        ]
+      },
+      {
+        "word": "Ryukyu long-haired rat",
+        "ja": "ケナガネズミ",
+        "tier": "legendary"
+      },
+      {
+        "word": "Japanese giant flying squirrel",
+        "ja": "ムササビ",
+        "tier": "superRare",
+        "aliases": [
+          "Japanese giant flying squirrels"
+        ]
+      },
+      {
+        "word": "sea krait",
+        "ja": "エラブウミヘビの仲間",
+        "tier": "superRare",
+        "aliases": [
+          "sea kraits"
+        ]
+      },
+      {
+        "word": "leopard shark",
+        "ja": "ドチザメの仲間",
+        "tier": "rare",
+        "aliases": [
+          "leopard sharks"
+        ]
+      },
+      {
+        "word": "zebra shark",
+        "ja": "トラフザメ",
+        "tier": "rare",
+        "aliases": [
+          "zebra sharks"
+        ]
+      },
+      {
+        "word": "nurse shark",
+        "ja": "コモリザメ",
+        "tier": "rare",
+        "aliases": [
+          "nurse sharks"
+        ]
+      },
+      {
+        "word": "goblin shark",
+        "ja": "ミツクリザメ",
+        "tier": "rare",
+        "aliases": [
+          "goblin sharks"
+        ]
+      },
+      {
+        "word": "cookiecutter shark",
+        "ja": "ダルマザメ",
+        "tier": "superRare",
+        "aliases": [
+          "cookie cutter shark",
+          "cookiecutter sharks"
+        ]
+      },
+      {
+        "word": "coelacanth",
+        "ja": "シーラカンス",
+        "tier": "superRare",
+        "aliases": [
+          "coelacanths"
+        ]
+      },
+      {
+        "word": "barramundi",
+        "ja": "バラマンディ",
+        "tier": "superRare",
+        "aliases": [
+          "barramundis"
+        ]
+      },
+      {
+        "word": "betta fish",
+        "ja": "ベタ",
+        "tier": "rare",
+        "aliases": [
+          "betta",
+          "bettas",
+          "Siamese fighting fish"
+        ]
+      },
+      {
+        "word": "guppy",
+        "ja": "グッピー",
+        "tier": "rare",
+        "aliases": [
+          "guppies"
+        ]
+      },
+      {
+        "word": "medaka",
+        "ja": "メダカ",
+        "tier": "uncommon",
+        "aliases": [
+          "medaka fish",
+          "Japanese rice fish",
+          "Japanese ricefish"
+        ]
+      },
+      {
+        "word": "foal",
+        "ja": "子馬",
+        "tier": "rare",
+        "aliases": [
+          "foals",
+          "baby horse"
+        ]
+      },
+      {
+        "word": "piglet",
+        "ja": "子豚",
+        "tier": "uncommon",
+        "aliases": [
+          "piglets",
+          "baby pig"
+        ]
+      },
+      {
+        "word": "fawn",
+        "ja": "子ジカ",
+        "tier": "rare",
+        "aliases": [
+          "fawns",
+          "baby deer"
+        ]
       }
     ]
   },
@@ -3642,6 +4239,237 @@
         "word": "lifeboat crew member",
         "ja": "救助艇の乗組員",
         "tier": "legendary"
+      },
+      {
+        "word": "mayor",
+        "ja": "市長・町長・村長",
+        "tier": "rare",
+        "aliases": [
+          "city mayor",
+          "town mayor",
+          "village mayor",
+          "mayors"
+        ]
+      },
+      {
+        "word": "deputy mayor",
+        "ja": "副市長・副町長・副村長",
+        "tier": "superRare",
+        "aliases": [
+          "vice mayor"
+        ]
+      },
+      {
+        "word": "governor",
+        "ja": "知事",
+        "tier": "rare",
+        "aliases": [
+          "prefectural governor",
+          "state governor",
+          "governors"
+        ]
+      },
+      {
+        "word": "politician",
+        "ja": "政治家",
+        "tier": "rare",
+        "aliases": [
+          "politicians"
+        ]
+      },
+      {
+        "word": "president",
+        "ja": "大統領・社長",
+        "tier": "uncommon",
+        "aliases": [
+          "presidents"
+        ]
+      },
+      {
+        "word": "prime minister",
+        "ja": "首相",
+        "tier": "rare",
+        "aliases": [
+          "prime ministers",
+          "PM"
+        ]
+      },
+      {
+        "word": "vice president",
+        "ja": "副大統領・副社長",
+        "tier": "rare",
+        "aliases": [
+          "VP"
+        ]
+      },
+      {
+        "word": "cabinet minister",
+        "ja": "閣僚・大臣",
+        "tier": "superRare",
+        "aliases": [
+          "government minister"
+        ]
+      },
+      {
+        "word": "city council member",
+        "ja": "市議会議員",
+        "tier": "rare",
+        "aliases": [
+          "council member",
+          "city councillor",
+          "city councilor",
+          "councillor",
+          "councilor"
+        ]
+      },
+      {
+        "word": "member of parliament",
+        "ja": "国会議員",
+        "tier": "superRare",
+        "aliases": [
+          "MP",
+          "member of the Diet",
+          "Diet member",
+          "legislator"
+        ]
+      },
+      {
+        "word": "senator",
+        "ja": "上院議員",
+        "tier": "rare",
+        "aliases": [
+          "senators"
+        ]
+      },
+      {
+        "word": "ambassador",
+        "ja": "大使",
+        "tier": "rare",
+        "aliases": [
+          "ambassadors"
+        ]
+      },
+      {
+        "word": "diplomat",
+        "ja": "外交官",
+        "tier": "superRare",
+        "aliases": [
+          "diplomats"
+        ]
+      },
+      {
+        "word": "civil servant",
+        "ja": "公務員",
+        "tier": "rare",
+        "aliases": [
+          "public servant",
+          "government worker",
+          "government employee",
+          "government official"
+        ]
+      },
+      {
+        "word": "city hall worker",
+        "ja": "市役所職員",
+        "tier": "rare",
+        "aliases": [
+          "city hall employee",
+          "city clerk",
+          "town hall worker",
+          "municipal worker"
+        ]
+      },
+      {
+        "word": "urban planner",
+        "ja": "都市計画担当者",
+        "tier": "superRare",
+        "aliases": [
+          "city planner",
+          "town planner"
+        ]
+      },
+      {
+        "word": "tax inspector",
+        "ja": "税務調査官",
+        "tier": "superRare",
+        "aliases": [
+          "tax officer"
+        ]
+      },
+      {
+        "word": "customs officer",
+        "ja": "税関職員",
+        "tier": "rare",
+        "aliases": [
+          "customs agent"
+        ]
+      },
+      {
+        "word": "immigration officer",
+        "ja": "入国審査官",
+        "tier": "rare",
+        "aliases": [
+          "immigration agent"
+        ]
+      },
+      {
+        "word": "election official",
+        "ja": "選挙事務職員",
+        "tier": "superRare",
+        "aliases": [
+          "election worker"
+        ]
+      },
+      {
+        "word": "court clerk",
+        "ja": "裁判所書記官",
+        "tier": "superRare"
+      },
+      {
+        "word": "prosecutor",
+        "ja": "検察官",
+        "tier": "rare",
+        "aliases": [
+          "public prosecutor"
+        ]
+      },
+      {
+        "word": "public defender",
+        "ja": "公選弁護人",
+        "tier": "superRare"
+      },
+      {
+        "word": "school board member",
+        "ja": "教育委員",
+        "tier": "superRare"
+      },
+      {
+        "word": "museum curator",
+        "ja": "博物館・美術館の学芸員",
+        "tier": "superRare",
+        "aliases": [
+          "curator"
+        ]
+      },
+      {
+        "word": "crossing guard",
+        "ja": "通学路の交通誘導員",
+        "tier": "rare",
+        "aliases": [
+          "school crossing guard",
+          "lollipop person"
+        ]
+      },
+      {
+        "word": "garbage collector",
+        "ja": "ごみ収集作業員",
+        "tier": "uncommon",
+        "aliases": [
+          "trash collector",
+          "refuse collector",
+          "sanitation worker",
+          "garbage man"
+        ]
       }
     ]
   },

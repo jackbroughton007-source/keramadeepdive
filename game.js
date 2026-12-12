@@ -27,6 +27,7 @@ const MAX_DIVE_DEPTH = QUESTIONS_PER_DIVE * RARITIES.at(-1).metres;
 const OCEAN_SCREEN_HEIGHTS = 1 + LAUNCH_TRAVEL + MAX_DIVE_DEPTH * SCREENS_PER_METRE;
 const adminPlay = location.pathname === "/admin/play";
 const DRAFT_KEY = "gacha-word-quest-data";
+const SOUND_KEY = "kerama-deep-dive-sound";
 
 const $ = (selector) => document.querySelector(selector);
 const homeScreen = $("#home-screen");
@@ -37,6 +38,7 @@ const answerFeedback = $("#answer-feedback");
 const answerForm = $("#answer-form");
 const submitButton = answerForm.querySelector('button[type="submit"]');
 const rulerScale = $("#depth-ruler-scale");
+const landingLine = $("#answer-landing-line");
 const oceanWorld = $("#ocean-world");
 oceanWorld.style.setProperty("--ocean-screens", OCEAN_SCREEN_HEIGHTS);
 oceanWorld.style.setProperty("--original-ocean-screens", ORIGINAL_OCEAN_SCREENS);
@@ -65,7 +67,7 @@ const revealCard = $("#reveal-card");
 let questionSet = [];
 let currentQuestions = [];
 let currentIndex = 0;
-let currentMode = "class";
+let currentMode = adminPlay ? "free" : "standard";
 let score = 0;
 let secondsLeft = ROUND_SECONDS;
 let roundEndsAt = 0;
@@ -75,7 +77,7 @@ let cinematicTimer = null;
 let scoreFrame = 0;
 let records = [];
 let currentMisses = [];
-let soundEnabled = false;
+let soundEnabled = true;
 let audioContext = null;
 let soundOutput = null;
 let questionsReadyPromise = null;
@@ -102,8 +104,11 @@ function zoneForDepth(depth) {
   return [...ZONES].reverse().find((zone) => depth >= zone.threshold) || ZONES[0];
 }
 
-function renderDepth(depth, highlightedMilestone) {
+function renderDepth(depth, highlightedMilestone, landingDepth = null) {
   oceanWorld.style.setProperty("--depth-metres", depth);
+  // Blend just past the reef and into twilight using the camera's live depth.
+  const lightBlend = Math.max(0, Math.min(1, (depth - 300) / 900));
+  oceanWorld.style.setProperty("--headlight-level", lightBlend * lightBlend * (3 - 2 * lightBlend));
   const progress = Math.min(depth / ORIGINAL_MAX_DEPTH, 1);
   oceanWorld.style.setProperty("--depth-shade", String(progress * .48));
   oceanWorld.style.setProperty("--surface-bubbles", String(Math.max(0, 1 - progress * 3)));
@@ -134,6 +139,11 @@ function renderDepth(depth, highlightedMilestone) {
     rulerScale.innerHTML = ticks.join("");
   }
   rulerScale.style.setProperty("--ruler-distance", base - depth);
+  if (landingDepth !== null) {
+    const remaining = landingDepth - depth;
+    landingLine.style.setProperty("--landing-distance", remaining);
+    landingLine.style.opacity = String(Math.max(0, 1 - remaining / 160));
+  }
 }
 
 function updateDepthDisplay() {
@@ -156,18 +166,20 @@ function renderQuestion() {
   answerFeedback.className = "answer-feedback";
   cancelAnimationFrame(scoreFrame);
   playScreen.classList.remove("diving", "landed");
+  landingLine.hidden = true;
   playScreen.style.removeProperty("--dive-duration");
   $("#timer-box").classList.remove("warning", "urgent");
-  secondsLeft = ROUND_SECONDS;
+  const timed = currentMode === "standard";
+  secondsLeft = timed ? ROUND_SECONDS : Infinity;
   updateTimerDisplay();
   clearInterval(timerId);
   clearTimeout(readingTimer);
   $("#timer-unit").textContent = "READY";
   readingTimer = window.setTimeout(() => {
-    $("#timer-unit").textContent = adminPlay ? "UNTIMED" : "SEC";
+    $("#timer-unit").textContent = timed ? "SEC" : "UNTIMED";
     answerInput.disabled = false;
     submitButton.disabled = false;
-    if (!adminPlay) {
+    if (timed) {
       roundEndsAt = Date.now() + ROUND_SECONDS * 1000;
       timerId = window.setInterval(tick, 100);
     }
@@ -183,7 +195,7 @@ function tick() {
 
 function updateTimerDisplay() {
   const shown = Math.ceil(secondsLeft);
-  $("#timer-value").textContent = adminPlay ? "∞" : String(shown);
+  $("#timer-value").textContent = Number.isFinite(shown) ? String(shown) : "∞";
   const timerBox = $("#timer-box");
   timerBox.classList.toggle("warning", shown <= 10 && shown > 5);
   timerBox.classList.toggle("urgent", shown <= 5);
@@ -432,6 +444,13 @@ function animateDive(tier, record) {
     zone.threshold > previousDepth && zone.threshold <= record.depthAfter
   );
   $("#sinking-word").textContent = record.answer.word;
+  const strongAnswer = rank >= 2;
+  landingLine.hidden = !strongAnswer;
+  if (strongAnswer) {
+    landingLine.firstElementChild.textContent = "+" + record.metres.toLocaleString("en-US") + " m";
+    landingLine.style.setProperty("--landing-distance", record.metres);
+    landingLine.style.opacity = "0";
+  }
   playScreen.dataset.tier = tier.key;
   playScreen.style.setProperty("--answer-accent", tier.color);
   playScreen.style.setProperty("--dive-duration", duration + "ms");
@@ -446,20 +465,24 @@ function animateDive(tier, record) {
   countTo(duration, (t) => {
     const eased = t * t * (3 - 2 * t);
     const depth = previousDepth + (record.depthAfter - previousDepth) * eased;
-    renderDepth(depth, deepestCrossed);
+    renderDepth(depth, deepestCrossed, strongAnswer ? record.depthAfter : null);
     if (t < .96 && t >= bubbleMoments[nextBubble]) {
       playChime("drift");
       nextBubble += 1;
     }
   }, () => {
-    showReveal(record);
-    const quickReveal = rank < 2;
-    const scoreDelay = [140, 150, 260, 340, 580][rank];
+    if (strongAnswer) {
+      playChime("landing-marker");
+      playChime("settle");
+    }
+    const quickReveal = !strongAnswer;
+    const scoreDelay = [100, 120, 250, 360, 740][rank];
     revealCard.style.setProperty("--score-delay", scoreDelay + "ms");
+    showReveal(record);
     let cuePlayed = quickReveal;
     if (cuePlayed) playChime(tier.key);
     const startScore = record.scoreAfter - record.points;
-    countTo(reducedMotion.matches ? 0 : quickReveal ? 360 : 520, (t) => {
+    countTo(reducedMotion.matches ? 0 : quickReveal ? 320 : rank === 4 ? 760 : 520, (t) => {
       if (!cuePlayed && t > 0) {
         playChime(tier.key);
         cuePlayed = true;
@@ -565,7 +588,6 @@ function goNext() {
     return;
   }
   playChime("continue");
-  setScreen(playScreen);
   renderQuestion();
 }
 
@@ -592,6 +614,7 @@ function endDive() {
   clearTimeout(readingTimer);
   clearTimeout(cinematicTimer);
   revealBackdrop.hidden = true;
+  landingLine.hidden = true;
   answerInput.disabled = true;
   submitButton.disabled = true;
   playScreen.classList.remove("diving", "landed");
@@ -624,7 +647,7 @@ function renderResults() {
   $("#final-score").textContent = score.toLocaleString("en-US");
   $("#result-depth").textContent = depth.toLocaleString("en-US") + "m";
   $("#result-zone").textContent = depth === 0 ? "SURFACE" : zone.name;
-  $("#results-mode").textContent = currentMode === "class" ? "CLASS DIVE · クラスでチャレンジ" : "SOLO DIVE · ひとりでチャレンジ";
+  $("#results-mode").textContent = currentMode === "standard" ? "STANDARD DIVE · 各お題30秒" : "FREE DIVE · 時間制限なし";
   const completed = records.filter(Boolean);
   $("#dive-result-status").textContent = completed.length === currentQuestions.length
     ? "DIVE COMPLETE · おつかれさま！"
@@ -730,7 +753,7 @@ async function launchSelectedDive(mode) {
     showToast("Choose exactly seven questions, or clear your picks for a random dive.");
     return;
   }
-  currentMode = mode;
+  currentMode = adminPlay ? "free" : mode;
   currentQuestions = checked.length
     ? checked.map((box) => questionSet[Number(box.value)])
     : selectRandomQuestions(questionSet);
@@ -771,7 +794,9 @@ function playChime(kind) {
     }
     if (audioContext.state === "suspended") audioContext.resume().catch(() => {});
     const cues = {
-      submit: [[540, 0, .09, .045, 300, "sine"]],
+      submit: [[540, 0, .075, .035, 335, "sine"], [790, .016, .065, .018, 490, "sine"]],
+      "landing-marker": [[950, 0, .14, .027, 1260, "sine"]],
+      settle: [[100, 0, .27, .067, 55, "sine"], [148, .02, .19, .026, 82, "sine"]],
       retry: [[280, .08, .14, .035, 210, "sine"]],
       bubble: [[280, 0, .11, .04, 490, "sine"]],
       launch: [[390, 0, .42, .045, 170], [150, .32, 1.25, .053, 54, "sine"],
@@ -840,6 +865,7 @@ async function loadQuestions() {
   }
 }
 
+if (adminPlay) $('[data-mode="standard"]').hidden = true;
 document.querySelectorAll("[data-mode]").forEach((button) => button.addEventListener("click", () => startGame(button.dataset.mode)));
 $("#question-picks").addEventListener("change", updateQuestionPicker);
 $("#clear-question-picks").addEventListener("click", () => {
@@ -859,16 +885,34 @@ $("#game-home-link").addEventListener("click", (event) => {
   goHome();
 });
 $("#play-again").addEventListener("click", () => startGame(currentMode));
-function toggleSound(event) {
-  soundEnabled = !soundEnabled;
+function applySoundPreference(enabled) {
+  soundEnabled = enabled;
   document.querySelectorAll("#sound-toggle, #game-sound-toggle").forEach((button) => {
     button.setAttribute("aria-pressed", String(soundEnabled));
     const label = button.querySelector(".sound-label");
     if (label) label.textContent = soundEnabled ? "SOUND ON" : "SOUND OFF";
   });
   if (soundOutput) soundOutput.gain.setValueAtTime(soundEnabled ? .8 : 0, audioContext.currentTime);
+}
+
+function toggleSound() {
+  applySoundPreference(!soundEnabled);
+  try {
+    localStorage.setItem(SOUND_KEY, soundEnabled ? "on" : "off");
+  } catch {
+    // Sound can still be toggled when browser storage is unavailable.
+  }
   if (soundEnabled) playChime("bubble");
 }
+
+try {
+  applySoundPreference(localStorage.getItem(SOUND_KEY) !== "off");
+} catch {
+  applySoundPreference(true);
+}
+window.addEventListener("storage", (event) => {
+  if (event.key === SOUND_KEY) applySoundPreference(event.newValue !== "off");
+});
 $("#sound-toggle").addEventListener("click", toggleSound);
 $("#game-sound-toggle").addEventListener("click", toggleSound);
 

@@ -64,9 +64,10 @@ main { flex: 1; display: flex; flex-direction: column; }
 .mode-card { min-height: 77px; padding: 11px 11px 8px 52px; position: relative; text-align: left; border: 3px solid #10263e; background: #e9f9ef; box-shadow: 4px 4px 0 #10263e; cursor: pointer; transition: transform .14s steps(3,end), box-shadow .14s; }
 .mode-card:hover { transform: translate(2px,2px); box-shadow: 2px 2px 0 #10263e; background: #fff5c8; }
 .mode-icon { position: absolute; top: 15px; left: 10px; width: 31px; height: 31px; display: grid; place-items: center; border: 2px solid #10263e; background: #ffe17a; font: 7px var(--pixel-font); }
-.mode-class .mode-icon { background: #9de0cf; font: 12px var(--body-font); }
+.mode-free .mode-icon { background: #9de0cf; font: bold 18px system-ui, sans-serif; }
 .mode-name { display: block; color: #10263e; font: 8px var(--pixel-font); letter-spacing: -.08em; }
 .mode-ja { display: block; margin-top: 7px; color: #31546a; font-size: 17px; line-height: 1; }
+.mode-ja span { display: block; margin-top: 3px; font-size: .85em; }
 .mode-arrow { position: absolute; top: 11px; right: 11px; color: #e85f6d; font: 15px var(--pixel-font); }
 .how-to { width: fit-content; max-width: 100%; display: flex; align-items: center; gap: 9px; margin-top: 17px; padding: 8px 10px; color: #e2f8ff; background: rgba(8,36,60,.4); border: 1px dashed rgba(222,249,255,.6); font-size: 16px; line-height: 1.1; }
 .how-to > span:first-child { color: #ffdb72; font-size: 19px; }

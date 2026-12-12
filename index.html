@@ -20,8 +20,8 @@
         </a>
         <div class="topbar-right">
           <span class="edition-tag">ENGLISH OCEAN QUEST · 英語のたび</span>
-          <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" title="Toggle sound effects">
-            <span aria-hidden="true">♫</span><span class="sound-label">SOUND OFF</span>
+          <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="true" title="Toggle sound effects">
+            <span aria-hidden="true">♫</span><span class="sound-label">SOUND ON</span>
           </button>
         </div>
       </header>
@@ -35,20 +35,20 @@
             <p class="home-intro-ja" lang="ja">おだいに合う英単語を言おう。めずらしい答えほど、海の深くまで進めるよ！</p>
             <div class="mode-title">CHOOSE YOUR DIVE <span lang="ja">あそびかた</span></div>
             <div class="mode-buttons">
-              <button class="mode-card mode-solo" data-mode="solo" type="button">
-                <span class="mode-icon" aria-hidden="true">1P</span>
-                <span class="mode-name">SOLO DIVE</span>
-                <span class="mode-ja" lang="ja">ひとりでチャレンジ</span>
+              <button class="mode-card mode-standard" data-mode="standard" type="button">
+                <span class="mode-icon" aria-hidden="true">30</span>
+                <span class="mode-name">STANDARD DIVE</span>
+                <span class="mode-ja">30 seconds per question <span lang="ja">各お題30秒</span></span>
                 <span class="mode-arrow" aria-hidden="true">↓</span>
               </button>
-              <button class="mode-card mode-class" data-mode="class" type="button">
-                <span class="mode-icon" aria-hidden="true">クラス</span>
-                <span class="mode-name">CLASS DIVE</span>
-                <span class="mode-ja" lang="ja">みんなでチャレンジ</span>
+              <button class="mode-card mode-free" data-mode="free" type="button">
+                <span class="mode-icon" aria-hidden="true">∞</span>
+                <span class="mode-name">FREE DIVE</span>
+                <span class="mode-ja">No time limit <span lang="ja">時間制限なし</span></span>
                 <span class="mode-arrow" aria-hidden="true">↓</span>
               </button>
             </div>
-            <div class="how-to"><span aria-hidden="true">◈</span><span><b>7 WORD CHALLENGES</b> <i>·</i> 30 SECONDS EACH <i>·</i> ONE WORD AT A TIME</span></div>
+            <div class="how-to"><span aria-hidden="true">◈</span><span><b>7 WORD CHALLENGES</b> <i>·</i> ONE WORD AT A TIME</span></div>
             <details class="teacher-question-picker" id="teacher-question-picker">
               <summary>Teacher: Choose 7 questions <span lang="ja">おだいを選ぶ</span></summary>
               <div class="question-picker-tools">
@@ -129,7 +129,18 @@
             <div class="zone-milestones" id="zone-milestones"></div>
             <div class="depth-ticks" aria-hidden="true">
               <div class="depth-ruler-scale" id="depth-ruler-scale"></div>
+              <div class="answer-landing-line" id="answer-landing-line" hidden><span></span></div>
               <span class="depth-marker">YOU</span>
+            </div>
+            <div class="dive-reward-fx">
+              <div class="rare-bubble-trail"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="reward-silhouette">
+                <img class="reward-squid" src="./public/assets/dive-squid-silhouette.png" alt="" />
+                <img class="reward-jellyfish" src="./public/assets/dive-jelly-silhouette.png" alt="" />
+                <img class="reward-eel" src="./public/assets/dive-deep-eel.png" alt="" />
+              </div>
+              <div class="sub-landing-ring"></div>
+              <div class="legendary-sparks"><i></i><i></i><i></i><i></i><i></i><i></i></div>
             </div>
             <div class="submarine" id="submarine"><img src="./public/assets/dive-sub.png" alt="" /></div>
           </div>
@@ -143,7 +154,7 @@
             <div class="hud-stat depth-stat"><span class="hud-label">DEPTH</span><b id="depth-value">0m</b><span id="depth-zone" class="zone-name">SURFACE</span></div>
             <div class="hud-stat score-stat"><span class="hud-label">SCORE</span><b id="score-total">0</b><span>POINTS</span></div>
             <div class="dive-nav">
-              <button class="game-sound" id="game-sound-toggle" type="button" aria-label="Toggle sound" aria-pressed="false">♫</button>
+              <button class="game-sound" id="game-sound-toggle" type="button" aria-label="Toggle sound" aria-pressed="true">♫</button>
               <button class="stop-button dive-end-button" id="end-dive" type="button"><span>SURFACE ↑</span><span lang="ja">終了</span></button>
             </div>
           </div>
@@ -172,9 +183,6 @@
           <div class="reveal-backdrop" id="reveal-backdrop" hidden>
             <section class="reveal-card" id="reveal-card" role="region" aria-labelledby="reveal-title">
               <div class="reveal-topline"><span id="reveal-round">PROMPT 1</span><span class="reveal-depth-label">DIVE UPDATE</span></div>
-              <div class="super-rare-jelly" aria-hidden="true"><img src="./public/assets/dive-jelly-silhouette.png" alt="" /></div>
-              <div class="legendary-eel" aria-hidden="true"><img src="./public/assets/dive-deep-eel.png" alt="" /></div>
-              <div class="rare-lanternfish" aria-hidden="true"><img src="./public/assets/dive-lanternfish.png" alt="" /></div>
               <span id="reveal-icon" class="reveal-icon" aria-hidden="true"></span>
               <div class="reveal-rarity" id="reveal-rarity">COMMON FIND</div>
               <div class="reveal-word-wrap"><h2 id="reveal-title">Apple</h2><p class="reveal-translation" id="reveal-translation" lang="ja">りんご</p></div>

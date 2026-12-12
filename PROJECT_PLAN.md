@@ -9,8 +9,8 @@ Kerama Deep Dive is a vocabulary-recall game for Japanese elementary and middle-
 ## Classroom play
 
 - Each session draws seven different reviewed questions at random from the full pool. Teachers may choose exactly seven before starting.
-- Solo and Whole Class modes on one shared device.
-- Show the bilingual prompt for 1.2 seconds before the 30-second answer timer starts. Allow repeated attempts until timeout.
+- Standard Dive gives players 30 seconds per question. Free Dive has no time limit. Admin play is always untimed.
+- Show the bilingual prompt for 1.2 seconds before accepting answers. Allow repeated attempts until an answer is accepted or the Standard Dive timer runs out.
 - Prompts and accepted answers include Japanese support.
 - A recognized answer is checked against the teacher-reviewed word bank and aliases. Conservative typo matching is allowed only when there is one clear match.
 - Keep unrecognized submissions for teacher review at the end of the session.
@@ -35,7 +35,7 @@ Rarity estimates what Okinawan elementary and junior high English learners are l
 - Use a 16-bit-inspired palette with colorful coral and turquoise near the surface, then dark blue and violet at depth. Keep scenery sparse, with small swimming silhouettes, more rising bubbles, and eerie bioluminescent creatures deeper down. Keep the submarine friendly, the HUD compact, and the prompt bilingual. Place the timer, answer field, and Dive button at the bottom of the play area.
 - Keep the experience playful, calm, and readable for students. Preserve Japanese translations and friendly instructional feedback.
 - Each accepted answer should trigger a brief depth movement before its score and word are revealed. The depth and score should update clearly; avoid long waits between answers.
-- Honor reduced-motion preferences and keep sound optional.
+- Honor reduced-motion preferences. Sound is on by default, and the browser remembers the player’s choice.
 - Players can end a dive early from the gameplay HUD and review completed rounds. Results link back to Home and allow another dive.
 - Results show the final score, approximate dive depth, zone reached, per-question words and points, and teacher review notes.
 
@@ -47,7 +47,7 @@ Krillion informs the broad idea of a timed rare-answer dive, a vertical ocean wo
 - Fill the browser viewport with the ocean during active gameplay. Overlay the depth HUD, prompt, and answer bar on the scene.
 - During play, the ocean must visibly move as the player descends; do not use a stationary full-scene picture as the gameplay world. Move the layered water, scenery, light, particles, and wildlife upward at different rates, while keeping the HUD readable and the submarine in view.
 - Make each accepted answer's rarity visibly determine its score and depth increase. Keep the five teacher-reviewed tiers and seven-round class format. Use an 8,400m maximum depth for the session and explain the current depth in metres.
-- Keep the submitted word beside the submarine in its tier color during a rarity-paced descent and count depth as the ocean moves over 2.2 to 4.4 seconds. Drive the camera, numeric depth and scrolling ruler from the same live depth, with metre labels every 100m and ticks every 25m. Reveal the bilingual result and metres gained over the ocean, then count the points into the score over 520 milliseconds, and play a distinct optional cue per tier. Give Common and Uncommon a small bubble pop, Rare a lanternfish, Super Rare a passing ray and a bubble ring, and Legendary a gulper eel with a stronger glow and a short pause before the fanfare and score. Let the teacher or player continue when ready.
+- Keep the submitted word beside the submarine in its tier color during a rarity-paced descent and count depth as the ocean moves over 2.2 to 4.4 seconds. Drive the camera, numeric depth and scrolling ruler from the same live depth, with metre labels every 100m and ticks every 25m. Show the bilingual result and metres gained beside the submarine, then count points into the HUD with an optional tier cue. Give Common and Uncommon a quick bubble pop. Rare reveals a squid, Super Rare a jellyfish, and Legendary a gulper eel. Sunlit water reveals the creature near the surface, and the headlight fades in as the live depth increases from 300m to 1,200m. The submarine holds the same screen position across the result and next prompt. Rare adds a bright bubble trail, Super Rare adds a landing ring, and Legendary adds gathering sparks, a stronger golden beam, and a pause before the fanfare and score. The creature fades back into the dark while the result stays centered above the submarine. For high tiers, a short landing line meets the YOU marker with a soft ping. Let the teacher or player continue when ready.
 
 ## Content and implementation
 

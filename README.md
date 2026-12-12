@@ -1,6 +1,6 @@
 # Kerama Deep Dive
 
-A browser-based vocabulary game for Japanese elementary and middle-school English learners. In seven timed rounds, players name words that fit a category. Rarer teacher-reviewed answers earn more points and move the dive deeper.
+A browser-based vocabulary game for Japanese elementary and middle-school English learners. In seven rounds, players name words that fit a category. Standard Dive gives players 30 seconds per question, and Free Dive has no time limit. Rarer teacher-reviewed answers earn more points and move the dive deeper.
 
 ## Play locally on macOS
 

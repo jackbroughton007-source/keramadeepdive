@@ -480,9 +480,86 @@ function countTo(duration, render, complete, delay = 0) {
   scoreFrame = requestAnimationFrame(frame);
 }
 
+// Draw on a low-resolution ocean plane. Both layers share the same contact point.
+function drawKraken(progress) {
+  const hull = $("#submarine img").getBoundingClientRect();
+  const ocean = oceanWorld.getBoundingClientRect();
+  const scale = hull.width / 84;
+  const x = (hull.left - ocean.left + hull.width * .32) / scale;
+  const y = (hull.top - ocean.top + hull.height * .74) / scale;
+  const ease = (start, end) => {
+    const t = Math.max(0, Math.min(1, (progress-start)/(end-start)));
+    return t*t*(3-2*t);
+  };
+  const reach = ease(.13,.48);
+  const release = ease(.76,.98);
+  const grip = ease(.53,.64)*(1-ease(.76,.86));
+  const contact = x*reach*(1-release) - 20*(1-reach+release);
+  const elevation = y + (1-reach+release)*24;
+  for (const [index, canvas] of [...document.querySelectorAll(".kraken-plane")].entries()) {
+    const width = Math.ceil(ocean.width/scale), height = Math.ceil(ocean.height/scale);
+    if(canvas.width!==width || canvas.height!==height){canvas.width=width;canvas.height=height;}
+    const ctx=canvas.getContext("2d");
+    ctx.clearRect(0,0,width,height);
+    // Overlap the rear and near surfaces at the keel so the grip stays continuous.
+    const steps = index ? 32 : Math.ceil(Math.max(12,contact+40));
+    for(let i=0;i<=steps;i++){
+      const t=i/steps;
+      if(index && grip===0)break;
+      const wave=Math.sin(t*9-progress*3);
+      const px=index ? contact+17*t*grip : -32+(contact+32)*t;
+      const py=index ? elevation-14*grip*Math.sin(t*1.45) : elevation+(1-t)*(18+wave*23)+12*Math.sin(Math.PI*t);
+      const r=index ? (4.6-2.5*t)*Math.min(1,grip*4) : 4.6+18*Math.pow(1-t,.70);
+      ctx.fillStyle=index?"#38344b":"#28283e";
+      ctx.beginPath();ctx.ellipse(px,py,r*1.05,r,0,0,2*Math.PI);ctx.fill();
+      if(!index){
+        ctx.fillStyle="#333247";ctx.beginPath();ctx.ellipse(px,py+r*.27,r*.88,r*.57,0,0,2*Math.PI);ctx.fill();
+      }
+    }
+    if (index && grip < .35) continue;
+    // Paint details after the whole silhouette so neighbouring body slices
+    // cannot cover the rims. Cup spacing follows the taper of the arm.
+    const surface = t => {
+      const wave = Math.sin(t * 9 - progress * 3);
+      return index
+        ? [contact + 17*t*grip, elevation - 14*grip*Math.sin(t*1.45), (4.6-2.5*t)*grip]
+        : [-32+(contact+32)*t, elevation+(1-t)*(18+23*wave)+12*Math.sin(Math.PI*t), 4.6+18*Math.pow(1-t,.7)];
+    };
+    const ellipse = (cx, cy, rx, ry, angle, color) => {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.ellipse(cx,cy,rx,ry,angle,0,2*Math.PI);
+      ctx.fill();
+    };
+    const length = index ? 22 : x+32;
+    for (let t=.015, n=0; t<.985; n++) {
+      const [cx,cy,r] = surface(t);
+      const [nx,ny] = surface(t+.003);
+      const angle = Math.atan2(ny-cy,nx-cx);
+      ctx.save();
+      ctx.translate(cx,cy);
+      ctx.rotate(angle);
+      // Broken ridges and mottled spots on the darker outer skin.
+      ellipse(-r*.1,-r*.46,r*.29,r*.08,-.28,"#49435a");
+      ellipse(r*.24,-r*(.22+.09*Math.sin(n*2)),r*.12,r*.065,.1,"#57495f");
+      for (let row=0;row<2;row++) {
+        const u = row ? r*.26 : -r*.19;
+        const v = row ? r*.64 : r*.17;
+        const size = r*(row ? .24 : .29);
+        ellipse(u,v,size*1.14,size*.79,-.22,"#30273d");
+        ellipse(u,v-.4,size,size*.67,-.22,row ? "#8e6c7a" : "#a4808a");
+        ellipse(u+.15,v-.25,size*.55,size*.34,-.22,"#48364e");
+        ellipse(u-size*.46,v-size*.37,size*.27,size*.11,-.24,"#c29b9d");
+      }
+      ctx.restore();
+      t += Math.max(3,r*.88)/length;
+    }
+  }
+}
+
 function animateDive(tier, record) {
   const rank = RARITIES.indexOf(tier);
-  const duration = reducedMotion.matches ? 0 : DIVE_TIMINGS[rank];
+  const duration = reducedMotion.matches ? (rank === 4 ? 850 : 0) : DIVE_TIMINGS[rank];
   const previousDepth = record.depthAfter - record.metres;
   const deepestCrossed = ZONES.slice().reverse().find((zone) =>
     zone.threshold > previousDepth && zone.threshold <= record.depthAfter
@@ -505,11 +582,17 @@ function animateDive(tier, record) {
   playChime(duration ? "sink" : "bubble");
   const bubbleMoments = rank >= 3 ? [.25, .5, .75] : [.34, .69];
   let nextBubble = 0;
+  let radioPlayed = false;
 
   countTo(duration, (t) => {
-    const eased = t * t * (3 - 2 * t);
+    const eased = reducedMotion.matches ? 1 : t * t * (3 - 2 * t);
     const depth = previousDepth + (record.depthAfter - previousDepth) * eased;
     renderDepth(depth, deepestCrossed, strongAnswer ? record.depthAfter : null);
+    if (rank === 4) drawKraken(reducedMotion.matches ? .68 : t);
+    if (rank === 4 && t >= .52 && !radioPlayed) {
+      playChime("radio");
+      radioPlayed = true;
+    }
     if (t < .96 && t >= bubbleMoments[nextBubble]) {
       playChime("drift");
       nextBubble += 1;
@@ -838,6 +921,7 @@ function playChime(kind) {
     }
     if (audioContext.state === "suspended") audioContext.resume().catch(() => {});
     const cues = {
+      radio: [[185, 0, .045, .012, 310, "sawtooth"], [230, .08, .06, .01, 160, "square"]],
       submit: [[540, 0, .075, .035, 335, "sine"], [790, .016, .065, .018, 490, "sine"]],
       "landing-marker": [[950, 0, .14, .027, 1260, "sine"]],
       settle: [[100, 0, .27, .067, 55, "sine"], [148, .02, .19, .026, 82, "sine"]],

@@ -1243,3 +1243,26 @@
   }
   #play-screen .sub-landing-ring { visibility: hidden; }
 }
+
+/* Encounter sprites follow the hull while the depth camera remains independent. */
+#submarine > span, #submarine .encounter-radio { display:none; position:absolute; pointer-events:none; image-rendering:pixelated; }
+#play-screen.diving[data-tier="common"] .encounter-sardine {
+ display:block; width:30%; aspect-ratio:2; top:-10%; left:80%;
+ background:url("./public/assets/encounter-sardine.png") left center / 300% 100% no-repeat;
+ animation:sardine-swim .38s steps(3,end) infinite,sardine-pass var(--dive-duration) both;
+}
+@keyframes sardine-swim { to {background-position:150% center} }
+@keyframes sardine-pass {0%,100%{opacity:0} 15%,78%{opacity:1} 0%{transform:translate(-90%,35%)} 60%{transform:translate(0,-20%)} 100%{transform:translate(150%,-80%)}}
+#play-screen:is(.diving,.landed)[data-tier="legendary"] .dive-reward-fx .reward-silhouette {display:none}
+.kraken-plane {display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated}
+#play-screen.diving[data-tier="legendary"] .kraken-plane {display:block}
+.kraken-behind {z-index:4}
+.kraken-front {z-index:6}
+#play-screen.diving[data-tier="legendary"] .submarine img {position:relative;animation:prop-kick var(--dive-duration) both}
+@keyframes prop-kick {0%,50%,100%{transform:none} 58%,70%{transform:rotate(-4deg)} 66%,77%{transform:translateX(4px) rotate(2deg)} 83%{transform:translateX(12px)}}
+#play-screen.diving[data-tier="legendary"] .escape-wake {display:block;right:92%;top:47%;color:#d4ffff;white-space:nowrap;animation:escape-wake var(--dive-duration) both}
+@keyframes escape-wake {0%,76%,100%{opacity:0} 79%{opacity:1} 98%{translate:-45px -15px}}
+@media(prefers-reduced-motion:reduce){
+ #play-screen.diving[data-tier="legendary"] :is(.submarine img,.escape-wake){animation:none}
+
+}

@@ -8,7 +8,7 @@
     <meta name="description" content="A friendly English vocabulary dive for Japanese classrooms." />
     <title>Kerama Deep Dive · English Ocean Quest</title>
     <link rel="stylesheet" href="./styles.css" />
-    <link rel="stylesheet" href="./dive.css" />
+    <link rel="stylesheet" href="./dive.css?v=kraken-edge-4" />
     <script defer src="./game.js"></script>
   </head>
   <body>
@@ -158,7 +158,9 @@
               <div class="sub-landing-ring"></div>
               <div class="legendary-sparks"><i></i><i></i><i></i><i></i><i></i><i></i></div>
             </div>
-            <div class="submarine" id="submarine"><img src="./public/assets/dive-sub.png" alt="" /></div>
+            <canvas class="kraken-plane kraken-behind"></canvas>
+            <div class="submarine" id="submarine"><span class="encounter-sardine"></span><img src="./public/assets/dive-sub.png" alt="" /><span class="escape-wake">◦ ○ ◌</span></div>
+            <canvas class="kraken-plane kraken-front"></canvas>
           </div>
           <h2 class="surface-heading" id="surface-heading"><span class="surface-title-place">KERAMA</span><span class="surface-title-dive">DEEP DIVE</span></h2>
           <div class="surface-controls" id="surface-controls" hidden>

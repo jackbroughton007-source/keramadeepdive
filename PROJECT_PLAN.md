@@ -27,7 +27,7 @@ The existing five teacher-assigned tiers and point values remain:
 | Super Rare | 1,600 |
 | Legendary | 3,200 |
 
-Rarity estimates what Okinawan elementary and junior high English learners are likely to produce on each prompt. Keep obvious first guesses in the lower tiers and make every higher tier reachable for beginners with English they may already know from class or everyday life in Okinawa. Treat the rarity as prompt-specific recall and adjust after observing real class answers. Each tier adds a fixed depth increment alongside its points: Common 50m, Uncommon 150m, Rare 450m, Super Rare 800m, and Legendary 1,200m. Seven Legendary answers reach 8,400m. Keep score visible and explain that depth is a game progression scale.
+Rarity estimates what Okinawan elementary and junior high English learners are likely to produce on each prompt. Keep obvious first guesses in the lower tiers and make every higher tier reachable for beginners with English they may already know from class or everyday life in Okinawa. Treat the rarity as prompt-specific recall and adjust after observing real class answers. Judge the first idea a beginner might think of and type in 30 seconds, including accepted alternatives. When two adjacent tiers are equally plausible, award the higher tier. There is no quota for Super Rare or Legendary answers. Each tier adds a fixed depth increment alongside its points: Common 50m, Uncommon 150m, Rare 450m, Super Rare 800m, and Legendary 1,200m. Seven Legendary answers reach 8,400m. Keep score visible and explain that depth is a game progression scale.
 
 ## Visual and interaction direction
 
